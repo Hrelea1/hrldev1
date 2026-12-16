@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQs</title>
+  <meta name="description" content="Întrebări frecvente despre serviciile HrlDEV — Design, Dezvoltare și Suport și mentenanță, termene, proces și colaborare." />
+  <link rel="icon" type="image/svg+xml" href="assets/clear%20glasses.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <script src="config.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body class="page-faq">
+  <a class="skip-link" href="#main">Sari la conținut</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="HrlDEV — Pagina principală">
+        <img class="brand__mascot" src="assets/clear%20glasses.svg" alt="Logo HrlDEV" width="44" height="43" />
+      </a>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Deschide meniul">
+        <span class="nav-toggle__bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navigație principală">
+        <div class="site-nav__group site-nav__group--left">
+          <a class="nav-link" href="portofoliu.html">Portofoliu</a>
+          <a class="nav-link" href="servicii.html">Servicii</a>
+          <a class="nav-link" href="blog.html" hidden>Blog</a>
+        </div>
+        <div class="site-nav__group site-nav__group--right">
+          <a class="nav-link" href="faq.html" aria-current="page" hidden>FAQs</a>
+          <a class="nav-link" href="despre-noi.html">Despre noi</a>
+          <button class="nav-link nav-link--btn" type="button" data-open-contact data-plan="general" data-cta-source="header-faq" data-track="cta_click" data-track-label="Header Contact">
+            Contact
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Pure White Editorial FAQ Page (runforthehills.com/faqs style) -->
+    <section class="curtain-section curtain-sheet--white rfth-faq-page" id="faq" data-curtain data-nav-bg="#ffffff" data-nav-theme="light" aria-labelledby="faq-page-title">
+      <div class="container rfth-faq-page__inner">
+        <h1 id="faq-page-title" class="rfth-faq-title" data-reveal>FAQs</h1>
+
+        <div class="rfth-faq-intro" data-reveal style="--reveal-delay: 50ms">
+          <p class="rfth-faq-lead">Ai întrebări? Am răspuns la cele pe care le auzim cel mai des.</p>
+          <p class="rfth-faq-copy">
+            Fie că lansezi un brand nou, construiești un website de prezentare, pregătești un magazin online sau ai nevoie de o aplicație web custom, această pagină acoperă detaliile practice: termene de livrare, bugete, procesul nostru de lucru, proprietatea asupra codului, integrări și mentenanță continuă.
+          </p>
+          <p class="rfth-faq-copy">
+            Explorează întrebările organizate în trei zone: <strong>Design</strong>, <strong>Dezvoltare</strong> și <strong>Suport și mentenanță</strong>. Dacă nu găsești exact ce cauți, <button class="rfth-inline-link" type="button" data-open-contact data-plan="general" data-cta-source="faq-intro-cta" data-track="cta_click" data-track-label="FAQ Intro Contacteaza-ne">contactează-ne</button>. Suntem mereu bucuroși să avem o primă discuție deschisă.
+          </p>
+        </div>
+
+        <div class="rfth-faq-tabs" role="tablist" aria-label="Categorii întrebări frecvente" data-services-tabs data-reveal style="--reveal-delay: 100ms">
+          <button
+            id="faq-tab-design"
+            class="rfth-faq-tab is-active"
+            type="button"
+            role="tab"
+            data-services-tab="design"
+            aria-selected="true"
+            aria-controls="faq-panel-design"
+            tabindex="0"
+          >
+            Design
+          </button>
+          <button
+            id="faq-tab-dezvoltare"
+            class="rfth-faq-tab"
+            type="button"
+            role="tab"
+            data-services-tab="dezvoltare"
+            aria-selected="false"
+            aria-controls="faq-panel-dezvoltare"
+            tabindex="-1"
+          >
+            Dezvoltare
+          </button>
+          <button
+            id="faq-tab-mentenanta"
+            class="rfth-faq-tab"
+            type="button"
+            role="tab"
+            data-services-tab="mentenanta"
+            aria-selected="false"
+            aria-controls="faq-panel-mentenanta"
+            tabindex="-1"
+          >
+            Suport și mentenanță
+          </button>
+        </div>
+
+        <!-- =========================================================================
+             TEMPLATE ÎNTREBĂRI FRECVENTE (FAQ):
+             Pentru a adăuga sau edita o întrebare, duplică un bloc <details class="rfth-faq-item">:
+             - Titlul întrebării merge în <summary class="rfth-faq-question"><span>...</span> + svg chevron
+             - Răspunsul (unul sau mai multe paragrafe <p>) merge în <div class="rfth-faq-answer">
+             ========================================================================= -->
+        <div class="rfth-faq-panels" data-reveal style="--reveal-delay: 130ms">
+          <!-- Panel 1: Design -->
+          <div id="faq-panel-design" class="rfth-faq-panel" role="tabpanel" aria-labelledby="faq-tab-design" data-services-panel="design">
+            <details class="rfth-faq-item" open>
+              <summary class="rfth-faq-question">
+                <span>Întrebare placeholder 01 — Realizați doar design pentru anumite industrii?</span>
+                <svg class="rfth-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+              <div class="rfth-faq-answer">
+                <p>
+                  Răspuns placeholder pentru prima întrebare din categoria Design. Aici vei putea explica faptul că studioul lucrează atât cu branduri noi la început de drum, cât și cu afaceri consolidate din industrii variate — de la servicii profesionale și e-commerce până la hospitality sau tehnologie.
+                </p>
+                <p>
+                  Al doilea paragraf placeholder descrie modul de lucru: direcție clară, design UI/UX gândit pe obiective reale și livrabile curate pregătite direct pentru implementare.
+                </p>
+              </div>
+            </details>
+
+            <details class="rfth-faq-item">
+              <summary class="rfth-faq-question">
+                <span>Întrebare placeholder 02 — Puteți gestiona atât identitatea vizuală cât și designul site-ului?</span>
+                <svg class="rfth-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+              <div class="rfth-faq-answer">
+                <p>
+                  Răspuns placeholder — aici explici cum identitatea vizuală (logo, paletă, tipografie) și interfața web sunt construite unitar sub același acoperiș, astfel încât brandul să rămână coerent pe fiecare ecran.
+                </p>
+              </div>
+            </details>
+
+            <details class="rfth-faq-item">
+              <summary class="rfth-faq-question">
+                <span>Întrebare placeholder 03 — Cât durează etapa de concept și design UI/UX?</span>
+                <svg class="rfth-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+              <div class="rfth-faq-answer">
+                <p>
+                  Răspuns placeholder — adaugă aici estimarea orientativă pentru research, structură de pagină (wireframe), direcție vizuală și runde de feedback înainte de intrarea în dezvoltare.
+                </p>
+              </div>
+            </details>
+
+            <details class="rfth-faq-item">
+              <summary class="rfth-faq-question">
+                <span>Întrebare placeholder 04 — Avem nevoie de un logo nou sau de un redesign complet?</span>
+                <svg class="rfth-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+              <div class="rfth-faq-answer">
+                <p>
+                  Răspuns placeholder — descrie procesul de audit inițial prin care stabiliți dacă identitatea actuală poate fi rafinată sau dacă proiectul merită o reconstrucție vizuală de la zero.
+                </p>
+              </div>
+            </details>
+
+            <details class="rfth-faq-item">
+              <summary class="rfth-faq-question">
+                <span>Întrebare placeholder 05 — Ce include un pachet complet de direcție vizuală?</span>
+                <svg class="rfth-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+              <div class="rfth-faq-answer">
+                <p>
+                  Răspuns placeholder — enumeră fișierele și reperele livrate la final (ghid vizual, sisteme tipografice, componente UI reutilizabile și asset-uri optimizate pentru web).
+                </p>
+              </div>
+            </details>
+
+            <details class="rfth-faq-item">
+              <summary class="rfth-faq-question">
+                <span>Întrebare placeholder 06 — Câte runde de ajustări sunt incluse în proces?</span>
+                <svg class="rfth-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+              <div class="rfth-faq-answer">
+                <p>
+                  Răspuns placeholder — detalii clare despre etapele de revizuire, modul de comunicare și felul în care validați fiecare pas înainte de programare.
+                </p>
+              </div>
+            </details>
+          </div>
+
+          <!-- Panel 2: Dezvoltare -->
+          <div id="faq-panel-dezvoltare" class="rfth-faq-panel" role="tabpanel" aria-labelledby="faq-tab-dezvoltare" data-services-panel="dezvoltare" hidden>
+            <details class="rfth-faq-item">
+              <summary class="rfth-faq-question">
+                <span>Întrebare placeholder 01 — De ce construiți site-urile 100% custom și nu pe template-uri?</span>
+                <svg class="rfth-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+              <div class="rfth-faq-answer">
+                <p>
+                  Răspuns placeholder pentru categoria Dezvoltare — explică avantajele codului curat scris de la zero: viteză ridicată de încărcare, control total asupra interacțiunilor, securitate și absența plugin-urilor greoaie.
+                </p>
+              </div>
+            </details>
+
+            <details class="rfth-faq-item">
+              <summary class="rfth-faq-question">
+                <span>Întrebare placeholder 02 — Cât timp durează dezvoltarea unui site de prezentare sau corporate?</span>
+                <svg class="rfth-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+              <div class="rfth-faq-answer">
+                <p>
+                  Răspuns placeholder — trece aici intervalele orientative în funcție de complexitate (landing page, site multi-pagină, magazin online sau aplicație web custom).
+                </p>
+              </div>
+            </details>
+
+            <details class="rfth-faq-item">
+              <summary class="rfth-faq-question">
+                <span>Întrebare placeholder 03 — Primesc 100% proprietate asupra codului sursă la finalizare?</span>
+                <svg class="rfth-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+              <div class="rfth-faq-answer">
+                <p>
+                  Răspuns placeholder — confirmă faptul că toate fișierele, repository-ul, domeniul și conturile de servicii rămân integral în proprietatea clientului după livrare.
+                </p>
+              </div>
+            </details>
+
+            <details class="rfth-faq-item">
+              <summary class="rfth-faq-question">
+                <span>Întrebare placeholder 04 — Ce integrări API, plăți online sau automatizări puteți conecta?</span>
+                <svg class="rfth-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+              <div class="rfth-faq-answer">
+                <p>
+                  Răspuns placeholder — menționează procesatori de plăți, CRM-uri, baze de date, formulare cu protecție anti-bot și fluxuri automate de preluare a lead-urilor.
+                </p>
+              </div>
+            </details>
+
+            <details class="rfth-faq-item">
+              <summary class="rfth-faq-question">
+                <span>Întrebare placeholder 05 — Cum sunt optimizate site-urile pentru mobil și SEO tehnic?</span>
+                <svg class="rfth-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+              <div class="rfth-faq-answer">
+                <p>
+                  Răspuns placeholder — explică structura semantică HTML, performanța Core Web Vitals, imaginile optimizate și experiența nativă pe telefon și tabletă.
+                </p>
+              </div>
+            </details>
+
+            <details class="rfth-faq-item">
+              <summary class="rfth-faq-question">
+                <span>Întrebare placeholder 06 — Puteți construi și aplicații web sau funcționalități personalizate?</span>
+                <svg class="rfth-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+              <div class="rfth-faq-answer">
+                <p>
+                  Răspuns placeholder — detalii despre portaluri interne, sisteme de programări, calculatoare interactive sau interfețe conectate la baze de date dedicate.
+                </p>
+              </div>
+            </details>
+          </div>
+
+          <!-- Panel 3: Suport și mentenanță -->
+          <div id="faq-panel-mentenanta" class="rfth-faq-panel" role="tabpanel" aria-labelledby="faq-tab-mentenanta" data-services-panel="mentenanta" hidden>
+            <details class="rfth-faq-item">
+              <summary class="rfth-faq-question">
+                <span>Întrebare placeholder 01 — Ce include abonamentul lunar de mentenanță tehnică?</span>
+                <svg class="rfth-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+              <div class="rfth-faq-answer">
+                <p>
+                  Răspuns placeholder pentru categoria Suport și mentenanță — prezintă monitorizarea uptime 24/7, backup-urile zilnice, actualizările de securitate și intervențiile rapide atunci când apare o modificare urgentă.
+                </p>
+              </div>
+            </details>
+
+            <details class="rfth-faq-item">
+              <summary class="rfth-faq-question">
+                <span>Întrebare placeholder 02 — Vă ocupați și de hosting, domeniu și certificat SSL?</span>
+                <svg class="rfth-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+              <div class="rfth-faq-answer">
+                <p>
+                  Răspuns placeholder — explică configurarea infrastructurii, DNS-ului, certificatelor SSL și a adreselor de email profesionale asociate domeniului.
+                </p>
+              </div>
+            </details>
+
+            <details class="rfth-faq-item">
+              <summary class="rfth-faq-question">
+                <span>Întrebare placeholder 03 — Cât de repede răspundeți la solicitările de modificări după lansare?</span>
+                <svg class="rfth-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+              <div class="rfth-faq-answer">
+                <p>
+                  Răspuns placeholder — precizează timpul de răspuns garantat pentru actualizări de conținut, pagini noi, promoții sezoniere sau ajustări tehnice.
+                </p>
+              </div>
+            </details>
+
+            <details class="rfth-faq-item">
+              <summary class="rfth-faq-question">
+                <span>Întrebare placeholder 04 — Puteți prelua și optimiza un website deja existent?</span>
+                <svg class="rfth-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+              <div class="rfth-faq-answer">
+                <p>
+                  Răspuns placeholder — descrie auditul tehnic de preluare, remedierea erorilor și migrarea fără downtime către o infrastructură rapidă și stabilă.
+                </p>
+              </div>
+            </details>
+
+            <details class="rfth-faq-item">
+              <summary class="rfth-faq-question">
+                <span>Întrebare placeholder 05 — Este obligatoriu pachetul de mentenanță după finalizarea proiectului?</span>
+                <svg class="rfth-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+              <div class="rfth-faq-answer">
+                <p>
+                  Răspuns placeholder — clarifică faptul că mentenanța este opțională și flexibilă, putând fi activată lunar sau punctuala ori de câte ori ai nevoie de extindere.
+                </p>
+              </div>
+            </details>
+
+            <details class="rfth-faq-item">
+              <summary class="rfth-faq-question">
+                <span>Întrebare placeholder 06 — Cum putem adăuga funcționalități noi pe măsură ce afacerea crește?</span>
+                <svg class="rfth-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+              <div class="rfth-faq-answer">
+                <p>
+                  Răspuns placeholder — explică arhitectura modulară care permite adăugarea ulterioară de noi secțiuni, integrări sau module fără a reface întregul site.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="site-footer" data-nav-bg="transparent" data-nav-theme="light">
+    <div class="footer-landscape">
+      <img
+        class="footer-landscape__clouds-img"
+        src="assets/footer-clouds.png"
+        alt="Nori atmosferici pe cer"
+        width="960"
+        height="480"
+        loading="lazy"
+        aria-hidden="true"
+      />
+
+      <nav class="footer-arch-nav" aria-label="Navigație footer">
+        <a class="footer-arch-link footer-arch-link--1" href="index.html">Acasă</a>
+        <a class="footer-arch-link footer-arch-link--2" href="despre-noi.html">Despre noi</a>
+        <a class="footer-arch-link footer-arch-link--3" href="servicii.html">Servicii</a>
+        <a class="footer-arch-link footer-arch-link--4" href="portofoliu.html">Portofoliu</a>
+        <a class="footer-arch-link footer-arch-link--5" href="blog.html" hidden>Blog</a>
+        <a class="footer-arch-link footer-arch-link--6" href="#contact-dialog" data-open-contact data-plan="general" data-cta-source="footer-arch-contact">Contact</a>
+      </nav>
+
+      <p class="footer-landscape__wordmark" aria-label="© hrlDEV">
+        <span class="footer-landscape__copyright" aria-hidden="true">&copy;</span><span>hrlDEV</span>
+      </p>
+
+      <img
+        class="footer-landscape__hill-img"
+        src="assets/serFooter.png"
+        alt="Peisaj colinar HrlDEV"
+        width="1800"
+        height="1200"
+        loading="lazy"
+        aria-hidden="true"
+      />
+
+      <button class="footer-scroll-top" type="button" data-scroll-top aria-label="Înapoi sus">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M18 15l-6-6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Sus</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Shared Native <dialog> Lead Capture Modal -->
+  <dialog id="contact-dialog" class="modal" aria-labelledby="contact-dialog-title">
+    <div class="modal__header">
+      <div>
+        <h2 id="contact-dialog-title" class="modal__title">Hai să discutăm despre proiectul tău</h2>
+        <p class="modal__subtitle">Completează formularul și revenim cu o propunere clară.</p>
+      </div>
+      <button class="modal__close" type="button" data-modal-close aria-label="Închide fereastra">&times;</button>
+    </div>
+    <div class="modal__body">
+      <form id="lead-form" class="lead-form" novalidate>
+        <input type="hidden" id="lead-cta-source" name="cta_source" value="contact" />
+        <div class="honeypot" aria-hidden="true">
+          <label for="lead-company-url">Website</label>
+          <input type="text" id="lead-company-url" name="company_url" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="form-field">
+          <label for="lead-name">Nume complet *</label>
+          <input type="text" id="lead-name" name="name" required autocomplete="name" aria-describedby="err-name" />
+          <span class="field-error" id="err-name" data-error-for="name"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="lead-email">Email *</label>
+          <input type="email" id="lead-email" name="email" required autocomplete="email" aria-describedby="err-email" />
+          <span class="field-error" id="err-email" data-error-for="email"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="lead-phone">Telefon (opțional)</label>
+          <input type="tel" id="lead-phone" name="phone" autocomplete="tel" aria-describedby="err-phone" />
+          <span class="field-error" id="err-phone" data-error-for="phone"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="lead-plan">Pachet / subiect</label>
+          <select id="lead-plan" name="plan">
+            <option value="general">Întrebare generală</option>
+            <option value="consultatie">Consultație gratuită</option>
+            <option value="pagina-prezentare">Pagină de prezentare (890 RON)</option>
+            <option value="site-corporate">Site Corporate (2500 RON)</option>
+            <option value="aplicatie-web">Aplicație Web (Preț personalizat)</option>
+            <option value="suport">Suport tehnic</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="lead-message">Despre proiect *</label>
+          <textarea id="lead-message" name="message" required placeholder="Spune-ne pe scurt ce dorești să construiești..." aria-describedby="err-message"></textarea>
+          <span class="field-error" id="err-message" data-error-for="message"></span>
+        </div>
+
+        <div id="lead-status" class="form-status" role="status" aria-live="polite"></div>
+
+        <button id="lead-submit" class="btn btn-primary" type="submit">Trimite solicitarea</button>
+      </form>
+    </div>
+  </dialog>
+</body>
+</html>

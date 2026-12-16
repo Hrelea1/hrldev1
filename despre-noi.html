@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Despre noi</title>
+  <meta name="description" content="Află cine este echipa HrlDEV, cum construim site-uri 100% custom și explorează portofoliul nostru de proiecte." />
+  <link rel="icon" type="image/svg+xml" href="assets/clear%20glasses.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <script src="config.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body class="page-about">
+  <a class="skip-link" href="#main">Sari la conținut</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="HrlDEV — Pagina principală">
+        <img class="brand__mascot" src="assets/clear%20glasses.svg" alt="Logo HrlDEV" width="44" height="43" />
+      </a>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Deschide meniul">
+        <span class="nav-toggle__bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navigație principală">
+        <div class="site-nav__group site-nav__group--left">
+          <a class="nav-link" href="portofoliu.html">Portofoliu</a>
+          <a class="nav-link" href="servicii.html">Servicii</a>
+          <a class="nav-link" href="blog.html" hidden>Blog</a>
+        </div>
+        <div class="site-nav__group site-nav__group--right">
+          <a class="nav-link" href="faq.html" hidden>FAQs</a>
+          <a class="nav-link" href="despre-noi.html" aria-current="page">Despre noi</a>
+          <button class="nav-link nav-link--btn" type="button" data-open-contact data-plan="general" data-cta-source="header-about" data-track="cta_click" data-track-label="Header Contact">
+            Contact
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Curtain 1: Ce facem + Monochrome Recognition / Discipline Strip (runforthehills.com/about style) -->
+    <section class="curtain-section curtain-sheet--white rfth-about-section rfth-about-what" data-curtain data-nav-bg="#ffffff" data-nav-theme="light" aria-labelledby="about-title">
+      <div class="container rfth-about-section__inner">
+        <h1 id="about-title" class="rfth-about-heading" data-reveal>Ce facem</h1>
+
+        <p class="rfth-about-copy" data-reveal style="--reveal-delay: 50ms">
+          Suntem cunoscuți pentru abordarea creativă și capacitatea de a construi experiențe digitale memorabile și identități de brand coerente. Punând accent pe claritate strategică, design UI/UX și programare custom de la zero, colaborăm atât cu fondatori la început de drum, cât și cu afaceri consolidate — de la site-uri de prezentare și magazine online până la aplicații web custom, automatizări și identități vizuale complete.
+        </p>
+
+        <div class="rfth-about-strip" aria-label="Discipline și repere studio" data-reveal style="--reveal-delay: 90ms">
+          <div class="rfth-about-logo-mark">
+            <span class="rfth-about-logo-mark__title">Brand &amp; Identity</span>
+            <span class="rfth-about-logo-mark__sub">Design System</span>
+          </div>
+          <div class="rfth-about-logo-mark">
+            <span class="rfth-about-logo-mark__title">UI / UX Craft</span>
+            <span class="rfth-about-logo-mark__sub">Interfețe Custom</span>
+          </div>
+          <div class="rfth-about-logo-mark rfth-about-logo-mark--caps">
+            <span class="rfth-about-logo-mark__title">CLEAN CODE</span>
+            <span class="rfth-about-logo-mark__sub">HTML · CSS · JS</span>
+          </div>
+          <div class="rfth-about-logo-mark rfth-about-logo-mark--serif">
+            <span class="rfth-about-logo-mark__title">editorial</span>
+            <span class="rfth-about-logo-mark__sub">direcție vizuală</span>
+          </div>
+          <div class="rfth-about-logo-mark rfth-about-logo-mark--caps">
+            <span class="rfth-about-logo-mark__title">HRLDEV STUDIO</span>
+            <span class="rfth-about-logo-mark__sub">100% Proprietate</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curtain 2: Full-Screen Studio Showreel Video Placeholder #1 -->
+    <section class="curtain-section curtain-sheet--black rfth-about-reel" id="video-studio" data-curtain data-nav-bg="#000000" data-nav-theme="dark" aria-label="Showreel Studio — Placeholder Video 1">
+      <div class="rfth-about-video-frame" data-reveal>
+        <!-- Înlocuiește blocul .rfth-about-video-placeholder cu un element video HTML5 (clasa rfth-about-video, autoplay, loop, muted, playsinline) -->
+        <div class="rfth-about-video-placeholder">
+          <span class="rfth-about-video-placeholder__kicker">VIDEO 01 · PLACEHOLDER</span>
+          <span class="rfth-about-video-placeholder__title">Showreel Proiecte &amp; Studio</span>
+          <span class="rfth-about-video-placeholder__meta">Cadru 16 : 9 · Pregătit pentru fișierul video MP4</span>
+        </div>
+        <span class="rfth-about-video-badge" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" />
+            <path d="M22 9l-6 6M16 9l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+          </svg>
+        </span>
+      </div>
+    </section>
+
+    <!-- Curtain 3: Cu cine am lucrat (10-Placeholder Client Wordmark Wall) -->
+    <section class="curtain-section curtain-sheet--white rfth-about-section rfth-about-clients" data-curtain data-nav-bg="#ffffff" data-nav-theme="light" aria-labelledby="clients-title">
+      <div class="container rfth-about-section__inner">
+        <h2 id="clients-title" class="rfth-about-heading" data-reveal>Cu cine am lucrat</h2>
+
+        <p class="rfth-about-copy" data-reveal style="--reveal-delay: 50ms">
+          Ca studio digital specializat în identitate vizuală, website-uri și aplicații custom, transformăm ideile fondatorilor, clinicilor, brandurilor de hospitality și companiilor ambițioase în prezențe online memorabile. De-a lungul timpului am colaborat cu echipe din domenii variate, de la proiecte boutique locale până la platforme comerciale complexe.
+        </p>
+
+        <div class="rfth-about-clients-grid" aria-label="Clienți și colaborări (placeholder)" data-reveal style="--reveal-delay: 90ms">
+          <div class="rfth-about-client-mark rfth-about-client-mark--serif">Client 01</div>
+          <div class="rfth-about-client-mark rfth-about-client-mark--sans">STUDIO NORD</div>
+          <div class="rfth-about-client-mark rfth-about-client-mark--caps">VERO BRAND</div>
+          <div class="rfth-about-client-mark rfth-about-client-mark--serif">AtelieR</div>
+          <div class="rfth-about-client-mark rfth-about-client-mark--caps">PARRDONE</div>
+          <div class="rfth-about-client-mark rfth-about-client-mark--badge">CLINIC<br />ONE</div>
+          <div class="rfth-about-client-mark rfth-about-client-mark--serif">Casa<br />Editorial</div>
+          <div class="rfth-about-client-mark rfth-about-client-mark--caps">ARCH LAB</div>
+          <div class="rfth-about-client-mark rfth-about-client-mark--badge">MONO<br />FORM</div>
+          <div class="rfth-about-client-mark rfth-about-client-mark--sans">NOVA WEB</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curtain 4: Full-Screen Studio Craft Video Placeholder #2 -->
+    <section class="curtain-section curtain-sheet--black rfth-about-reel" id="video-proces" data-curtain data-nav-bg="#000000" data-nav-theme="dark" aria-label="Proces și culise — Placeholder Video 2">
+      <div class="rfth-about-video-frame" data-reveal>
+        <!-- Înlocuiește blocul .rfth-about-video-placeholder cu al doilea element video HTML5 (clasa rfth-about-video, autoplay, loop, muted, playsinline) -->
+        <div class="rfth-about-video-placeholder">
+          <span class="rfth-about-video-placeholder__kicker">VIDEO 02 · PLACEHOLDER</span>
+          <span class="rfth-about-video-placeholder__title">Proces, Detalii &amp; Culise</span>
+          <span class="rfth-about-video-placeholder__meta">Cadru 16 : 9 · Pregătit pentru al doilea fișier video MP4</span>
+        </div>
+        <span class="rfth-about-video-badge" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" />
+            <path d="M22 9l-6 6M16 9l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+          </svg>
+        </span>
+      </div>
+    </section>
+
+    <!-- Curtain 5: Despre fondator (Moved Hero Section replacing the Awards Section) -->
+    <section class="curtain-section curtain-sheet--white rfth-about-founder" id="fondator" data-curtain data-nav-bg="#ffffff" data-nav-theme="light" aria-labelledby="founder-title">
+      <div class="about-container">
+        <div class="rfth-about-founder__head" data-reveal>
+          <h2 id="founder-title" class="rfth-about-heading rfth-about-heading--left">Despre fondator</h2>
+        </div>
+
+        <div class="about-feature">
+          <div class="about-portrait" data-reveal>
+            <div class="about-portrait__backdrop" aria-hidden="true"></div>
+            <img
+              class="about-portrait__img"
+              src="assets/about/about-portrait.png"
+              alt="Fondator HrlDEV"
+              width="597"
+              height="402"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="about-feature__text" data-reveal style="--reveal-delay: 80ms">
+            <h3 class="rfth-about-founder-subhead">Introducere</h3>
+            <p class="about-lead">
+              Sunt fondatorul HrlDEV și construiesc pagini web și aplicații digitale 100% custom — fără template-uri și fără compromisuri de performanță. Am creat acest studio pentru a oferi afacerilor din România produse digitale rapide, clare și cu proprietate completă asupra codului sursă.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-nav-bg="transparent" data-nav-theme="light">
+    <div class="footer-landscape">
+      <img
+        class="footer-landscape__clouds-img"
+        src="assets/footer-clouds.png"
+        alt="Nori atmosferici pe cer"
+        width="960"
+        height="480"
+        loading="lazy"
+        aria-hidden="true"
+      />
+
+      <nav class="footer-arch-nav" aria-label="Navigație footer">
+        <a class="footer-arch-link footer-arch-link--1" href="index.html">Acasă</a>
+        <a class="footer-arch-link footer-arch-link--2" href="despre-noi.html">Despre noi</a>
+        <a class="footer-arch-link footer-arch-link--3" href="servicii.html">Servicii</a>
+        <a class="footer-arch-link footer-arch-link--4" href="portofoliu.html">Portofoliu</a>
+        <a class="footer-arch-link footer-arch-link--5" href="blog.html" hidden>Blog</a>
+        <a class="footer-arch-link footer-arch-link--6" href="#contact-dialog" data-open-contact data-plan="general" data-cta-source="footer-arch-contact">Contact</a>
+      </nav>
+
+      <p class="footer-landscape__wordmark" aria-label="© hrlDEV">
+        <span class="footer-landscape__copyright" aria-hidden="true">&copy;</span><span>hrlDEV</span>
+      </p>
+
+      <img
+        class="footer-landscape__hill-img"
+        src="assets/serFooter.png"
+        alt="Peisaj colinar HrlDEV"
+        width="1800"
+        height="1200"
+        loading="lazy"
+        aria-hidden="true"
+      />
+
+      <button class="footer-scroll-top" type="button" data-scroll-top aria-label="Înapoi sus">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M18 15l-6-6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Sus</span>
+      </button>
+    </div>
+  </footer>
+
+  <dialog id="contact-dialog" class="modal" aria-labelledby="contact-dialog-title">
+    <div class="modal__header">
+      <div>
+        <h2 id="contact-dialog-title" class="modal__title">Hai să discutăm despre proiectul tău</h2>
+        <p class="modal__subtitle">Completează formularul și revenim cu o propunere clară.</p>
+      </div>
+      <button class="modal__close" type="button" data-modal-close aria-label="Închide fereastra">&times;</button>
+    </div>
+    <div class="modal__body">
+      <form id="lead-form" class="lead-form" novalidate>
+        <input type="hidden" id="lead-cta-source" name="cta_source" value="contact" />
+        <div class="honeypot" aria-hidden="true">
+          <label for="lead-company-url">Website</label>
+          <input type="text" id="lead-company-url" name="company_url" tabindex="-1" autocomplete="off" />
+        </div>
+        <div class="form-field">
+          <label for="lead-name">Nume complet *</label>
+          <input type="text" id="lead-name" name="name" required autocomplete="name" aria-describedby="err-name" />
+          <span class="field-error" id="err-name" data-error-for="name"></span>
+        </div>
+        <div class="form-field">
+          <label for="lead-email">Email *</label>
+          <input type="email" id="lead-email" name="email" required autocomplete="email" aria-describedby="err-email" />
+          <span class="field-error" id="err-email" data-error-for="email"></span>
+        </div>
+        <div class="form-field">
+          <label for="lead-phone">Telefon (opțional)</label>
+          <input type="tel" id="lead-phone" name="phone" autocomplete="tel" aria-describedby="err-phone" />
+          <span class="field-error" id="err-phone" data-error-for="phone"></span>
+        </div>
+        <div class="form-field">
+          <label for="lead-plan">Pachet / subiect</label>
+          <select id="lead-plan" name="plan">
+            <option value="general">Întrebare generală</option>
+            <option value="consultatie">Consultație gratuită</option>
+            <option value="pagina-prezentare">Pagină de prezentare (890 RON)</option>
+            <option value="site-corporate">Site Corporate (2500 RON)</option>
+            <option value="aplicatie-web">Aplicație Web (Preț personalizat)</option>
+            <option value="suport">Suport tehnic</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="lead-message">Despre proiect *</label>
+          <textarea id="lead-message" name="message" required placeholder="Spune-ne pe scurt ce dorești să construiești..." aria-describedby="err-message"></textarea>
+          <span class="field-error" id="err-message" data-error-for="message"></span>
+        </div>
+        <div id="lead-status" class="form-status" role="status" aria-live="polite"></div>
+        <button id="lead-submit" class="btn btn-primary" type="submit">Trimite solicitarea</button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="lightbox-dialog" class="modal modal--lightbox" aria-labelledby="lightbox-title">
+    <div class="modal__header">
+      <h2 id="lightbox-title" class="modal__title" data-lightbox-title>Proiect</h2>
+      <button class="modal__close" type="button" data-modal-close aria-label="Închide previzualizarea">&times;</button>
+    </div>
+    <div class="modal__body">
+      <div class="media-placeholder" data-lightbox-slot style="--ratio: 1037 / 583">
+        <span class="media-placeholder__title">Previzualizare proiect</span>
+        <span class="media-placeholder__meta">1037 × 583</span>
+      </div>
+      <p class="lightbox-caption" data-lightbox-desc></p>
+    </div>
+  </dialog>
+</body>
+</html>

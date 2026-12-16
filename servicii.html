@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Servicii</title>
+  <meta name="description"
+    content="Servicii HrlDEV — Design, Dezvoltare și Suport și mentenanță pentru produse digitale rapide și custom." />
+  <link rel="icon" type="image/svg+xml" href="assets/clear%20glasses.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <script src="config.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+
+<body class="page-services">
+  <a class="skip-link" href="#main">Sari la conținut</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="HrlDEV — Pagina principală">
+        <img class="brand__mascot" src="assets/clear%20glasses.svg" alt="Logo HrlDEV" width="44" height="43" />
+      </a>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav"
+        aria-label="Deschide meniul">
+        <span class="nav-toggle__bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navigație principală">
+        <div class="site-nav__group site-nav__group--left">
+          <a class="nav-link" href="portofoliu.html">Portofoliu</a>
+          <a class="nav-link" href="servicii.html" aria-current="page">Servicii</a>
+          <a class="nav-link" href="blog.html" hidden>Blog</a>
+        </div>
+        <div class="site-nav__group site-nav__group--right">
+          <a class="nav-link" href="faq.html" hidden>FAQs</a>
+          <a class="nav-link" href="despre-noi.html">Despre noi</a>
+          <button class="nav-link nav-link--btn" type="button" data-open-contact data-plan="general"
+            data-cta-source="header-services" data-track="cta_click" data-track-label="Header Contact">
+            Contact
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Pure White Editorial Services Page (runforthehills.com/services style) -->
+    <section class="curtain-section curtain-sheet--white rfth-services-page" id="catalog-servicii" data-curtain data-nav-bg="#ffffff" data-nav-theme="light" aria-labelledby="services-page-title">
+      <div class="container rfth-services-page__inner">
+        <h1 id="services-page-title" class="rfth-heading rfth-services-title" data-reveal>Serviciile noastre</h1>
+
+        <div class="rfth-services-intro" data-reveal style="--reveal-delay: 60ms">
+          <p class="rfth-services-copy">
+            Studio digital multidisciplinar fondat pe direcție creativă clară, design UI/UX, dezvoltare web custom și mentenanță tehnică completă. Această combinație ne permite să construim website-uri și identități vizuale nu doar remarcabile estetic, ci susținute de strategie, viteză reală și obiectivele afacerii tale.
+          </p>
+          <p class="rfth-services-copy">
+            Acoperim întregul parcurs — de la identitate vizuală și site-uri de prezentare până la magazine online, aplicații web custom și automatizări. Fie că ai nevoie de un logo, un website rapid sau o platformă digitală completă, ai totul într-un singur loc, fără template-uri greoaie și cu proprietate 100% asupra codului.
+          </p>
+          <p class="rfth-services-copy rfth-services-intro__cta" hidden>
+            Află mai multe despre procesul nostru <a class="rfth-inline-link" href="blog-articol.html">aici</a>.
+          </p>
+        </div>
+
+        <div class="rfth-services-tabs" role="tablist" aria-label="Categorii de servicii" data-services-tabs data-reveal style="--reveal-delay: 110ms">
+          <button
+            id="tab-design"
+            class="rfth-services-tab is-active"
+            type="button"
+            role="tab"
+            data-services-tab="design"
+            aria-selected="true"
+            aria-controls="panel-design"
+            tabindex="0"
+          >
+            Design
+          </button>
+          <span class="rfth-services-plus" aria-hidden="true">+</span>
+          <button
+            id="tab-dezvoltare"
+            class="rfth-services-tab"
+            type="button"
+            role="tab"
+            data-services-tab="dezvoltare"
+            aria-selected="false"
+            aria-controls="panel-dezvoltare"
+            tabindex="-1"
+          >
+            Dezvoltare
+          </button>
+          <span class="rfth-services-plus" aria-hidden="true">+</span>
+          <button
+            id="tab-mentenanta"
+            class="rfth-services-tab"
+            type="button"
+            role="tab"
+            data-services-tab="mentenanta"
+            aria-selected="false"
+            aria-controls="panel-mentenanta"
+            tabindex="-1"
+          >
+            Suport și mentenanță
+          </button>
+        </div>
+
+        <div class="rfth-services-stage" data-services-stage>
+          <figure class="rfth-services-media-slot rfth-services-media-slot--left" data-services-preview="left" aria-hidden="true">
+            <div class="rfth-services-media-frame">
+              <img class="rfth-services-media-img is-current" src="assets/portfolio/06-halftone-quote.jpg" alt="Previzualizare serviciu" data-preview-layer="a" />
+              <img class="rfth-services-media-img" src="assets/portfolio/06-halftone-quote.jpg" alt="Previzualizare serviciu" data-preview-layer="b" />
+            </div>
+            <figcaption class="rfth-services-media-caption">Click pentru detalii</figcaption>
+          </figure>
+
+          <p class="rfth-services-hint" data-reveal style="--reveal-delay: 130ms">Click pe orice serviciu pentru detalii și preț</p>
+
+          <div class="rfth-services-panels" data-service-catalog>
+            <div id="panel-design" class="rfth-services-panel" role="tabpanel" aria-labelledby="tab-design" data-services-panel="design">
+              <ul class="rfth-services-list">
+                <li><button type="button" class="rfth-service-item" data-service-card data-service-id="design-identitate" data-service-title="Identitate Vizuală &amp; Branding" data-category="design" data-plan="consultatie" data-price="de la 1.400 RON" data-desc="Construim identitatea completă a brandului tău: logo custom, sistem tipografic, paletă cromatică și ghid clar de utilizare pentru print și digital." data-deliverables="Logo principal + variații vectoriale|Paletă de culori și sistem tipografic|Mini-brandbook de utilizare" data-media="assets/portfolio/06-halftone-quote.jpg">Identitate Vizuală &amp; Branding</button></li>
+                <li><button type="button" class="rfth-service-item" data-service-card data-service-id="design-ui-ux" data-service-title="Design UI/UX Website" data-category="design" data-plan="consultatie" data-price="de la 1.100 RON" data-desc="Proiectăm interfețe clare, aerisite și orientate spre conversie, gândite din start pe structura reală a conținutului și comportamentul vizitatorilor." data-deliverables="Wireframe și arhitectură de informație|Design complet desktop și mobil în Figma|Componente UI pregătite pentru cod" data-media="assets/about/portfolio-1.png">Design UI/UX Website</button></li>
+                <li><button type="button" class="rfth-service-item" data-service-card data-service-id="design-landing" data-service-title="Design Landing Page" data-category="design" data-plan="consultatie" data-price="de la 750 RON" data-desc="O pagină dedicată unei campanii sau oferte concrete, structurată să transforme traficul din reclame în cereri reale de ofertă." data-deliverables="Secțiune hero cu mesaj de impact|Ierarhie vizuală orientată spre CTA|Variantă desktop + mobil optimizată" data-media="assets/portfolio/08-fashion-blue.jpg">Design Landing Page</button></li>
+                <li><button type="button" class="rfth-service-item" data-service-card data-service-id="design-redesign" data-service-title="Redesign Website Existent" data-category="design" data-plan="consultatie" data-price="de la 1.200 RON" data-desc="Transformăm un site învechit într-o prezență editorială modernă, păstrând identitatea de bază dar ridicând claritatea, ritmul și încrederea." data-deliverables="Audit vizual și structură nouă de pagini|Reîmprospătare tipografică și cromatică|Prototip interactiv înainte de implementare" data-media="assets/about/portfolio-3.png">Redesign Website Existent</button></li>
+                <li><button type="button" class="rfth-service-item" data-service-card data-service-id="design-grafic" data-service-title="Design Grafic &amp; Materiale Vizuale" data-category="design" data-plan="consultatie" data-price="de la 600 RON" data-desc="Postere, materiale editoriale, kituri social media și grafică promoțională cu personalitate distinctă și contrast puternic." data-deliverables="Grafică vectorială și raster la rezoluție înaltă|Formate pregătite pentru print și social|Coerență vizuală cu restul brandului" data-media="assets/portfolio/09-art-festival.jpg">Design Grafic &amp; Materiale Vizuale</button></li>
+                <li><button type="button" class="rfth-service-item" data-service-card data-service-id="design-ecommerce" data-service-title="Design Magazin Online" data-category="design" data-plan="consultatie" data-price="de la 1.800 RON" data-desc="Structurăm paginile de categorie, fișele de produs și coșul de cumpărături pentru o experiență de achiziție fără fricțiune." data-deliverables="Catalog filtrabil și pagină de produs clară|Flux checkout simplificat pe mobil|Elemente de încredere și micro-interacțiuni" data-media="assets/about/portfolio-4.png">Design Magazin Online</button></li>
+                <li><button type="button" class="rfth-service-item" data-service-card data-service-id="design-app" data-service-title="Design Interfață Aplicație" data-category="design" data-plan="consultatie" data-price="Preț personalizat" data-desc="Creăm interfețe intuitive pentru aplicații web, dashboard-uri interne și portaluri de clienți cu fluxuri complexe simplificate." data-deliverables="Design system complet cu stări și componente|Fluxuri de utilizare validate pas cu pas|Specificații directe pentru dezvoltare" data-media="assets/about/portfolio-2.png">Design Interfață Aplicație</button></li>
+                <li><button type="button" class="rfth-service-item" data-service-card data-service-id="design-audit" data-service-title="Audit UX &amp; Optimizare Conversie" data-category="design" data-plan="consultatie" data-price="de la 450 RON" data-desc="Analizăm în detaliu parcursul utilizatorilor pe site-ul actual și îți oferim un plan concret de îmbunătățiri cu impact imediat." data-deliverables="Raport punctual pe ecrane și formulare|Recomandări de structură și copy|Prioritizare clară pentru implementare" data-media="assets/portfolio/23-business-story.jpg">Audit UX &amp; Optimizare Conversie</button></li>
+              </ul>
+            </div>
+
+            <div id="panel-dezvoltare" class="rfth-services-panel" role="tabpanel" aria-labelledby="tab-dezvoltare" data-services-panel="dezvoltare" data-hide-hover-media hidden>
+              <ul class="rfth-services-list">
+                <li><button type="button" class="rfth-service-item" data-service-card data-service-id="dev-prezentare" data-service-title="Site de Prezentare" data-category="dezvoltare" data-plan="pagina-prezentare" data-price="890 RON" data-desc="Website rapid scris 100% custom din zero — fără template-uri greoaie — optimizat pentru prezentarea clară a serviciilor și captarea clienților." data-deliverables="Cod custom HTML/CSS/JS optimizat SEO|Formular de contact și integrare mobilă|100% proprietate asupra codului sursă" data-media="assets/portfolio/05-agency-intro.jpg">Site de Prezentare</button></li>
+                <li><button type="button" class="rfth-service-item" data-service-card data-service-id="dev-corporate" data-service-title="Website Corporate Multi-Pagină" data-category="dezvoltare" data-plan="site-corporate" data-price="2.500 RON" data-desc="Arhitectură multi-pagină completă pentru companii în creștere: servicii, portofoliu, blog, FAQ și sisteme avansate de preluare a cererilor." data-deliverables="Arhitectură multi-pagină și animații fluide|Protecție anti-bot și captare lead-uri în bază de date|Viteză ridicată și scor Core Web Vitals" data-media="assets/portfolio/12-fashion-collage.jpg">Website Corporate Multi-Pagină</button></li>
+                <li><button type="button" class="rfth-service-item" data-service-card data-service-id="dev-ecommerce" data-service-title="Magazin Online (E-Commerce)" data-category="dezvoltare" data-plan="site-corporate" data-price="de la 3.200 RON" data-desc="Magazin online rapid cu filtrare instantanee, gestiune de produse, coș intuitiv și conectare cu procesatorii locali de plăți și curierat." data-deliverables="Catalog cu filtre rapide și variații produs|Plăți cu cardul și notificări automate|Administrare ușoară a comenzilor" data-media="assets/portfolio/14-grand-opening.jpg">Magazin Online (E-Commerce)</button></li>
+                <li><button type="button" class="rfth-service-item" data-service-card data-service-id="dev-landing" data-service-title="Landing Page de Conversie" data-category="dezvoltare" data-plan="pagina-prezentare" data-desc="Pagină ultra-rapidă construită pentru campanii Google Ads sau Meta Ads, cu încărcare instantanee și măsurare precisă a conversiilor." data-deliverables="Încărcare sub 1 secundă și design responsive|Urmărire evenimente CTA și formulare|Testare pe toate ecranele mobile" data-media="assets/portfolio/03-high-heel-opening.jpg">Landing Page de Conversie</button></li>
+                <li><button type="button" class="rfth-service-item" data-service-card data-service-id="dev-webapp" data-service-title="Aplicație Web Custom" data-category="dezvoltare" data-plan="aplicatie-web" data-price="Preț personalizat" data-desc="Soluții software web dezvoltate la comandă: portaluri interne, sisteme de rezervări, calculatoare interactive sau dashboard-uri conectate la API." data-deliverables="Arhitectură modulară pe stack modern|Autentificare sigură și bază de date dedicată|Documentație și suport la lansare" data-media="assets/portfolio/16-arthouse-movie.jpg">Aplicație Web Custom</button></li>
+                <li><button type="button" class="rfth-service-item" data-service-card data-service-id="dev-automatizari" data-service-title="Chatbot AI &amp; Automatizări Lead-uri" data-category="dezvoltare" data-plan="aplicatie-web" data-price="Preț personalizat" data-desc="Automatizăm preluarea solicitărilor 24/7, calificarea lead-urilor și sincronizarea directă cu emailul, Slack-ul sau CRM-ul echipei tale." data-deliverables="Formulare inteligente și asistenți AI dedicați|Notificări instant și stocare securizată|Filtrare spam și protecție Turnstile" data-media="assets/portfolio/15-surreal-face.jpg">Chatbot AI &amp; Automatizări Lead-uri</button></li>
+                <li><button type="button" class="rfth-service-item" data-service-card data-service-id="dev-integrari" data-service-title="Integrări API, Plăți &amp; CRM" data-category="dezvoltare" data-plan="aplicatie-web" data-desc="Conectăm site-ul tău cu procesatori de plăți, sisteme de facturare, calendare de programări și baze de date externe prin API-uri sigure." data-deliverables="Sincronizare sigură între platforme|Validare strictă a datelor și erorilor|Testare cap-coadă în producție" data-media="assets/portfolio/07-art-event.jpg">Integrări API, Plăți &amp; CRM</button></li>
+                <li><button type="button" class="rfth-service-item" data-service-card data-service-id="dev-optimizare" data-service-title="Optimizare Viteză &amp; SEO Tehnic" data-category="dezvoltare" data-plan="site-corporate" data-price="de la 700 RON" data-desc="Curățăm codul, comprimăm resursele media și optimizăm structura semantică astfel încât site-ul să încarce instant și să fie ușor de indexat." data-deliverables="Optimizare imagini, fonturi și scripturi|Structură semantică HTML5 și metadata|Îmbunătățire scor Lighthouse și Core Web Vitals" data-media="assets/portfolio/04-closeup-movie.jpg">Optimizare Viteză &amp; SEO Tehnic</button></li>
+              </ul>
+            </div>
+
+            <div id="panel-mentenanta" class="rfth-services-panel" role="tabpanel" aria-labelledby="tab-mentenanta" data-services-panel="mentenanta" data-hide-hover-media hidden>
+              <ul class="rfth-services-list">
+                <li><button type="button" class="rfth-service-item" data-service-card data-service-id="ment-hosting" data-service-title="Hosting Administrat &amp; Certificat SSL" data-category="mentenanta" data-plan="suport" data-price="de la 250 RON / lună" data-desc="Preluăm complet configurarea domeniului, certificatelor SSL, adreselor DNS și găzduirii pe servere rapide și stabile." data-deliverables="Configurare domeniu, HTTPS și DNS|Monitorizare resurse și viteză server|Asistență tehnică dedicată" data-media="assets/portfolio/01-artistic-eyes.jpg">Hosting Administrat &amp; Certificat SSL</button></li>
+                <li><button type="button" class="rfth-service-item" data-service-card data-service-id="ment-securitate" data-service-title="Securitate, Backup Zilnic &amp; Actualizări" data-category="mentenanta" data-plan="suport" data-price="de la 300 RON / lună" data-desc="Protecție activă împotriva incidentelor, copii de siguranță zilnice și actualizări preventive ca site-ul să rămână sigur fără grija ta." data-deliverables="Backup automat cu restaurare rapidă|Actualizări periodice de securitate|Verificare integritate formulare și baze de date" data-media="assets/portfolio/02-cocktail-invitation.jpg">Securitate, Backup Zilnic &amp; Actualizări</button></li>
+                <li><button type="button" class="rfth-service-item" data-service-card data-service-id="ment-suport" data-service-title="Suport Tehnic &amp; Modificări Lunare" data-category="mentenanta" data-plan="suport" data-price="de la 350 RON / lună" data-desc="Ai echipă tehnică la un mesaj distanță pentru actualizări de conținut, pagini promoționale noi, bannere și ajustări de interfață." data-deliverables="Modificări de texte, imagini și oferte|Intervenții prioritare în max. 72h lucrătoare|Raportare clară la fiecare update" data-media="assets/portfolio/10-camera-fashion.jpg">Suport Tehnic &amp; Modificări Lunare</button></li>
+                <li><button type="button" class="rfth-service-item" data-service-card data-service-id="ment-migrare" data-service-title="Migrare Website &amp; Servere fără Downtime" data-category="mentenanta" data-plan="suport" data-price="de la 500 RON" data-desc="Mutăm website-ul, baza de date și setările de domeniu către o infrastructură mai rapidă fără ca vizitatorii să observe nicio întrerupere." data-deliverables="Clonare și testare în mediu izolat|Propagare DNS asistată fără întrerupere|Verificare completă post-migrare" data-media="assets/portfolio/18-motivational-quote.jpg">Migrare Website &amp; Servere fără Downtime</button></li>
+                <li><button type="button" class="rfth-service-item" data-service-card data-service-id="ment-monitorizare" data-service-title="Monitorizare Uptime &amp; Performanță 24/7" data-category="mentenanta" data-plan="suport" data-price="de la 250 RON / lună" data-desc="Verificăm constant disponibilitatea site-ului și timpii de răspuns ca să intervenim înainte ca o problemă să afecteze clienții." data-deliverables="Alertare instantanee la orice întrerupere|Verificare SSL și formulare active|Monitorizare viteză de încărcare" data-media="assets/portfolio/21-red-blue-spheres.jpg">Monitorizare Uptime &amp; Performanță 24/7</button></li>
+                <li><button type="button" class="rfth-service-item" data-service-card data-service-id="ment-consultanta" data-service-title="Consultanță Tehnică &amp; Extindere Funcționalități" data-category="mentenanta" data-plan="suport" data-price="Preț personalizat" data-desc="Planificăm împreună următoarele module ale afacerii tale, de la pagini noi și campanii dedicate până la integrări software." data-deliverables="Sesiuni 1-la-1 de strategie digitală|Estimări transparente pentru funcții noi|Implementare modulară fără refacere de la zero" data-media="assets/portfolio/24-retro-behind-the-scenes-poster.jpg">Consultanță Tehnică &amp; Extindere Funcționalități</button></li>
+              </ul>
+            </div>
+          </div>
+
+          <figure class="rfth-services-media-slot rfth-services-media-slot--right" data-services-preview="right" aria-hidden="true">
+            <div class="rfth-services-media-frame">
+              <img class="rfth-services-media-img is-current" src="assets/portfolio/05-agency-intro.jpg" alt="Previzualizare serviciu" data-preview-layer="a" />
+              <img class="rfth-services-media-img" src="assets/portfolio/05-agency-intro.jpg" alt="Previzualizare serviciu" data-preview-layer="b" />
+            </div>
+            <figcaption class="rfth-services-media-caption">Click pentru detalii</figcaption>
+          </figure>
+        </div>
+
+        <p class="rfth-services-foot" data-reveal style="--reveal-delay: 160ms">
+          Vrei o ofertă personalizată?
+          <button
+            class="rfth-inline-link"
+            type="button"
+            data-open-contact
+            data-plan="consultatie"
+            data-cta-source="services-editorial-cta"
+            data-track="cta_click"
+            data-track-label="Services Editorial Solicita Consultatie"
+          >
+            Solicită o consultație aici.
+          </button>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-nav-bg="transparent" data-nav-theme="light">
+    <div class="footer-landscape">
+      <img
+        class="footer-landscape__clouds-img"
+        src="assets/footer-clouds.png"
+        alt="Nori atmosferici pe cer"
+        width="960"
+        height="480"
+        loading="lazy"
+        aria-hidden="true"
+      />
+
+      <nav class="footer-arch-nav" aria-label="Navigație footer">
+        <a class="footer-arch-link footer-arch-link--1" href="index.html">Acasă</a>
+        <a class="footer-arch-link footer-arch-link--2" href="despre-noi.html">Despre noi</a>
+        <a class="footer-arch-link footer-arch-link--3" href="servicii.html">Servicii</a>
+        <a class="footer-arch-link footer-arch-link--4" href="portofoliu.html">Portofoliu</a>
+        <a class="footer-arch-link footer-arch-link--5" href="blog.html" hidden>Blog</a>
+        <a class="footer-arch-link footer-arch-link--6" href="#contact-dialog" data-open-contact data-plan="general" data-cta-source="footer-arch-contact">Contact</a>
+      </nav>
+
+      <p class="footer-landscape__wordmark" aria-label="© hrlDEV">
+        <span class="footer-landscape__copyright" aria-hidden="true">&copy;</span><span>hrlDEV</span>
+      </p>
+
+      <img
+        class="footer-landscape__hill-img"
+        src="assets/serFooter.png"
+        alt="Peisaj colinar HrlDEV"
+        width="1800"
+        height="1200"
+        loading="lazy"
+        aria-hidden="true"
+      />
+
+      <button class="footer-scroll-top" type="button" data-scroll-top aria-label="Înapoi sus">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M18 15l-6-6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Sus</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Run For The Hills Editorial Service Detail Popup -->
+  <dialog id="service-detail-dialog" class="modal modal--rfth-service" aria-labelledby="service-detail-title">
+    <div class="rfth-service-modal__bar">
+      <span class="rfth-service-modal__cat" data-service-detail-cat>Design</span>
+      <button class="rfth-service-modal__close" type="button" data-service-detail-close aria-label="Închide detaliile">&times;</button>
+    </div>
+
+    <div class="rfth-service-modal__grid">
+      <div class="rfth-service-modal__media">
+        <img class="rfth-service-modal__img" src="assets/portfolio/06-halftone-quote.jpg" alt="Previzualizare serviciu" data-service-detail-img />
+      </div>
+
+      <div class="rfth-service-modal__content">
+        <h2 id="service-detail-title" class="rfth-service-modal__title" data-service-detail-title>Serviciu HrlDEV</h2>
+        <div class="rfth-service-modal__price-row" data-service-detail-price-row>
+          <span class="rfth-service-modal__price" data-service-detail-price>Preț personalizat</span>
+        </div>
+        <p class="rfth-service-modal__desc" data-service-detail-desc></p>
+        <p class="rfth-service-modal__subhead">Ce este inclus</p>
+        <ul class="rfth-service-modal__list" data-service-detail-list></ul>
+
+        <div class="rfth-service-modal__actions">
+          <button class="rfth-service-modal__cta rfth-service-modal__cta--primary" type="button" data-service-detail-consult>
+            Solicită o consultație
+          </button>
+          <button class="rfth-service-modal__cta rfth-service-modal__cta--secondary" type="button" data-service-detail-book>
+            Programează un apel
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Tactile Duolingo-style Lead Getter Dialog -->
+  <dialog id="contact-dialog" class="modal modal--wizard" aria-labelledby="contact-dialog-title">
+    <div class="modal__header">
+      <h2 id="contact-dialog-title" class="sr-only">Solicită o ofertă</h2>
+      <button class="modal__close wizard-close" type="button" data-modal-close aria-label="Închide fereastra">&times;</button>
+      <div class="wizard-progress" role="progressbar" aria-label="Progres formular" aria-valuemin="0" aria-valuemax="100" aria-valuenow="22" data-wizard-progress>
+        <span class="wizard-progress__fill" data-wizard-progress-fill></span>
+      </div>
+    </div>
+
+    <div class="modal__body">
+      <form id="lead-wizard-form" class="lead-wizard" data-lead-wizard novalidate>
+        <input type="hidden" id="wizard-cta-source" name="cta_source" value="services-wizard" />
+        <input type="hidden" id="wizard-plan" name="plan" value="consultatie" />
+        <input type="hidden" id="wizard-service" name="service" value="" />
+        <div class="honeypot" aria-hidden="true">
+          <label for="wizard-company-url">Website</label>
+          <input type="text" id="wizard-company-url" name="company_url" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="wizard-duo-row">
+          <div class="wizard-mascot" data-wizard-mascot aria-hidden="true">
+            <img class="wizard-mascot__img" src="assets/clear%20glasses.svg" alt="Mascotă HrlDEV" width="56" height="55" />
+          </div>
+          <div class="wizard-bubble" data-wizard-bubble>Ce fel de proiect construim împreună?</div>
+        </div>
+
+        <!-- Step 1: Choose Category -->
+        <div class="wizard-panel" data-wizard-step="1">
+          <h3 class="wizard-panel__title sr-only" data-step-prompt="Ce fel de proiect construim împreună?">Alege categoria</h3>
+          <div class="wizard-choice-grid">
+            <label class="wizard-choice">
+              <input class="sr-only" type="radio" name="category" value="design" />
+              <span class="wizard-choice__label">Design</span>
+              <span class="wizard-choice__check" aria-hidden="true"></span>
+            </label>
+            <label class="wizard-choice">
+              <input class="sr-only" type="radio" name="category" value="dezvoltare" />
+              <span class="wizard-choice__label">Dezvoltare</span>
+              <span class="wizard-choice__check" aria-hidden="true"></span>
+            </label>
+            <label class="wizard-choice">
+              <input class="sr-only" type="radio" name="category" value="mentenanta" />
+              <span class="wizard-choice__label">Mentenanță</span>
+              <span class="wizard-choice__check" aria-hidden="true"></span>
+            </label>
+            <label class="wizard-choice">
+              <input class="sr-only" type="radio" name="category" value="pachete" />
+              <span class="wizard-choice__label">Pachete Ofertă</span>
+              <span class="wizard-choice__check" aria-hidden="true"></span>
+            </label>
+          </div>
+          <span class="field-error" data-wizard-error="category" role="alert"></span>
+        </div>
+
+        <!-- Step 2: Promotional Pack (shown only when Pachete Ofertă is selected) -->
+        <div class="wizard-panel" data-wizard-step="2" hidden>
+          <h3 class="wizard-panel__title sr-only" data-step-prompt="Super! Care pachet promoțional te interesează?">Care pachet te interesează?</h3>
+          <div class="wizard-choice-grid">
+            <label class="wizard-choice">
+              <input class="sr-only" type="radio" name="pack" value="Pachet Start Digital" />
+              <span class="wizard-choice__label">Pachet Start Digital</span>
+              <span class="wizard-choice__check" aria-hidden="true"></span>
+            </label>
+            <label class="wizard-choice">
+              <input class="sr-only" type="radio" name="pack" value="Pachet Business Complet" />
+              <span class="wizard-choice__label">Pachet Business Complet</span>
+              <span class="wizard-choice__check" aria-hidden="true"></span>
+            </label>
+            <label class="wizard-choice">
+              <input class="sr-only" type="radio" name="pack" value="Pachet E-Commerce Launch" />
+              <span class="wizard-choice__label">Pachet E-Commerce Launch</span>
+              <span class="wizard-choice__check" aria-hidden="true"></span>
+            </label>
+            <label class="wizard-choice">
+              <input class="sr-only" type="radio" name="pack" value="Pachet Scale &amp; Automatizare" />
+              <span class="wizard-choice__label">Pachet Scale &amp; Automatizare</span>
+              <span class="wizard-choice__check" aria-hidden="true"></span>
+            </label>
+          </div>
+          <span class="field-error" data-wizard-error="pack" role="alert"></span>
+        </div>
+
+        <!-- Step 3: Phone & Email -->
+        <div class="wizard-panel" data-wizard-step="3" hidden>
+          <h3 class="wizard-panel__title sr-only" data-step-prompt="Unde te putem contacta?">Date de contact</h3>
+
+          <div class="form-field">
+            <label for="wizard-phone">Telefon *</label>
+            <input type="tel" id="wizard-phone" name="phone" required maxlength="30" autocomplete="tel"
+              placeholder="+40 7xx xxx xxx" aria-describedby="err-wizard-phone" />
+            <span class="field-error" id="err-wizard-phone" data-wizard-error="phone" role="alert"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="wizard-email">Email *</label>
+            <input type="email" id="wizard-email" name="email" required maxlength="200" autocomplete="email"
+              placeholder="nume@companie.ro" aria-describedby="err-wizard-email" />
+            <span class="field-error" id="err-wizard-email" data-wizard-error="email" role="alert"></span>
+          </div>
+        </div>
+
+        <!-- Step 4: Available Days to Receive a Call -->
+        <div class="wizard-panel" data-wizard-step="4" hidden>
+          <h3 class="wizard-panel__title sr-only" data-step-prompt="În ce zile îți prinde bine un apel?">În ce zile te putem suna?</h3>
+          <div class="wizard-choice-grid">
+            <label class="wizard-choice">
+              <input class="sr-only" type="checkbox" name="call_days" value="Luni" />
+              <span class="wizard-choice__label">Luni</span>
+              <span class="wizard-choice__check" aria-hidden="true"></span>
+            </label>
+            <label class="wizard-choice">
+              <input class="sr-only" type="checkbox" name="call_days" value="Marți" />
+              <span class="wizard-choice__label">Marți</span>
+              <span class="wizard-choice__check" aria-hidden="true"></span>
+            </label>
+            <label class="wizard-choice">
+              <input class="sr-only" type="checkbox" name="call_days" value="Miercuri" />
+              <span class="wizard-choice__label">Miercuri</span>
+              <span class="wizard-choice__check" aria-hidden="true"></span>
+            </label>
+            <label class="wizard-choice">
+              <input class="sr-only" type="checkbox" name="call_days" value="Joi" />
+              <span class="wizard-choice__label">Joi</span>
+              <span class="wizard-choice__check" aria-hidden="true"></span>
+            </label>
+            <label class="wizard-choice">
+              <input class="sr-only" type="checkbox" name="call_days" value="Vineri" />
+              <span class="wizard-choice__label">Vineri</span>
+              <span class="wizard-choice__check" aria-hidden="true"></span>
+            </label>
+            <label class="wizard-choice">
+              <input class="sr-only" type="checkbox" name="call_days" value="Sâmbătă" />
+              <span class="wizard-choice__label">Sâmbătă</span>
+              <span class="wizard-choice__check" aria-hidden="true"></span>
+            </label>
+          </div>
+          <span class="field-error" data-wizard-error="days" role="alert"></span>
+        </div>
+
+        <!-- Step 5: Preferred Call Hours & Cloudflare Turnstile -->
+        <div class="wizard-panel" data-wizard-step="5" hidden>
+          <h3 class="wizard-panel__title sr-only" data-step-prompt="Ultimul detaliu — în ce interval orar să te sunăm?">În ce interval orar?</h3>
+          <div class="wizard-choice-grid">
+            <label class="wizard-choice">
+              <input class="sr-only" type="checkbox" name="call_intervals" value="09:00 – 12:00" />
+              <span class="wizard-choice__label">09:00 – 12:00</span>
+              <span class="wizard-choice__check" aria-hidden="true"></span>
+            </label>
+            <label class="wizard-choice">
+              <input class="sr-only" type="checkbox" name="call_intervals" value="12:00 – 15:00" />
+              <span class="wizard-choice__label">12:00 – 15:00</span>
+              <span class="wizard-choice__check" aria-hidden="true"></span>
+            </label>
+            <label class="wizard-choice">
+              <input class="sr-only" type="checkbox" name="call_intervals" value="15:00 – 18:00" />
+              <span class="wizard-choice__label">15:00 – 18:00</span>
+              <span class="wizard-choice__check" aria-hidden="true"></span>
+            </label>
+            <label class="wizard-choice">
+              <input class="sr-only" type="checkbox" name="call_intervals" value="18:00 – 20:00" />
+              <span class="wizard-choice__label">18:00 – 20:00</span>
+              <span class="wizard-choice__check" aria-hidden="true"></span>
+            </label>
+          </div>
+          <span class="field-error" data-wizard-error="intervals" role="alert"></span>
+
+          <div class="turnstile-wrap">
+            <div id="turnstile-widget" class="turnstile-box" data-turnstile-widget></div>
+            <span class="field-error" data-wizard-error="turnstile" role="alert"></span>
+          </div>
+
+          <div id="wizard-status" class="form-status" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="wizard-nav">
+          <button class="btn btn-secondary btn--sm" type="button" data-wizard-prev hidden>Înapoi</button>
+          <div class="wizard-nav__right">
+            <button class="btn btn-primary btn--sm" type="button" data-wizard-next>Continuă</button>
+            <button id="wizard-submit" class="btn btn-primary btn--sm" type="submit" hidden>Trimite</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="wizard-complete" data-wizard-complete hidden role="status" aria-live="polite">
+        <div class="wizard-complete__badge" data-wizard-complete-badge aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+        </div>
+        <h3 class="wizard-complete__title">Am primit informațiile tale!</h3>
+        <p class="wizard-complete__text">
+          Îți mulțumim! Am înregistrat solicitarea ta și te vom contacta în intervalul ales.
+        </p>
+        <button class="btn wizard-complete__btn" type="button" data-wizard-done>Închide</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+
+</html>

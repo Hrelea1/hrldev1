@@ -1,0 +1,8 @@
+# Supabase connection & local secrets (copy config.example.js -> config.js)
+config.js
+.env
+.env.*
+
+# OS artifacts
+.DS_Store
+Thumbs.db

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Articol</title>
+  <meta name="description"
+    content="Template reutilizabil de articol editorial HrlDEV cu titlu, autor, text pe două coloane și galerie vizuală pe întreaga lățime." />
+  <link rel="icon" type="image/svg+xml" href="assets/clear%20glasses.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <script src="config.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+
+<body class="page-blog-article">
+  <a class="skip-link" href="#main">Sari la conținut</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="HrlDEV — Pagina principală">
+        <img class="brand__mascot" src="assets/invertlogo.svg" alt="Logo HrlDEV" width="44" height="43" />
+      </a>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav"
+        aria-label="Deschide meniul">
+        <span class="nav-toggle__bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navigație principală">
+        <div class="site-nav__group site-nav__group--left">
+          <a class="nav-link" href="portofoliu.html">Portofoliu</a>
+          <a class="nav-link" href="servicii.html">Servicii</a>
+          <a class="nav-link" href="blog.html" hidden>Blog</a>
+        </div>
+        <div class="site-nav__group site-nav__group--right">
+          <a class="nav-link" href="faq.html" hidden>FAQs</a>
+          <a class="nav-link" href="despre-noi.html">Despre noi</a>
+          <button class="nav-link nav-link--btn" type="button" data-open-contact data-plan="general"
+            data-cta-source="header-blog-article" data-track="cta_click" data-track-label="Header Contact">
+            Contact
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Pure White Editorial Blog Article Template (Standardized 40vh cover + 75vw article + 125vh raw media) -->
+    <section class="curtain-section curtain-sheet--white rfth-article-page" id="articol" data-curtain
+      data-nav-bg="#ffffff" data-nav-theme="light" aria-labelledby="article-title">
+      <!-- Top Cover Image: 40% viewport height cu filtru tint -->
+      <div class="rfth-article-cover" data-nav-bg="transparent" data-nav-theme="dark">
+        <!-- Înlocuiește div-ul de mai jos cu imaginea de copertă (clasa rfth-article-cover__img) -->
+        <div class="rfth-article-cover__placeholder" aria-hidden="true">
+          <span class="rfth-article-cover__placeholder-kicker">COPERTĂ ARTICOL · 40VH · FILTRU TINT</span>
+        </div>
+      </div>
+
+      <div class="rfth-article-container">
+        <!-- =========================================================================
+             TEMPLATE STANDARDIZAT ARTICOL BLOG:
+             1. Duplică acest fișier (ex: blog-titlu-articol.html)
+             2. Înlocuiește cover-ul (.rfth-article-cover__placeholder) cu un element imagine (clasa rfth-article-cover__img)
+             3. Actualizează titlul (h1.rfth-article-title) și autorul (h3.rfth-article-author)
+             4. Scrie textul în cele două coloane (.rfth-article-columns) folosind h2.rfth-article-subhead și p
+             5. Adaugă imaginile dedesubt ca figure.rfth-article-media (clasa rfth-article-media__img) — 75vw × 125vh, fără colțuri rotunjite
+             ========================================================================= -->
+        <article class="rfth-article">
+          <header class="rfth-article-header" data-reveal>
+            <h1 id="article-title" class="rfth-article-title">Titlu articol placeholder — Design &amp; Structură</h1>
+            <h3 class="rfth-article-author">de David · HrlDEV</h3>
+          </header>
+
+          <div class="rfth-article-columns" data-reveal style="--reveal-delay: 50ms">
+            <div class="rfth-article-col">
+              <h2 class="rfth-article-subhead">Subtitlu secțiune unu — Context</h2>
+              <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. În acest paragraf introductiv placeholder poți
+                prezenta contextul temei, observația din spatele proiectului sau problema de design identificată
+                împreună cu clientul. Textul rămâne încadrat strict în coloana de 75% din lățimea ecranului, cu spațiere
+                strânsă între cele două coloane editoriale.
+              </p>
+              <p>
+                Fiecare decizie vizuală pornește de la o structură clară a informației: ce trebuie să înțeleagă
+                cititorul din prima privire, cum curge povestea pe verticală și cum susțin imaginile brute mesajul fără
+                ornamente inutile sau cadre încărcate.
+              </p>
+            </div>
+
+            <div class="rfth-article-col">
+              <h2 class="rfth-article-subhead">Subtitlu secțiune doi — Proces</h2>
+              <p>
+                În coloana din dreapta continui ideea cu pașii concreți, observațiile de atelier sau deciziile tehnice
+                din spatele execuției. Spațiul redus dintre coloane păstrează densitatea și ritmul unei pagini de
+                revistă tipărite.
+              </p>
+              <p>
+                Sub text, fără nicio linie despărțitoare sau grilă artificială, intră direct fișierele media pe întreaga
+                lățime a containerului de 75%, cu margini drepte și înălțime generoasă de 125% din ecran, într-o
+                estetică brută și directă.
+              </p>
+            </div>
+          </div>
+
+          <div class="rfth-article-gallery" data-reveal style="--reveal-delay: 90ms">
+            <figure class="rfth-article-media">
+              <!-- Înlocuiește div-ul placeholder cu imaginea articolului (clasa rfth-article-media__img) -->
+              <div class="rfth-article-media__placeholder rfth-article-media__placeholder--dark">
+                <span class="rfth-article-media__placeholder-kicker">MEDIA 01 · RAW 75VW × 125VH</span>
+                <span class="rfth-article-media__placeholder-title">Aici intră primul vizual brut al articolului</span>
+              </div>
+            </figure>
+
+            <figure class="rfth-article-media">
+              <!-- Înlocuiește div-ul placeholder cu a doua imagine a articolului (clasa rfth-article-media__img) -->
+              <div class="rfth-article-media__placeholder rfth-article-media__placeholder--light">
+                <span class="rfth-article-media__placeholder-kicker">MEDIA 02 · RAW 75VW × 125VH</span>
+                <span class="rfth-article-media__placeholder-title">Aici intră al doilea vizual sau planșa
+                  tehnică</span>
+              </div>
+            </figure>
+
+            <figure class="rfth-article-media">
+              <!-- Înlocuiește div-ul placeholder cu a treia imagine a articolului (clasa rfth-article-media__img) -->
+              <div class="rfth-article-media__placeholder rfth-article-media__placeholder--dark">
+                <span class="rfth-article-media__placeholder-kicker">MEDIA 03 · RAW 75VW × 125VH</span>
+                <span class="rfth-article-media__placeholder-title">Poți adăuga oricâte blocuri media în stivă</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="site-footer" data-nav-bg="transparent" data-nav-theme="light">
+    <div class="footer-landscape">
+      <img class="footer-landscape__clouds-img" src="assets/footer-clouds.png" alt="Nori atmosferici pe cer" width="960"
+        height="480" loading="lazy" aria-hidden="true" />
+
+      <nav class="footer-arch-nav" aria-label="Navigație footer">
+        <a class="footer-arch-link footer-arch-link--1" href="index.html">Acasă</a>
+        <a class="footer-arch-link footer-arch-link--2" href="despre-noi.html">Despre noi</a>
+        <a class="footer-arch-link footer-arch-link--3" href="servicii.html">Servicii</a>
+        <a class="footer-arch-link footer-arch-link--4" href="portofoliu.html">Portofoliu</a>
+        <a class="footer-arch-link footer-arch-link--5" href="blog.html" hidden>Blog</a>
+        <a class="footer-arch-link footer-arch-link--6" href="#contact-dialog" data-open-contact data-plan="general"
+          data-cta-source="footer-arch-contact">Contact</a>
+      </nav>
+
+      <p class="footer-landscape__wordmark" aria-label="© hrlDEV">
+        <span class="footer-landscape__copyright" aria-hidden="true">&copy;</span><span>hrlDEV</span>
+      </p>
+
+      <img class="footer-landscape__hill-img" src="assets/serFooter.png" alt="Peisaj colinar HrlDEV" width="1800"
+        height="1200" loading="lazy" aria-hidden="true" />
+
+      <button class="footer-scroll-top" type="button" data-scroll-top aria-label="Înapoi sus">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M18 15l-6-6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+        <span>Sus</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Shared Native <dialog> Lead Capture Modal -->
+  <dialog id="contact-dialog" class="modal" aria-labelledby="contact-dialog-title">
+    <div class="modal__header">
+      <div>
+        <h2 id="contact-dialog-title" class="modal__title">Hai să discutăm despre proiectul tău</h2>
+        <p class="modal__subtitle">Completează formularul și revenim cu o propunere clară.</p>
+      </div>
+      <button class="modal__close" type="button" data-modal-close aria-label="Închide fereastra">&times;</button>
+    </div>
+    <div class="modal__body">
+      <form id="lead-form" class="lead-form" novalidate>
+        <input type="hidden" id="lead-cta-source" name="cta_source" value="contact" />
+        <div class="honeypot" aria-hidden="true">
+          <label for="lead-company-url">Website</label>
+          <input type="text" id="lead-company-url" name="company_url" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="form-field">
+          <label for="lead-name">Nume complet *</label>
+          <input type="text" id="lead-name" name="name" required autocomplete="name" aria-describedby="err-name" />
+          <span class="field-error" id="err-name" data-error-for="name"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="lead-email">Email *</label>
+          <input type="email" id="lead-email" name="email" required autocomplete="email" aria-describedby="err-email" />
+          <span class="field-error" id="err-email" data-error-for="email"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="lead-phone">Telefon (opțional)</label>
+          <input type="tel" id="lead-phone" name="phone" autocomplete="tel" aria-describedby="err-phone" />
+          <span class="field-error" id="err-phone" data-error-for="phone"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="lead-plan">Pachet / subiect</label>
+          <select id="lead-plan" name="plan">
+            <option value="general">Întrebare generală</option>
+            <option value="consultatie">Consultație gratuită</option>
+            <option value="pagina-prezentare">Pagină de prezentare (890 RON)</option>
+            <option value="site-corporate">Site Corporate (2500 RON)</option>
+            <option value="aplicatie-web">Aplicație Web (Preț personalizat)</option>
+            <option value="suport">Suport tehnic</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="lead-message">Despre proiect *</label>
+          <textarea id="lead-message" name="message" required
+            placeholder="Spune-ne pe scurt ce dorești să construiești..." aria-describedby="err-message"></textarea>
+          <span class="field-error" id="err-message" data-error-for="message"></span>
+        </div>
+
+        <div id="lead-status" class="form-status" role="status" aria-live="polite"></div>
+
+        <button id="lead-submit" class="btn btn-primary" type="submit">Trimite solicitarea</button>
+      </form>
+    </div>
+  </dialog>
+</body>
+
+</html>

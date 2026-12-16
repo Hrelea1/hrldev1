@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HrlDEV</title>
+  <meta name="description"
+    content="Descoperă procesul HrlDEV, de la consultație și design până la programare custom, mentenanță și suport tehnic." />
+  <link rel="icon" type="image/svg+xml" href="assets/clear%20glasses.svg" />
+  <!-- ponytail: Google Fonts Inter with display=swap; upgrade path: self-host subsetted WOFF2 in assets/fonts/ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <script src="config.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="hero-wave.js" defer></script>
+</head>
+
+<body class="page-home">
+  <a class="skip-link" href="#main">Sari la conținut</a>
+
+  <!-- Shared SVG symbols (reused across all pricing checkmarks — zero duplicate icon files) -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="sr-only" aria-hidden="true">
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity="0.1" />
+      <path d="M8 12.5l2.6 2.6L16.5 9.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round" />
+    </symbol>
+  </svg>
+
+  <!-- ponytail: static header/footer/modal duplicated across 4 HTML files for zero FOUC and file:// support;
+       upgrade path: introduce a minimal SSG or partial include script if page count exceeds ~6-8. -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="HrlDEV — Pagina principală">
+        <img class="brand__mascot" src="assets/invertlogo.svg" alt="Logo HrlDEV" width="44" height="43" />
+      </a>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav"
+        aria-label="Deschide meniul">
+        <span class="nav-toggle__bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navigație principală">
+        <div class="site-nav__group site-nav__group--left">
+          <a class="nav-link" href="portofoliu.html">Portofoliu</a>
+          <a class="nav-link" href="servicii.html">Servicii</a>
+          <a class="nav-link" href="blog.html" hidden>Blog</a>
+        </div>
+        <div class="site-nav__group site-nav__group--right">
+          <a class="nav-link" href="faq.html" hidden>FAQs</a>
+          <a class="nav-link" href="despre-noi.html">Despre noi</a>
+          <button class="nav-link nav-link--btn" type="button" data-open-contact data-plan="general"
+            data-cta-source="header-home" data-track="cta_click" data-track-label="Header Contact">
+            Contact
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Curtain 1: Full-Page Starry Night Hero + Scroll Cue -->
+    <section class="hero curtain-section" data-curtain data-nav-bg="transparent" data-nav-theme="dark"
+      aria-labelledby="hero-title">
+      <div class="hero-painting-reveal" data-hero-reveal aria-hidden="true">
+        <img class="hero-painting-reveal__img" src="assets/starry-night.jpg"
+          alt="Noaptea înstelată de Vincent van Gogh (1889)" width="1280" height="1014" />
+      </div>
+      <canvas class="hero-wave-canvas" data-hero-wave="starry-night" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="hero__content hero__content--centered" data-reveal>
+          <div class="hero__text">
+            <h1 id="hero-title" class="display-h1">Ai nevoie de pagină web?</h1>
+            <p class="lead-lg hero__lead">
+              Descoperă procesul nostru, de la consultație și design până la programare, mentenanță și suport tehnic
+            </p>
+          </div>
+          <div class="hero__actions">
+            <a class="btn btn-primary" href="servicii.html" data-track="cta_click"
+              data-track-label="Hero Vezi servicii">
+              Vezi servicii
+            </a>
+            <a class="btn btn-secondary" href="blog-articol.html" data-track="cta_click"
+              data-track-label="Hero Descopera procesul" hidden>
+              Descoperă procesul
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <a class="hero-scroll-cue" href="#despre-noi" aria-label="Derulează către conținut">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </a>
+    </section>
+
+    <!-- Curtain 2: Compact White Editorial Manifesto -->
+    <section class="curtain-section curtain-sheet--white curtain-sheet--center rfth-manifesto" id="despre-noi"
+      data-curtain data-nav-bg="#ffffff" data-nav-theme="light" aria-labelledby="intro-title">
+      <div class="container rfth-manifesto__inner" data-expandable-copy data-reveal>
+        <h2 id="intro-title" class="rfth-heading">Ce este o pagină web</h2>
+        <p class="rfth-serif-copy" data-expand-short>
+          O pagină web este reprezentantul afacerii tale în mediul online; nu este doar un instrument de marketing, ci o
+          parte esențială din identitatea firmei. Aceasta poate îndeplini multe funcții
+        </p>
+        <p id="intro-full-copy" class="rfth-serif-copy rfth-serif-copy--wide rfth-serif-copy--full" data-expand-full
+          hidden>
+          O pagină web este reprezentantul afacerii tale în mediul online; nu este doar un instrument de marketing, ci o
+          parte esențială din identitatea firmei. Aceasta poate îndeplini multe funcții: de la prezentarea serviciilor
+          și ofertelor sau vânzarea de produse, până la procese din „spatele cortinei”, cum ar fi gestiunea
+          inventarului, sistemele de administrare a clienților și automatizările complexe. Indiferent de nevoile tale, o
+          pagină web s-a dovedit mereu utilă pentru a aduce atenția clienților mai aproape, deoarece statisticile arată
+          că aceasta crește vizibilitatea cu 300% în primele 6 până la 12 luni. În momentul de față, 62% dintre
+          afacerile din România au deja un site.
+        </p>
+        <button class="rfth-link rfth-link--btn" type="button" data-expand-toggle data-label-more="Citește mai mult"
+          data-label-less="Arată mai puțin" aria-expanded="false" aria-controls="intro-full-copy" data-track="cta_click"
+          data-track-label="Intro Citeste mai mult">
+          Citește mai mult
+        </button>
+      </div>
+    </section>
+
+    <!-- Curtain 3: Full-Screen Ambient Studio Video -->
+    <section class="curtain-section curtain-sheet--black rfth-video-curtain" data-curtain data-nav-bg="#000000"
+      data-nav-theme="dark" aria-label="Prezentare video HrlDEV">
+      <video class="rfth-video-curtain__media" autoplay muted loop playsinline preload="auto"
+        poster="assets/david-poster.jpg" data-ambient-video>
+        <source src="assets/david.mp4" type="video/mp4" />
+      </video>
+    </section>
+
+    <!-- Curtain 4: Dark Featured Projects Asymmetric Showcase (#portofoliu) -->
+    <section class="curtain-section curtain-sheet--black rfth-projects" id="portofoliu" data-curtain
+      data-nav-bg="#000000" data-nav-theme="dark" aria-labelledby="projects-title">
+      <div class="container rfth-projects__inner">
+        <header class="rfth-projects__head" data-reveal>
+          <h2 id="projects-title" class="rfth-heading rfth-heading--light">Proiecte selectate</h2>
+        </header>
+
+        <div class="rfth-featured-layout">
+          <!-- Row 1: 3 Equal Columns -->
+          <div class="rfth-featured-row rfth-featured-row--three">
+            <article class="rfth-project-card" data-reveal>
+              <button class="rfth-project-card__media" type="button" data-lightbox-open
+                data-lightbox-title="STAND ON YOUR OWN"
+                data-lightbox-desc="Portret halftone roșu-negru cu tipografie circulară pentru seria editorială 2026."
+                data-lightbox-asset="assets/portfolio/06-halftone-quote.jpg"
+                aria-label="Previzualizează proiectul STAND ON YOUR OWN">
+                <img class="rfth-project-card__img" src="assets/portfolio/06-halftone-quote.jpg"
+                  alt="Poster STAND ON YOUR OWN — portret halftone roșu-negru și tipografie circulară" width="900"
+                  height="1273" loading="lazy" />
+              </button>
+              <div class="rfth-project-card__body">
+                <h3 class="rfth-project-card__title">STAND ON YOUR OWN</h3>
+                <p class="rfth-project-card__desc">Portret halftone roșu-negru cu tipografie circulară pentru seria
+                  editorială 2026.</p>
+                <ul class="rfth-tags" aria-label="Etichete proiect">
+                  <li class="rfth-tag">Artă &amp; Expoziții</li>
+                  <li class="rfth-tag">Editorial</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="rfth-project-card" data-reveal style="--reveal-delay: 80ms">
+              <button class="rfth-project-card__media" type="button" data-lightbox-open
+                data-lightbox-title="FESTIVAL DE ARTĂ"
+                data-lightbox-desc="Serigrafie halftone albastru ultramarin și compoziție ritmică pentru festivaluri."
+                data-lightbox-asset="assets/portfolio/09-art-festival.jpg"
+                aria-label="Previzualizează proiectul FESTIVAL DE ARTĂ">
+                <img class="rfth-project-card__img" src="assets/portfolio/09-art-festival.jpg"
+                  alt="Poster FESTIVAL DE ARTĂ — serigrafie halftone albastru ultramarin" width="900" height="1273"
+                  loading="lazy" />
+              </button>
+              <div class="rfth-project-card__body">
+                <h3 class="rfth-project-card__title">FESTIVAL DE ARTĂ</h3>
+                <p class="rfth-project-card__desc">Serigrafie halftone albastru ultramarin și compoziție ritmică pentru
+                  festivaluri.</p>
+                <ul class="rfth-tags" aria-label="Etichete proiect">
+                  <li class="rfth-tag">Artă &amp; Expoziții</li>
+                  <li class="rfth-tag">Branding</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="rfth-project-card" data-reveal style="--reveal-delay: 160ms">
+              <button class="rfth-project-card__media" type="button" data-lightbox-open
+                data-lightbox-title="EXIT · EXPOZIȚIE 14/12"
+                data-lightbox-desc="Afiș de expoziție de artă contemporană pe fundal antracit cu accente ocre."
+                data-lightbox-asset="assets/portfolio/11-contemporary-exhibition.jpg"
+                aria-label="Previzualizează proiectul EXIT EXPOZIȚIE 14/12">
+                <img class="rfth-project-card__img" src="assets/portfolio/11-contemporary-exhibition.jpg"
+                  alt="Poster EXIT Expoziție de artă contemporană pe fundal antracit" width="900" height="1273"
+                  loading="lazy" />
+              </button>
+              <div class="rfth-project-card__body">
+                <h3 class="rfth-project-card__title">EXIT · EXPOZIȚIE 14/12</h3>
+                <p class="rfth-project-card__desc">Afiș de expoziție de artă contemporană pe fundal antracit cu accente
+                  ocre.</p>
+                <ul class="rfth-tags" aria-label="Etichete proiect">
+                  <li class="rfth-tag">Artă &amp; Expoziții</li>
+                  <li class="rfth-tag">Branding</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <!-- Row 2: Wide Feature (2fr) + Live Reel (1fr) -->
+          <div class="rfth-featured-row rfth-featured-row--wide-left">
+            <article class="rfth-project-card rfth-project-card--wide" data-reveal>
+              <button class="rfth-project-card__media rfth-project-card__media--paper" type="button" data-lightbox-open
+                data-lightbox-title="HI! HRLDEV STUDIO"
+                data-lightbox-desc="Manifest grafic de agenție creativă: tipografie masivă și duotone roșu-negru."
+                data-lightbox-asset="assets/portfolio/05-agency-intro.jpg"
+                aria-label="Previzualizează proiectul HI! HRLDEV STUDIO">
+                <img class="rfth-project-card__img" src="assets/portfolio/05-agency-intro.jpg"
+                  alt="Poster HI! HRLDEV STUDIO — manifest grafic de agenție creativă" width="900" height="1273"
+                  loading="lazy" />
+              </button>
+              <div class="rfth-project-card__body">
+                <h3 class="rfth-project-card__title">HI! HRLDEV STUDIO</h3>
+                <p class="rfth-project-card__desc">Manifest grafic de agenție creativă: tipografie masivă și duotone
+                  roșu-negru.</p>
+                <ul class="rfth-tags" aria-label="Etichete proiect">
+                  <li class="rfth-tag">Branding</li>
+                  <li class="rfth-tag">Editorial</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="rfth-project-card" data-reveal style="--reveal-delay: 80ms">
+              <button class="rfth-project-card__media" type="button" data-lightbox-open
+                data-lightbox-title="BY HRLDEV · RETRO REEL"
+                data-lightbox-desc="Motion reel editorial cu introducere CRT retro și tranziție fashion în natură."
+                data-lightbox-asset="assets/portfolio/24-retro-behind-the-scenes.mp4"
+                aria-label="Previzualizează proiectul video BY HRLDEV RETRO REEL">
+                <video class="rfth-project-card__video" autoplay muted loop playsinline preload="metadata"
+                  poster="assets/portfolio/24-retro-behind-the-scenes-poster.jpg" data-ambient-video>
+                  <source src="assets/portfolio/24-retro-behind-the-scenes.mp4" type="video/mp4" />
+                </video>
+              </button>
+              <div class="rfth-project-card__body">
+                <h3 class="rfth-project-card__title">BY HRLDEV · RETRO REEL</h3>
+                <p class="rfth-project-card__desc">Motion reel editorial cu introducere CRT retro și tranziție fashion
+                  în natură.</p>
+                <ul class="rfth-tags" aria-label="Etichete proiect">
+                  <li class="rfth-tag">Social &amp; Motion</li>
+                  <li class="rfth-tag">Fashion</li>
+                  <li class="rfth-tag">Branding</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <!-- Row 3: Tall Feature (1fr) + Wide Poster Showcase (2fr) -->
+          <div class="rfth-featured-row rfth-featured-row--wide-right">
+            <article class="rfth-project-card" data-reveal>
+              <button class="rfth-project-card__media" type="button" data-lightbox-open
+                data-lightbox-title="TOMATO PRINT"
+                data-lightbox-desc="Ilustrație artizanală cu textură de pastel și cadru grafic pentru bistrouri."
+                data-lightbox-asset="assets/portfolio/19-tomato-poster.jpg"
+                aria-label="Previzualizează proiectul TOMATO PRINT">
+                <img class="rfth-project-card__img" src="assets/portfolio/19-tomato-poster.jpg"
+                  alt="Poster ilustrat TOMATO PRINT în pastel roșu și verde" width="900" height="1273" loading="lazy" />
+              </button>
+              <div class="rfth-project-card__body">
+                <h3 class="rfth-project-card__title">TOMATO PRINT</h3>
+                <p class="rfth-project-card__desc">Ilustrație artizanală cu textură de pastel și cadru grafic pentru
+                  bistrouri.</p>
+                <ul class="rfth-tags" aria-label="Etichete proiect">
+                  <li class="rfth-tag">Hospitality</li>
+                  <li class="rfth-tag">Artă &amp; Expoziții</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="rfth-project-card rfth-project-card--wide" data-reveal style="--reveal-delay: 80ms">
+              <button class="rfth-project-card__media rfth-project-card__media--paper rfth-project-card__media--stone"
+                type="button" data-lightbox-open data-lightbox-title="SURREAL · 2026"
+                data-lightbox-desc="Poster de film cu siluetă grafică dinamică și tipografie bold elvețiană."
+                data-lightbox-asset="assets/portfolio/17-surreal-movie.jpg"
+                aria-label="Previzualizează proiectul SURREAL 2026">
+                <img class="rfth-project-card__img" src="assets/portfolio/17-surreal-movie.jpg"
+                  alt="Poster de film SURREAL 2026 cu siluetă monocromă" width="900" height="1273" loading="lazy" />
+              </button>
+              <div class="rfth-project-card__body">
+                <h3 class="rfth-project-card__title">SURREAL · 2026</h3>
+                <p class="rfth-project-card__desc">Poster de film cu siluetă grafică dinamică și tipografie bold
+                  elvețiană.</p>
+                <ul class="rfth-tags" aria-label="Etichete proiect">
+                  <li class="rfth-tag">Editorial &amp; Film</li>
+                  <li class="rfth-tag">Branding</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <footer class="rfth-projects__foot" data-reveal>
+          <a class="rfth-link rfth-link--light" href="portofoliu.html" data-track="cta_click"
+            data-track-label="Projects Vezi mai multe proiecte">
+            Vezi mai multe proiecte
+          </a>
+        </footer>
+      </div>
+    </section>
+
+    <!-- Curtain 5: Full-Bleed Showcase #1 (snippets/Vero/index.html) -->
+    <section class="showcase-project curtain-section" data-curtain data-showcase-project="project-1"
+      aria-label="Sidor Recovery &amp; Wellness — Previzualizare interactivă">
+      <div class="showcase-stage" data-nav-bg="#2940ff" data-nav-theme="dark">
+        <div class="showcase-shell" data-showcase-shell>
+          <iframe class="showcase-frame" src="snippets/Vero/index.html"
+            title="Sidor Recovery &amp; Wellness — Previzualizare interactivă" sandbox="allow-scripts allow-forms"
+            loading="lazy"></iframe>
+          <button class="showcase-shield" type="button" data-showcase-unlock
+            aria-label="Click să interacționezi cu Sidor Recovery &amp; Wellness">
+            <span class="showcase-shield__touch-hint">Click să interacționezi</span>
+          </button>
+          <div class="showcase-cursor" data-showcase-cursor aria-hidden="true">Click să interacționezi</div>
+        </div>
+
+        <p class="showcase-exit-hint" data-showcase-exit-hint aria-live="polite">
+          Atinge în afara chenarului sau apasă Esc pentru a ieși
+        </p>
+      </div>
+
+      <div class="showcase-info" data-nav-bg="#ffffff" data-nav-theme="light">
+        <div class="container showcase-info__inner">
+          <p class="showcase-info__credit">HrlDEV Studio</p>
+          <div class="showcase-info__content">
+            <div class="showcase-info__meta">
+              <div><span>Data</span><strong>14 Februarie 2026</strong></div>
+              <div><span>Studio</span><strong>HrlDEV Studio</strong></div>
+            </div>
+            <h2 class="showcase-info__title">Sidor Recovery &amp; Wellness</h2>
+            <p class="showcase-info__desc">
+              Clinică de recuperare medicală, remodelare corporală și wellness din Sînmartin, Oradea — pagini dedicate
+              pentru servicii, echipă, cazare și programări.
+            </p>
+            <p class="showcase-info__credits">Credits: <a href="despre-noi.html">HrlDEV Studio</a></p>
+            <ul class="showcase-info__tags" aria-label="Etichete proiect">
+              <li class="showcase-info__tag">Web Design</li>
+              <li class="showcase-info__tag">Multi-Pagină</li>
+              <li class="showcase-info__tag">Wellness</li>
+            </ul>
+          </div>
+          <div class="showcase-info__actions">
+            <a class="showcase-info__circle-btn" href="snippets/Vero/index.html" target="_blank"
+              rel="noopener noreferrer" aria-label="Deschide Sidor Recovery &amp; Wellness în fereastră nouă">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </a>
+            <button class="showcase-info__circle-btn" type="button" data-showcase-focus
+              aria-label="Înapoi la previzualizarea Sidor Recovery &amp; Wellness">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curtain 6: Full-Bleed Showcase #2 (snippets/Parrdone-main/index.html) -->
+    <section class="showcase-project curtain-section" data-curtain data-showcase-project="project-2"
+      aria-label="ParrDone — Previzualizare interactivă">
+      <div class="showcase-stage" data-nav-bg="#e62b1e" data-nav-theme="dark">
+        <div class="showcase-shell" data-showcase-shell>
+          <iframe class="showcase-frame" src="snippets/Parrdone-main/index.html"
+            title="ParrDone — Previzualizare interactivă" sandbox="allow-scripts allow-forms" loading="lazy"></iframe>
+          <button class="showcase-shield" type="button" data-showcase-unlock
+            aria-label="Click să interacționezi cu ParrDone">
+            <span class="showcase-shield__touch-hint">Click să interacționezi</span>
+          </button>
+          <div class="showcase-cursor" data-showcase-cursor aria-hidden="true">Click să interacționezi</div>
+        </div>
+
+        <p class="showcase-exit-hint" data-showcase-exit-hint aria-live="polite">
+          Atinge în afara chenarului sau apasă Esc pentru a ieși
+        </p>
+      </div>
+
+      <div class="showcase-info" data-nav-bg="#ffffff" data-nav-theme="light">
+        <div class="container showcase-info__inner">
+          <p class="showcase-info__credit">HrlDEV Studio</p>
+          <div class="showcase-info__content">
+            <div class="showcase-info__meta">
+              <div><span>Data</span><strong>28 Martie 2026</strong></div>
+              <div><span>Studio</span><strong>HrlDEV Studio</strong></div>
+            </div>
+            <h2 class="showcase-info__title">ParrDone</h2>
+            <p class="showcase-info__desc">
+              Showcase editorial avant-garde pentru un brand fashion din Craiova — cu cursor personalizat, stander
+              interactiv de colecție, galerie și blog.
+            </p>
+            <p class="showcase-info__credits">Credits: <a href="despre-noi.html">HrlDEV Studio</a></p>
+            <ul class="showcase-info__tags" aria-label="Etichete proiect">
+              <li class="showcase-info__tag">Fashion Editorial</li>
+              <li class="showcase-info__tag">Interactiv</li>
+              <li class="showcase-info__tag">Showroom</li>
+            </ul>
+          </div>
+          <div class="showcase-info__actions">
+            <a class="showcase-info__circle-btn" href="snippets/Parrdone-main/index.html" target="_blank"
+              rel="noopener noreferrer" aria-label="Deschide ParrDone în fereastră nouă">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </a>
+            <button class="showcase-info__circle-btn" type="button" data-showcase-focus
+              aria-label="Înapoi la previzualizarea ParrDone">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curtain 7: Compact White Services Manifesto -->
+    <section class="curtain-section curtain-sheet--white curtain-sheet--center rfth-manifesto" id="servicii"
+      data-curtain data-nav-bg="#ffffff" data-nav-theme="light" aria-labelledby="services-manifesto-title">
+      <div class="container rfth-manifesto__inner" data-reveal>
+        <h2 id="services-manifesto-title" class="rfth-heading">Design + Dezvoltare + Automatizări</h2>
+        <p class="rfth-serif-copy rfth-serif-copy--wide">
+          De la identitate vizuală și arhitectură UI/UX până la dezvoltare custom, integrări CRM, găzduire și suport
+          tehnic, construim sisteme digitale complete într-un singur loc. Toate activele dezvoltate și codul sursă îți
+          aparțin 100%, fără dependențe ascunse.
+        </p>
+        <a class="rfth-link" href="servicii.html" data-track="cta_click"
+          data-track-label="Manifesto Serviciile noastre">
+          Serviciile noastre
+        </a>
+      </div>
+    </section>
+
+    <!-- Curtain 8: Dark Editorial Pricing (#tarife) -->
+    <section class="curtain-section curtain-sheet--black rfth-pricing" id="tarife" data-curtain data-nav-bg="#000000"
+      data-nav-theme="dark" aria-labelledby="pricing-title">
+      <div class="rfth-pricing__head">
+        <div class="container">
+          <h2 id="pricing-title" class="rfth-heading rfth-heading--light" data-reveal>Pachete și tarife</h2>
+        </div>
+      </div>
+
+      <div class="pricing-section" aria-label="Pachete și tarife">
+        <div class="container">
+          <div class="pricing-grid">
+            <article class="pricing-card" data-reveal>
+              <div class="pricing-card__head">
+                <h3 class="pricing-card__name">Pagină de prezentare</h3>
+                <p class="pricing-card__sub">Ideală pentru freelanceri și afaceri mici</p>
+              </div>
+              <p class="pricing-card__price">890 RON</p>
+              <ul class="feature-list">
+                <li class="feature-list__item"><svg class="feature-list__icon" aria-hidden="true">
+                    <use href="#icon-check" />
+                  </svg><span>Design modern tip One-Page (Landing Page)</span></li>
+                <li class="feature-list__item"><svg class="feature-list__icon" aria-hidden="true">
+                    <use href="#icon-check" />
+                  </svg><span>Optimizare completă pentru mobil și tabletă</span></li>
+                <li class="feature-list__item"><svg class="feature-list__icon" aria-hidden="true">
+                    <use href="#icon-check" />
+                  </svg><span>Viteză mare de încărcare</span></li>
+                <li class="feature-list__item"><svg class="feature-list__icon" aria-hidden="true">
+                    <use href="#icon-check" />
+                  </svg><span>Formular de contact și link-uri Social Media</span></li>
+                <li class="feature-list__item"><svg class="feature-list__icon" aria-hidden="true">
+                    <use href="#icon-check" />
+                  </svg><span>Configurare domeniu, hosting și certificat SSL</span></li>
+              </ul>
+              <button class="btn btn-secondary pricing-card__cta" type="button" data-open-contact
+                data-plan="pagina-prezentare" data-cta-source="pricing-onepage" data-track="pricing_select"
+                data-track-label="Pagina de prezentare">
+                Sign up
+              </button>
+            </article>
+
+            <article class="pricing-card" data-reveal style="--reveal-delay: 80ms">
+              <div class="pricing-card__head">
+                <h3 class="pricing-card__name">Site Corporate</h3>
+                <p class="pricing-card__sub">Pentru business-uri cu prezență solidă în piață</p>
+              </div>
+              <p class="pricing-card__price">2500 RON</p>
+              <ul class="feature-list">
+                <li class="feature-list__item"><svg class="feature-list__icon" aria-hidden="true">
+                    <use href="#icon-check" />
+                  </svg><span>Tot ce include pachetul de bază</span></li>
+                <li class="feature-list__item"><svg class="feature-list__icon" aria-hidden="true">
+                    <use href="#icon-check" />
+                  </svg><span>Până la 5 pagini custom</span></li>
+                <li class="feature-list__item"><svg class="feature-list__icon" aria-hidden="true">
+                    <use href="#icon-check" />
+                  </svg><span>Optimizare SEO tehnică</span></li>
+                <li class="feature-list__item"><svg class="feature-list__icon" aria-hidden="true">
+                    <use href="#icon-check" />
+                  </svg><span>Integrare Google Analytics, hartă interactivă</span></li>
+                <li class="feature-list__item"><svg class="feature-list__icon" aria-hidden="true">
+                    <use href="#icon-check" />
+                  </svg><span>30 de zile suport tehnic gratuit</span></li>
+              </ul>
+              <button class="btn btn-primary pricing-card__cta" type="button" data-open-contact
+                data-plan="site-corporate" data-cta-source="pricing-corporate" data-track="pricing_select"
+                data-track-label="Site Corporate">
+                Sign up
+              </button>
+            </article>
+
+            <article class="pricing-card" data-reveal style="--reveal-delay: 160ms">
+              <div class="pricing-card__head">
+                <h3 class="pricing-card__name">Aplicație Web</h3>
+                <p class="pricing-card__sub">Pentru platforme SaaS, sisteme interne și funcționalități complexe</p>
+              </div>
+              <p class="pricing-card__price pricing-card__price--custom">Preț personalizat</p>
+              <ul class="feature-list">
+                <li class="feature-list__item"><svg class="feature-list__icon" aria-hidden="true">
+                    <use href="#icon-check" />
+                  </svg><span>Arhitectură și interfață UI/UX dezvoltate 100% de la zero</span></li>
+                <li class="feature-list__item"><svg class="feature-list__icon" aria-hidden="true">
+                    <use href="#icon-check" />
+                  </svg><span>Sistem de conturi, autentificare, roluri și permisiuni dedicate</span></li>
+                <li class="feature-list__item"><svg class="feature-list__icon" aria-hidden="true">
+                    <use href="#icon-check" />
+                  </svg><span>Bază de date custom și dashboard-uri interactive în timp real</span></li>
+                <li class="feature-list__item"><svg class="feature-list__icon" aria-hidden="true">
+                    <use href="#icon-check" />
+                  </svg><span>Integrări API avansate (plăți, facturare, CRM, automatizări)</span></li>
+                <li class="feature-list__item"><svg class="feature-list__icon" aria-hidden="true">
+                    <use href="#icon-check" />
+                  </svg><span>Securitate avansată, backup-uri automate zilnice și arhitectură scalabilă</span></li>
+              </ul>
+              <button class="btn btn-secondary pricing-card__cta" type="button" data-open-contact
+                data-plan="aplicatie-web" data-cta-source="pricing-webapp" data-track="pricing_select"
+                data-track-label="Aplicatie Web">
+                Sign up
+              </button>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="site-footer" data-nav-bg="transparent" data-nav-theme="light">
+    <div class="footer-landscape">
+      <img class="footer-landscape__clouds-img" src="assets/footer-clouds.png" alt="Nori atmosferici pe cer" width="960"
+        height="480" loading="lazy" aria-hidden="true" />
+
+      <nav class="footer-arch-nav" aria-label="Navigație footer">
+        <a class="footer-arch-link footer-arch-link--1" href="index.html">Acasă</a>
+        <a class="footer-arch-link footer-arch-link--2" href="despre-noi.html">Despre noi</a>
+        <a class="footer-arch-link footer-arch-link--3" href="servicii.html">Servicii</a>
+        <a class="footer-arch-link footer-arch-link--4" href="portofoliu.html">Portofoliu</a>
+        <a class="footer-arch-link footer-arch-link--5" href="blog.html" hidden>Blog</a>
+        <a class="footer-arch-link footer-arch-link--6" href="#contact-dialog" data-open-contact data-plan="general"
+          data-cta-source="footer-arch-contact">Contact</a>
+      </nav>
+
+      <p class="footer-landscape__wordmark" aria-label="© hrlDEV">
+        <span class="footer-landscape__copyright" aria-hidden="true">&copy;</span><span>hrlDEV</span>
+      </p>
+
+      <img class="footer-landscape__hill-img" src="assets/serFooter.png" alt="Peisaj colinar HrlDEV" width="1800"
+        height="1200" loading="lazy" aria-hidden="true" />
+
+      <button class="footer-scroll-top" type="button" data-scroll-top aria-label="Înapoi sus">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M18 15l-6-6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+        <span>Sus</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Shared Native <dialog> Lead Capture Modal -->
+  <dialog id="contact-dialog" class="modal" aria-labelledby="contact-dialog-title">
+    <div class="modal__header">
+      <div>
+        <h2 id="contact-dialog-title" class="modal__title">Hai să discutăm despre proiectul tău</h2>
+        <p class="modal__subtitle">Completează formularul și revenim cu o propunere clară.</p>
+      </div>
+      <button class="modal__close" type="button" data-modal-close aria-label="Închide fereastra">&times;</button>
+    </div>
+    <div class="modal__body">
+      <form id="lead-form" class="lead-form" novalidate>
+        <input type="hidden" id="lead-cta-source" name="cta_source" value="contact" />
+        <div class="honeypot" aria-hidden="true">
+          <label for="lead-company-url">Website</label>
+          <input type="text" id="lead-company-url" name="company_url" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="form-field">
+          <label for="lead-name">Nume complet *</label>
+          <input type="text" id="lead-name" name="name" required autocomplete="name" aria-describedby="err-name" />
+          <span class="field-error" id="err-name" data-error-for="name"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="lead-email">Email *</label>
+          <input type="email" id="lead-email" name="email" required autocomplete="email" aria-describedby="err-email" />
+          <span class="field-error" id="err-email" data-error-for="email"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="lead-phone">Telefon (opțional)</label>
+          <input type="tel" id="lead-phone" name="phone" autocomplete="tel" aria-describedby="err-phone" />
+          <span class="field-error" id="err-phone" data-error-for="phone"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="lead-plan">Pachet / subiect</label>
+          <select id="lead-plan" name="plan">
+            <option value="general">Întrebare generală</option>
+            <option value="consultatie">Consultație gratuită</option>
+            <option value="pagina-prezentare">Pagină de prezentare (890 RON)</option>
+            <option value="site-corporate">Site Corporate (2500 RON)</option>
+            <option value="aplicatie-web">Aplicație Web (Preț personalizat)</option>
+            <option value="suport">Suport tehnic</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="lead-message">Despre proiect *</label>
+          <textarea id="lead-message" name="message" required
+            placeholder="Spune-ne pe scurt ce dorești să construiești..." aria-describedby="err-message"></textarea>
+          <span class="field-error" id="err-message" data-error-for="message"></span>
+        </div>
+
+        <div id="lead-status" class="form-status" role="status" aria-live="polite"></div>
+
+        <button id="lead-submit" class="btn btn-primary" type="submit">Trimite solicitarea</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Native <dialog> Portfolio Lightbox -->
+  <dialog id="lightbox-dialog" class="modal modal--lightbox" aria-labelledby="lightbox-title">
+    <div class="modal__header">
+      <h2 id="lightbox-title" class="modal__title" data-lightbox-title>Proiect</h2>
+      <button class="modal__close" type="button" data-modal-close aria-label="Închide previzualizarea">&times;</button>
+    </div>
+    <div class="modal__body">
+      <div class="media-placeholder" data-lightbox-slot style="--ratio: 1037 / 583">
+        <span class="media-placeholder__title">Previzualizare proiect</span>
+        <span class="media-placeholder__meta">1037 × 583</span>
+      </div>
+      <p class="lightbox-caption" data-lightbox-desc></p>
+    </div>
+  </dialog>
+</body>
+
+</html>

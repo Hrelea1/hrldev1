@@ -1,0 +1,3223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="High-end avant-garde fashion house showcase. Minimalist, bold, and editorial.">
+    <title>ParrDone</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Space+Grotesk:wght@300..700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --black: #000000;
+            --white: #ffffff;
+            --grey: #e0e0e0;
+            --font-serif: 'Bodoni Moda', serif;
+            --font-sans: 'Space Grotesk', sans-serif;
+            --border: 2px solid var(--black);
+        }
+
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none;/
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--black);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body.no-scroll {
+            overflow: hidden;
+        }
+
+        ::selection {
+            background-color: var(--black);
+            color: var(--white);
+        }
+
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .serif-font {
+            font-family: var(--font-serif);
+            font-weight: 400;
+        }
+
+        .text-huge {
+            font-family: var(--font-sans);
+            font-size: clamp(5rem, 15vw, 20rem);
+            line-height: 0.8;
+            letter-spacing: -0.04em;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .text-large-serif {
+            font-family: var(--font-serif);
+            font-size: clamp(3rem, 8vw, 10rem);
+            line-height: 0.9;
+            font-style: italic;
+            text-transform: lowercase;
+        }
+
+        .text-mono {
+            font-family: var(--font-sans);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.15em;
+            font-weight: 600;
+        }
+
+
+        .cursor-eyes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 10000;
+            transform: translate(-50%, -50%);
+            display: flex;
+            gap: 4px;
+            mix-blend-mode: difference;
+            will-change: transform;
+        }
+
+        .eye {
+            width: 28px;
+            height: 28px;
+            background-color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            transition: width 0.3s ease, height 0.3s ease;
+        }
+
+        .eye-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .pupil {
+            width: 10px;
+            height: 10px;
+            background-color: var(--black);
+            border-radius: 50%;
+            position: absolute;
+            transition: transform 0.05s ease-out;
+            will-change: transform;
+        }
+
+        .cursor-eyes.hovered .eye {
+            width: 50px;
+            height: 50px;
+        }
+
+        .cursor-eyes.hovered .pupil {
+            width: 16px;
+            height: 16px;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background-color: var(--white);
+            border-bottom: var(--border);
+            padding: 0 3rem;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+        }
+
+        .nav-links a {
+            color: var(--black);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            position: relative;
+            padding: 1rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--black);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .nav-links a:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            height: 100%;
+        }
+
+        .contact-btn {
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--white);
+            background-color: var(--black);
+            padding: 0 2rem;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            transition: background-color 0.3s, color 0.3s;
+            border-left: var(--border);
+            margin-right: -3rem;
+
+        }
+
+        .contact-btn:hover {
+            background-color: var(--white);
+            color: var(--black);
+        }
+
+
+        .marquee-strip {
+            border-bottom: var(--border);
+            white-space: nowrap;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            height: 60px;
+            background-color: var(--black);
+            color: var(--white);
+        }
+
+        .marquee-inner {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 20s linear infinite;
+        }
+
+        .marquee-strip span {
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding-right: 3rem;
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+
+        .hero {
+            min-height: 100vh;
+            padding-top: 80px;
+            display: flex;
+            flex-direction: column;
+            border-bottom: var(--border);
+        }
+
+        .hero-top {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 4rem 2rem;
+            position: relative;
+        }
+
+        .hero-badge {
+            position: absolute;
+            top: 3rem;
+            right: 3rem;
+            width: 120px;
+            height: 120px;
+            border: var(--border);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            animation: spin 10s linear infinite;
+        }
+
+        @keyframes spin {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .hero-images-container {
+            width: 100%;
+            height: 40vh;
+            border-top: var(--border);
+            display: flex;
+        }
+
+        .hero-img-col {
+            flex: 1;
+            height: 100%;
+            border-right: var(--border);
+            overflow: hidden;
+        }
+
+        .hero-img-col:last-child {
+            border-right: none;
+        }
+
+        .hero-img-col img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: filter 0.5s ease, transform 0.8s ease;
+        }
+
+        .hero-img-col:hover img {
+            filter: grayscale(0%);
+            transform: scale(1.05);
+        }
+
+
+        .services-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-bottom: var(--border);
+        }
+
+        .service-block {
+            padding: 5rem 4rem;
+            border-right: var(--border);
+            border-bottom: var(--border);
+        }
+
+        .service-block:nth-child(even) {
+            border-right: none;
+        }
+
+        .service-block h3 {
+            font-size: clamp(2rem, 4vw, 4rem);
+            font-family: var(--font-sans);
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            line-height: 1;
+        }
+
+        .service-block p {
+            font-size: 1.1rem;
+            max-width: 80%;
+            line-height: 1.5;
+            margin-bottom: 2rem;
+        }
+
+        .service-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .tag {
+            border: var(--border);
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 50px;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .tag:hover {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        /* Projects List (Rows) */
+        .projects-section {
+            border-bottom: var(--border);
+        }
+
+        .section-header-large {
+            padding: 4rem;
+            border-bottom: var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .project-row {
+            display: grid;
+            grid-template-columns: 100px 1fr 300px;
+            align-items: center;
+            padding: 3rem 4rem;
+            border-bottom: 3px solid var(--black);
+            transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+            position: relative;
+            background: transparent;
+            color: var(--black);
+            overflow: hidden;
+        }
+
+        .project-row:first-of-type {
+            border-top: 3px solid var(--black);
+        }
+
+        .project-row:last-child {
+            border-bottom: 3px solid var(--black);
+        }
+
+        .project-row h2 {
+            font-size: clamp(3rem, 7vw, 7rem);
+            font-family: var(--font-sans);
+            font-weight: 700;
+            text-transform: uppercase;
+            line-height: 0.9;
+            position: relative;
+            z-index: 2;
+            transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+            transform-origin: left center;
+        }
+
+        .project-row .project-tag {
+            justify-self: end;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            text-align: right;
+            border: 2px solid var(--black);
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            transition: all 0.4s ease;
+            background: transparent;
+        }
+
+        .project-row .project-idx {
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: transform 0.4s ease;
+        }
+
+        .project-row:hover {
+            background: var(--black);
+            color: var(--white);
+            padding-left: 5rem;
+        }
+
+        .project-row:hover h2 {
+            transform: translateX(40px) scale(1.05);
+            -webkit-text-stroke: 2px var(--white);
+            color: transparent;
+            font-style: italic;
+        }
+
+        .project-row:hover .project-tag {
+            border-color: var(--white);
+            background: var(--white);
+            color: var(--black);
+        }
+
+        .project-row:hover .project-idx {
+            transform: translateY(-5px);
+        }
+
+
+        .project-horizontal-view {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: var(--white);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .project-horizontal-view.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .close-project-btn {
+            position: absolute;
+            top: 0;
+            right: 0;
+            height: 80px;
+            padding: 0 3rem;
+            font-family: var(--font-sans);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 1rem;
+            color: var(--white);
+            background: var(--black);
+            border: none;
+            border-left: var(--border);
+            border-bottom: var(--border);
+            z-index: 201;
+            letter-spacing: 0.1em;
+            display: flex;
+            align-items: center;
+        }
+
+        .close-project-btn:hover {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        .horizontal-scroll-track {
+            display: flex;
+            height: 100vh;
+            width: fit-content;
+            padding: 15vh 15vw;
+            gap: 10vw;
+            align-items: center;
+        }
+
+        .h-project-slide {
+            height: 70vh;
+            width: 70vw;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .h-project-slide img {
+            width: 100%;
+            height: 85%;
+            object-fit: cover;
+            filter: grayscale(100%);
+            border: var(--border);
+        }
+
+        .h-project-slide .slide-caption {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 8rem 4rem 2rem 4rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .footer-huge {
+            font-size: clamp(4rem, 12vw, 15rem);
+            font-family: var(--font-sans);
+            font-weight: 700;
+            text-transform: uppercase;
+            line-height: 0.8;
+            border-bottom: 2px solid var(--white);
+            padding-bottom: 4rem;
+            margin-bottom: 2rem;
+            width: 100%;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            margin-left: 2rem;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 1024px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-badge {
+                display: none;
+            }
+
+            nav {
+                padding: 0 1.5rem;
+            }
+
+            .contact-btn {
+                margin-right: -1.5rem;
+                padding: 0 1.5rem;
+            }
+
+            .hero-top {
+                padding: 4rem 1rem;
+            }
+
+            .hero-images-container {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .hero-img-col {
+                border-right: none;
+                border-bottom: var(--border);
+                height: 30vh;
+            }
+
+            .services-section {
+                grid-template-columns: 1fr;
+            }
+
+            .service-block {
+                border-right: none;
+                padding: 4rem 2rem;
+            }
+
+            .section-header-large {
+                padding: 3rem 1.5rem;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .project-row {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                padding: 3rem 1.5rem;
+            }
+
+            .project-row h2 {
+                font-size: 3rem;
+            }
+
+            .project-row .project-tag {
+                justify-self: start;
+            }
+
+            .project-row .project-idx {
+                display: none;
+            }
+
+            .close-project-btn {
+                right: 0;
+                padding: 0 1.5rem;
+            }
+
+            .horizontal-scroll-track {
+                padding: 15vh 10vw;
+                gap: 10vw;
+            }
+
+            .h-project-slide {
+                width: 80vw;
+            }
+
+            footer {
+                padding: 6rem 1.5rem 2rem 1.5rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .footer-links a {
+                margin: 0 1rem;
+            }
+        }
+
+
+        .arcade-section {
+            border-bottom: var(--border);
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: var(--black);
+            color: var(--white);
+        }
+
+        .arcade-header {
+            width: 100%;
+            max-width: 1000px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 3rem;
+            font-family: var(--font-sans);
+            text-transform: uppercase;
+        }
+
+        .arcade-header h2 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        /* Bento Grid Layout */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .bento-item {
+            border: 2px solid var(--white);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            background: var(--black);
+            color: var(--white);
+            position: relative;
+        }
+
+        .bento-pong {
+            grid-column: span 2;
+            grid-row: span 1;
+        }
+
+        .bento-snake {
+            grid-column: span 1;
+            grid-row: span 1;
+        }
+
+        .bento-ttt {
+            grid-column: span 3;
+            grid-row: span 1;
+            align-items: center;
+        }
+
+        .bento-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            font-family: var(--font-sans);
+            text-transform: uppercase;
+            width: 100%;
+        }
+
+        .bento-header h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .score-board {
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+        }
+
+        .arcade-canvas {
+            border: 1px solid var(--white);
+            background-color: var(--black);
+            image-rendering: pixelated;
+            width: 100%;
+            height: auto;
+            cursor: none;
+            aspect-ratio: 2 / 1;
+            display: block;
+        }
+
+        #snake-canvas {
+            aspect-ratio: 1 / 1;
+        }
+
+        .game-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            font-family: var(--font-sans);
+            font-weight: 700;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 1rem;
+            border: 1px solid var(--white);
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .game-overlay:hover {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        /* Tic Tac Toe Board */
+        .ttt-board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            background: var(--white);
+            border: 2px solid var(--white);
+            width: 100%;
+            max-width: 400px;
+            aspect-ratio: 1 / 1;
+            margin-top: 1rem;
+        }
+
+        .ttt-cell {
+            background: var(--black);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 4rem;
+            font-family: var(--font-sans);
+            cursor: pointer;
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .ttt-cell:hover {
+            background: #111;
+        }
+
+        /* ParrDone Chess */
+        .bento-chess {
+            grid-column: span 3;
+            grid-row: span 1;
+        }
+
+        .chess-layout {
+            display: grid;
+            grid-template-columns: minmax(260px, 460px) 1fr;
+            gap: 1.75rem;
+            width: 100%;
+            align-items: stretch;
+        }
+
+        .chess-board-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 460px;
+            margin: 0 auto;
+        }
+
+        .chess-board {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border: 2px solid var(--white);
+            user-select: none;
+        }
+
+        .chess-sq {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: none;
+            transition: background-color 0.12s ease;
+        }
+
+        .chess-sq.light {
+            background: #e6e6e2;
+            color: #111111;
+        }
+
+        .chess-sq.dark {
+            background: #1a1a1a;
+            color: #e6e6e2;
+        }
+
+        .chess-sq.last-move.light {
+            background: #cfcfc5;
+        }
+
+        .chess-sq.last-move.dark {
+            background: #2f2f2c;
+        }
+
+        .chess-sq.selected.light {
+            box-shadow: inset 0 0 0 3px #000000, inset 0 0 0 5px #ffffff;
+        }
+
+        .chess-sq.selected.dark {
+            box-shadow: inset 0 0 0 3px #ffffff, inset 0 0 0 5px #000000;
+        }
+
+        .chess-sq.in-check {
+            box-shadow: inset 0 0 0 4px #e63946 !important;
+        }
+
+        .chess-sq.legal-move::after {
+            content: '';
+            position: absolute;
+            width: 26%;
+            height: 26%;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .chess-sq.light.legal-move::after {
+            background: rgba(0, 0, 0, 0.34);
+        }
+
+        .chess-sq.dark.legal-move::after {
+            background: rgba(255, 255, 255, 0.38);
+        }
+
+        .chess-sq.legal-capture::after {
+            content: '';
+            position: absolute;
+            width: 82%;
+            height: 82%;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .chess-sq.light.legal-capture::after {
+            border: 3px solid rgba(0, 0, 0, 0.48);
+        }
+
+        .chess-sq.dark.legal-capture::after {
+            border: 3px solid rgba(255, 255, 255, 0.56);
+        }
+
+        .chess-coord-rank,
+        .chess-coord-file {
+            position: absolute;
+            font-family: var(--font-sans);
+            font-size: 0.58rem;
+            font-weight: 700;
+            line-height: 1;
+            opacity: 0.58;
+            pointer-events: none;
+        }
+
+        .chess-coord-rank {
+            top: 3px;
+            left: 4px;
+        }
+
+        .chess-coord-file {
+            bottom: 3px;
+            right: 4px;
+        }
+
+        .chess-piece-svg {
+            width: 82%;
+            height: 82%;
+            pointer-events: none;
+            display: block;
+        }
+
+        .chess-sidebar {
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1rem;
+            min-height: 280px;
+        }
+
+        .chess-sidebar-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.62);
+            margin-bottom: 0.35rem;
+        }
+
+        .chess-captured-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2px;
+            min-height: 24px;
+            align-items: center;
+        }
+
+        .chess-captured-row svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .chess-moves-list {
+            border-top: 1px solid rgba(255, 255, 255, 0.22);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+            padding: 0.75rem 0;
+            max-height: 210px;
+            overflow-y: auto;
+            font-family: var(--font-sans);
+            font-size: 0.82rem;
+            letter-spacing: 0.05em;
+            display: grid;
+            grid-template-columns: 36px 1fr 1fr;
+            gap: 0.3rem 0.6rem;
+            align-content: start;
+        }
+
+        .chess-move-num {
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 600;
+        }
+
+        .chess-controls {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .chess-btn {
+            flex: 1;
+            background: transparent;
+            color: var(--white);
+            border: 1px solid var(--white);
+            padding: 0.7rem 1rem;
+            font-family: var(--font-sans);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .chess-btn:hover {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        @media (max-width: 1024px) {
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bento-pong,
+            .bento-snake,
+            .bento-ttt,
+            .bento-chess {
+                grid-column: span 1;
+            }
+        }
+
+        @media (max-width: 860px) {
+            .chess-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Interactive Photorealistic Clothing Rack Showcase */
+        .rack-section {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            min-height: 620px;
+            border-bottom: var(--border);
+            background: linear-gradient(180deg, #f3f2ee 0%, #efeeea 62%, #e1e0dc 86%, #d0cfcb 100%);
+            color: var(--black);
+            overflow: hidden;
+            user-select: none;
+            padding: 80px 0 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .rack-stage {
+            position: relative;
+            width: min(92vw, 1440px);
+            height: calc(100vh - 100px);
+            min-height: 520px;
+            max-height: 880px;
+            margin: 0 auto;
+            perspective: 1500px;
+            touch-action: pan-y;
+        }
+
+        .rack-bar-wrap {
+            position: absolute;
+            top: 11%;
+            left: 0;
+            width: 100%;
+            pointer-events: none;
+            z-index: 2;
+            filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.14));
+        }
+
+        .rack-bar-img {
+            display: block;
+            width: 100%;
+            height: auto;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .rack-garments {
+            position: absolute;
+            top: 12%;
+            left: 0;
+            width: 100%;
+            height: 82%;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .rack-item {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            transform-origin: 50% 0%;
+            will-change: transform;
+            pointer-events: auto;
+            transform-style: preserve-3d;
+        }
+
+        .rack-item-pivot {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-origin: 50% 0%;
+            transform-style: preserve-3d;
+        }
+
+        .rack-item img {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: auto;
+            max-width: none;
+            transform-origin: 50% 0%;
+            pointer-events: none;
+            user-select: none;
+            will-change: transform, opacity, filter;
+        }
+
+        .rack-item .garment-side {
+            filter: drop-shadow(4px 14px 12px rgba(0, 0, 0, 0.16));
+        }
+
+        .rack-item .garment-front {
+            opacity: 0;
+            filter: drop-shadow(0 22px 26px rgba(0, 0, 0, 0.22));
+        }
+
+        /* Blurred Lightbox Viewer */
+        .rack-lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 300;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(242, 241, 237, 0.84);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s cubic-bezier(0.19, 1, 0.22, 1);
+            padding: 2rem;
+            user-select: none;
+        }
+
+        .rack-lightbox.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .rack-lb-close {
+            position: absolute;
+            top: 1.75rem;
+            right: 2.5rem;
+            background: transparent;
+            border: 1.5px solid rgba(0, 0, 0, 0.28);
+            border-radius: 999px;
+            padding: 0.55rem 1.35rem;
+            font-family: var(--font-sans);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--black);
+            transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .rack-lb-close:hover {
+            background: var(--black);
+            color: var(--white);
+            border-color: var(--black);
+        }
+
+        .rack-lb-body {
+            width: min(92vw, 980px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+
+        .rack-lb-nav {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(0, 0, 0, 0.26);
+            background: rgba(255, 255, 255, 0.6);
+            color: var(--black);
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .rack-lb-nav:hover {
+            background: var(--black);
+            color: var(--white);
+            border-color: var(--black);
+            transform: scale(1.06);
+        }
+
+        .rack-lb-stage {
+            flex: 1;
+            height: clamp(320px, 60vh, 580px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .rack-lb-img {
+            max-height: 100%;
+            max-width: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 28px 34px rgba(0, 0, 0, 0.22));
+            transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .rack-lb-img.animating-out-left {
+            opacity: 0;
+            transform: translateX(-36px) scale(0.97);
+        }
+
+        .rack-lb-img.animating-out-right {
+            opacity: 0;
+            transform: translateX(36px) scale(0.97);
+        }
+
+        .rack-lb-meta {
+            margin-top: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 0.45rem;
+        }
+
+        .rack-lb-counter {
+            font-size: 0.75rem;
+            letter-spacing: 0.16em;
+            color: #5d5c57;
+        }
+
+        .rack-lb-title {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: clamp(1.4rem, 2.5vw, 2.1rem);
+            font-weight: 400;
+            color: var(--black);
+        }
+
+        .rack-lb-pill {
+            margin-top: 0.35rem;
+            border: 1.5px solid rgba(0, 0, 0, 0.32);
+            background: rgba(255, 255, 255, 0.65);
+            border-radius: 999px;
+            padding: 0.45rem 1.4rem;
+            font-size: 0.72rem;
+            letter-spacing: 0.16em;
+            color: #222220;
+        }
+
+        @media (max-width: 1024px) {
+            .rack-stage {
+                width: 96vw;
+                height: calc(100vh - 100px);
+                min-height: 460px;
+            }
+
+            .rack-lb-close {
+                top: 1.25rem;
+                right: 1.25rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .rack-section {
+                height: 100svh;
+                min-height: 520px;
+            }
+
+            .rack-stage {
+                width: 98vw;
+                height: calc(100svh - 90px);
+                min-height: 420px;
+            }
+
+            .rack-lb-body {
+                gap: 0.5rem;
+            }
+
+            .rack-lb-nav {
+                width: 38px;
+                height: 38px;
+                font-size: 1rem;
+            }
+
+            .rack-lb-stage {
+                height: clamp(260px, 50vh, 420px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <div class="cursor-eyes" id="cursor">
+        <div class="eye">
+            <div class="eye-inner">
+                <div class="pupil"></div>
+            </div>
+        </div>
+        <div class="eye">
+            <div class="eye-inner">
+                <div class="pupil"></div>
+            </div>
+        </div>
+    </div>
+
+
+    <nav>
+        <div class="nav-left">
+            <div class="logo hover-target">ParrDone</div>
+        </div>
+
+        <div class="nav-links">
+            <a href="#work" class="hover-target">Proiecte</a>
+            <a href="#studio" class="hover-target">Galerie</a>
+            <a href="blog.html" class="hover-target">Blog</a>
+        </div>
+
+        <div class="nav-right">
+            <a href="#contact" class="contact-btn hover-target">Follow</a>
+        </div>
+    </nav>
+
+
+    <section class="hero" id="home">
+
+        <div class="marquee-strip">
+            <div class="marquee-inner">
+                <span>EST 2026 // CRAIOVA</span>
+                <span>FASHION</span>
+                <span>COOMING SOON</span>
+                <span>EST 2026 // CRAIOVA</span>
+                <span>FASHION</span>
+                <span>COOMING SOON</span>
+
+            </div>
+        </div>
+
+        <div class="hero-top reveal">
+            <div class="hero-badge hover-target">
+                sCrOLLL<br>pArRdOnE<br>lOl
+            </div>
+            <h1 class="text-huge">ParrDone</h1>
+            <div class="text-large-serif">2026</div>
+        </div>
+
+        <div class="hero-images-container">
+            <div class="hero-img-col">
+                <img src="3.png" alt="Fashion 1" class="hover-target">
+            </div>
+            <div class="hero-img-col">
+                <img src="Gemini_Generated_Image_jsuju0jsuju0jsuj.png" alt="Bag" class="hover-target">
+            </div>
+            <div class="hero-img-col">
+                <img src="IMG_5818.png" alt="Fashion 3" class="hover-target">
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Clothing Rack Showroom -->
+    <section class="rack-section" id="studio" aria-label="ParrDone Upcoming Collection Rail">
+        <div class="rack-stage" id="rack-stage">
+            <div class="rack-bar-wrap" id="rack-bar-wrap">
+                <img src="assets/rack/bar.png" alt="Chrome clothing rack bar" class="rack-bar-img" id="rack-bar-img"
+                    draggable="false">
+            </div>
+            <div class="rack-garments" id="rack-garments"></div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="service-block reveal">
+            <h3>ART<br>DIRECTION</h3>
+            <p>Cultivating visual narratives through aggressive tailoring and structural design. We handle full-scale
+                campaign production, lookbooks, and fashion films.</p>
+            <div class="service-tags">
+
+            </div>
+        </div>
+        <div class="service-block reveal" style="transition-delay: 0.1s">
+            <h3>BRAND<br>IDENTITY</h3>
+            <p>Building foundational brand elements for luxury labels. Typography, packaging, and digital presence
+                tailored for the avant-garde market.</p>
+            <div class="service-tags">
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects-section" id="work">
+        <div class="section-header-large reveal">
+            <h2 class="text-huge" style="font-size: clamp(4rem, 8vw, 10rem);">SELECTED<br><span
+                    class="text-large-serif">Work</span></h2>
+            <div class="text-mono">01 // ARCHIVE</div>
+        </div>
+
+        <!-- Project Rows -->
+        <div class="project-row project-trigger hover-target" data-project="Look 01">
+            <div class="project-idx text-mono">01</div>
+            <h2>Look // 01</h2>
+            <div class="project-tag">View Collection</div>
+            <!-- Data attributes for horizontal scroll injected images -->
+            <img src="assets/editorial-portrait.jpg" alt="Look 01 Editorial" style="display:none;" class="p-img-1">
+            <img src="3.png" alt="Look 01 Detail" style="display:none;" class="p-img-2">
+        </div>
+
+        <div class="project-row project-trigger hover-target" data-project="Look 02">
+            <div class="project-idx text-mono">02</div>
+            <h2>Look // 02</h2>
+            <div class="project-tag">View Collection</div>
+            <img src="IMG_5818.png" alt="Look 02 Editorial" style="display:none;" class="p-img-1">
+            <img src="3.png" alt="Look 02 Detail" style="display:none;" class="p-img-2">
+        </div>
+
+        <div class="project-row project-trigger hover-target" data-project="Details">
+            <div class="project-idx text-mono">03</div>
+            <h2>Details //</h2>
+            <div class="project-tag">View Collection</div>
+            <img src="Gemini_Generated_Image_jsuju0jsuju0jsuj.png" alt="ParrDone Bag Detail" style="display:none;"
+                class="p-img-1">
+            <img src="assets/editorial-portrait.jpg" alt="Collar and Chain Detail" style="display:none;"
+                class="p-img-2">
+        </div>
+    </section>
+
+    <!-- Horizontal Scroll Project View -->
+    <div class="project-horizontal-view" id="project-view">
+        <button class="close-project-btn hover-target" id="close-project">Close [X]</button>
+        <div class="horizontal-scroll-track" id="scroll-track">
+            <!-- Dynamic content injected here via JS -->
+        </div>
+    </div>
+
+    <!-- Clothing Rack Lightbox Modal -->
+    <div class="rack-lightbox" id="rack-lightbox" aria-hidden="true" role="dialog" aria-modal="true"
+        aria-label="Garment preview">
+        <button type="button" class="rack-lb-close hover-target" id="rack-lb-close">CLOSE</button>
+        <div class="rack-lb-body">
+            <button type="button" class="rack-lb-nav hover-target" id="rack-lb-prev"
+                aria-label="Previous garment">&larr;</button>
+            <div class="rack-lb-stage" id="rack-lb-stage">
+                <img src="" alt="" class="rack-lb-img" id="rack-lb-img" draggable="false">
+            </div>
+            <button type="button" class="rack-lb-nav hover-target" id="rack-lb-next"
+                aria-label="Next garment">&rarr;</button>
+        </div>
+        <div class="rack-lb-meta">
+            <div class="rack-lb-counter text-mono" id="rack-lb-counter">01 / 08</div>
+            <h3 class="rack-lb-title" id="rack-lb-title"></h3>
+            <div class="rack-lb-pill text-mono">COMING SOON</div>
+        </div>
+    </div>
+
+    <!-- Arcade Section (Bento Grid) -->
+    <section class="arcade-section" id="arcade">
+        <div class="arcade-header reveal">
+            <h2>PARRDONE<br>ARCADE</h2>
+            <div class="text-mono">SELECT A GAME // PLAY TO WIN</div>
+        </div>
+
+        <div class="bento-grid reveal">
+            <!-- Pong -->
+            <div class="bento-item bento-pong hover-target">
+                <div class="bento-header">
+                    <h3>PONG</h3>
+                    <span class="score-board">YOU <span id="player-score">0</span>-<span id="ai-score">0</span>
+                        AI</span>
+                </div>
+                <div style="position:relative; width:100%;">
+                    <canvas id="pong-canvas" class="arcade-canvas" width="600" height="300"></canvas>
+                    <div class="game-overlay text-mono" id="pong-start">START PONG<br>[DRAG / MOUSE]</div>
+                </div>
+            </div>
+
+            <!-- Snake -->
+            <div class="bento-item bento-snake hover-target">
+                <div class="bento-header">
+                    <h3>SNAKE</h3>
+                    <span class="score-board">PTS: <span id="snake-score">0</span></span>
+                </div>
+                <div style="position:relative; width:100%;">
+                    <canvas id="snake-canvas" class="arcade-canvas" width="300" height="300"></canvas>
+                    <div class="game-overlay text-mono" id="snake-start">START SNAKE<br>[SWIPE / ARROWS]</div>
+                </div>
+            </div>
+
+            <!-- Tic Tac Toe -->
+            <div class="bento-item bento-ttt hover-target" style="align-items: center;">
+                <div class="bento-header" style="max-width: 400px; width: 100%; margin: 0 auto 1rem auto;">
+                    <h3>X AND O</h3>
+                    <span class="score-board" id="ttt-status">YOUR TURN (X)</span>
+                </div>
+                <div style="position:relative; width:100%; max-width:400px;">
+                    <div class="ttt-board" id="ttt-board" style="margin-top:0;">
+                        <div class="ttt-cell" data-idx="0"></div>
+                        <div class="ttt-cell" data-idx="1"></div>
+                        <div class="ttt-cell" data-idx="2"></div>
+                        <div class="ttt-cell" data-idx="3"></div>
+                        <div class="ttt-cell" data-idx="4"></div>
+                        <div class="ttt-cell" data-idx="5"></div>
+                        <div class="ttt-cell" data-idx="6"></div>
+                        <div class="ttt-cell" data-idx="7"></div>
+                        <div class="ttt-cell" data-idx="8"></div>
+                    </div>
+                    <div class="game-overlay text-mono" id="ttt-start">START X & O</div>
+                </div>
+            </div>
+
+            <!-- ParrDone Chess -->
+            <div class="bento-item bento-chess hover-target">
+                <div class="bento-header">
+                    <h3>PARRDONE CHESS</h3>
+                    <span class="score-board" id="chess-status">YOUR TURN (WHITE)</span>
+                </div>
+                <div class="chess-layout">
+                    <div class="chess-board-wrap">
+                        <div class="chess-board" id="chess-board"></div>
+                        <div class="game-overlay text-mono" id="chess-start">START CHESS<br>[YOU VS PARRDONE AI]</div>
+                    </div>
+                    <div class="chess-sidebar">
+                        <div>
+                            <div class="chess-sidebar-label">CAPTURED BY WHITE</div>
+                            <div class="chess-captured-row" id="chess-cap-w"></div>
+                            <div class="chess-sidebar-label" style="margin-top:0.75rem;">CAPTURED BY BLACK</div>
+                            <div class="chess-captured-row" id="chess-cap-b"></div>
+                        </div>
+                        <div style="flex:1; display:flex; flex-direction:column;">
+                            <div class="chess-sidebar-label">MOVE LOG</div>
+                            <div class="chess-moves-list" id="chess-moves"></div>
+                        </div>
+                        <div class="chess-controls">
+                            <button type="button" class="chess-btn hover-target" id="chess-undo">UNDO</button>
+                            <button type="button" class="chess-btn hover-target" id="chess-reset">NEW GAME</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-huge hover-target">LET'S<br>TALK</div>
+        <div class="footer-bottom">
+            <div>&copy; 2026 ParrDone. ALL RIGHTS RESERVED.</div>
+            <div class="footer-links">
+                <a href="#" class="hover-target">INSTAGRAM</a>
+                <a href="#" class="hover-target">DRIBBBLE</a>
+                <a href="#" class="hover-target">CONTACT</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Googly Eye Cursor
+        const cursor = document.getElementById('cursor');
+        const pupils = document.querySelectorAll('.pupil');
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let cursorX = mouseX;
+        let cursorY = mouseY;
+
+        const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+        if (isTouchDevice) {
+            cursor.style.display = 'none';
+        }
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+
+            pupils.forEach(pupil => {
+                const rect = pupil.parentElement.getBoundingClientRect();
+                const eyeCenterX = rect.left + rect.width / 2;
+                const eyeCenterY = rect.top + rect.height / 2;
+
+                const angle = Math.atan2(e.clientY - eyeCenterY, e.clientX - eyeCenterX);
+
+                const eyeRadius = rect.width / 2;
+                const pupilRadius = pupil.offsetWidth / 2;
+                const maxDistance = eyeRadius - pupilRadius - 2;
+
+                const rawDistance = Math.hypot(e.clientX - eyeCenterX, e.clientY - eyeCenterY) * 0.15;
+                const distance = Math.min(maxDistance, rawDistance);
+
+                const pupilX = Math.cos(angle) * distance;
+                const pupilY = Math.sin(angle) * distance;
+
+                // Add a slightly subtle snap-back ease like real eyes
+                pupil.style.transform = `translate(${pupilX}px, ${pupilY}px)`;
+            });
+        });
+
+        function animateCursor() {
+            cursorX += (mouseX - cursorX) * 0.15;
+            cursorY += (mouseY - cursorY) * 0.15;
+            cursor.style.transform = `translate(${cursorX}px, ${cursorY}px) translate(-50%, -50%)`;
+            requestAnimationFrame(animateCursor);
+        }
+        if (!isTouchDevice) { animateCursor(); }
+
+        const hoverTargets = document.querySelectorAll('.hover-target');
+        hoverTargets.forEach(target => {
+            target.addEventListener('mouseenter', () => cursor.classList.add('hovered'));
+            target.addEventListener('mouseleave', () => cursor.classList.remove('hovered'));
+        });
+
+        // Horizontal Project Click View
+        const projectView = document.getElementById('project-view');
+        const scrollTrack = document.getElementById('scroll-track');
+        const closeProject = document.getElementById('close-project');
+        let isProjectViewActive = false;
+        let currentScroll = 0;
+        let targetScroll = 0;
+
+        document.querySelectorAll('.project-trigger').forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                isProjectViewActive = true;
+                projectView.classList.add('active');
+                document.body.classList.add('no-scroll');
+                targetScroll = 0;
+                currentScroll = 0;
+                scrollTrack.style.transform = `translate3d(0px, 0, 0)`;
+
+                const title = trigger.getAttribute('data-project');
+                const img1 = trigger.querySelector('.p-img-1').src;
+                const img2 = trigger.querySelector('.p-img-2').src;
+
+                scrollTrack.innerHTML = `
+                    <div class="h-project-slide">
+                        <img src="${img1}" alt="Slide 1">
+                        <div class="slide-caption">
+                            <span>${title} / 01</span>
+                            <span>Editorial</span>
+                        </div>
+                    </div>
+                    <div class="h-project-slide">
+                        <img src="${img2}" alt="Slide 2">
+                        <div class="slide-caption">
+                            <span>${title} / 02</span>
+                            <span>Detail</span>
+                        </div>
+                    </div>
+                `;
+            });
+        });
+
+        closeProject.addEventListener('click', () => {
+            isProjectViewActive = false;
+            projectView.classList.remove('active');
+            document.body.classList.remove('no-scroll');
+        });
+
+        window.addEventListener('wheel', (e) => {
+            if (!isProjectViewActive) return;
+            e.preventDefault();
+            targetScroll += e.deltaY * 1.5;
+            const maxScroll = scrollTrack.scrollWidth - window.innerWidth;
+            targetScroll = Math.max(0, Math.min(targetScroll, maxScroll));
+        }, { passive: false });
+
+        function animateProjectScroll() {
+            if (isProjectViewActive) {
+                currentScroll += (targetScroll - currentScroll) * 0.1;
+                scrollTrack.style.transform = `translate3d(-${currentScroll}px, 0, 0)`;
+            }
+            requestAnimationFrame(animateProjectScroll);
+        }
+        animateProjectScroll();
+
+        // Reveals
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Brutalist Pong Game
+        const canvas = document.getElementById('pong-canvas');
+        const ctx = canvas.getContext('2d');
+        const playerScoreEl = document.getElementById('player-score');
+        const aiScoreEl = document.getElementById('ai-score');
+
+        let playerScore = 0;
+        let aiScore = 0;
+
+        const net = {
+            x: canvas.width / 2 - 1,
+            y: 0,
+            width: 2,
+            height: 10,
+            color: 'white'
+        };
+
+        const player = {
+            x: 10,
+            y: canvas.height / 2 - 40,
+            width: 10,
+            height: 80,
+            color: 'white',
+            dy: 0
+        };
+
+        const ai = {
+            x: canvas.width - 20,
+            y: canvas.height / 2 - 40,
+            width: 10,
+            height: 80,
+            color: 'white',
+            dy: 0,
+            speed: 3
+        };
+
+        const bgBall = {
+            x: canvas.width / 2,
+            y: canvas.height / 2,
+            radius: 8,
+            speed: 5,
+            velX: 5,
+            velY: 5,
+            color: 'white'
+        };
+
+        function drawRect(x, y, w, h, color) {
+            ctx.fillStyle = color;
+            ctx.fillRect(x, y, w, h);
+        }
+
+        function drawCircle(x, y, r, color) {
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.arc(x, y, r, 0, Math.PI * 2, false);
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        function drawNet() {
+            for (let i = 0; i <= canvas.height; i += 25) {
+                drawRect(net.x, net.y + i, net.width, net.height, net.color);
+            }
+        }
+
+        // Track mouse purely on the canvas using our existing mouseX/Y but relative coords
+        canvas.addEventListener('mousemove', (e) => {
+            if (!pPlaying) return;
+            const rect = canvas.getBoundingClientRect();
+            // Map the mouse y to canvas internal resolution
+            const scaleY = canvas.height / rect.height;
+            player.y = (e.clientY - rect.top) * scaleY - player.height / 2;
+        });
+
+        // Mobile touch support for Pong
+        canvas.addEventListener('touchmove', (e) => {
+            if (!pPlaying) return;
+            e.preventDefault(); // Prevent scrolling while playing
+            const rect = canvas.getBoundingClientRect();
+            const scaleY = canvas.height / rect.height;
+            const touchObj = e.changedTouches[0];
+            player.y = (touchObj.clientY - rect.top) * scaleY - player.height / 2;
+        }, { passive: false });
+
+        function collision(b, p) {
+            b.top = b.y - b.radius;
+            b.bottom = b.y + b.radius;
+            b.left = b.x - b.radius;
+            b.right = b.x + b.radius;
+
+            p.top = p.y;
+            p.bottom = p.y + p.height;
+            p.left = p.x;
+            p.right = p.x + p.width;
+
+            return b.right > p.left && b.bottom > p.top && b.left < p.right && b.top < p.bottom;
+        }
+
+        function resetBall() {
+            bgBall.x = canvas.width / 2;
+            bgBall.y = canvas.height / 2;
+            bgBall.speed = 5;
+            bgBall.velX = -bgBall.velX;
+        }
+
+        let pPlaying = false;
+        function updatePong() {
+            if (!pPlaying) return;
+            bgBall.x += bgBall.velX;
+            bgBall.y += bgBall.velY;
+
+            // Simple AI
+            const aiCenter = ai.y + ai.height / 2;
+            if (aiCenter < bgBall.y - 15) {
+                ai.y += ai.speed;
+            } else if (aiCenter > bgBall.y + 15) {
+                ai.y -= ai.speed;
+            }
+
+            // Boundary collision
+            if (bgBall.y + bgBall.radius > canvas.height || bgBall.y - bgBall.radius < 0) {
+                bgBall.velY = -bgBall.velY;
+            }
+
+            // Track Player or AI
+            let currentPaddle = (bgBall.x < canvas.width / 2) ? player : ai;
+
+            if (collision(bgBall, currentPaddle)) {
+                let collidePoint = (bgBall.y - (currentPaddle.y + currentPaddle.height / 2));
+                collidePoint = collidePoint / (currentPaddle.height / 2);
+                let angleRad = (Math.PI / 4) * collidePoint;
+
+                let direction = (bgBall.x < canvas.width / 2) ? 1 : -1;
+
+                bgBall.velX = direction * bgBall.speed * Math.cos(angleRad);
+                bgBall.velY = bgBall.speed * Math.sin(angleRad);
+
+                // Speed up slightly on hit
+                bgBall.speed += 0.5;
+            }
+
+            // Scoring
+            if (bgBall.x - bgBall.radius < 0) {
+                aiScore++;
+                aiScoreEl.innerText = aiScore;
+                resetBall();
+            } else if (bgBall.x + bgBall.radius > canvas.width) {
+                playerScore++;
+                playerScoreEl.innerText = playerScore;
+                resetBall();
+            }
+        }
+
+        function renderPong() {
+            drawRect(0, 0, canvas.width, canvas.height, 'black');
+            drawNet();
+            drawRect(player.x, player.y, player.width, player.height, player.color);
+            drawRect(ai.x, ai.y, ai.width, ai.height, ai.color);
+            drawCircle(bgBall.x, bgBall.y, bgBall.radius, bgBall.color);
+        }
+
+        function gameLoop() {
+            updatePong();
+            renderPong();
+            requestAnimationFrame(gameLoop);
+        }
+
+        // Only start loop after rendering is complete to avoid initial visual stutter
+        requestAnimationFrame(gameLoop);
+
+        // --- GAME CONTROLLER ---
+        function stopAllGames() {
+            pPlaying = false;
+            const pStart = document.getElementById('pong-start');
+            if (pStart) pStart.style.display = 'block';
+
+            sPlaying = false;
+            const sStart = document.getElementById('snake-start');
+            if (sStart) sStart.style.display = 'block';
+
+            tttPlaying = false;
+            const tStart = document.getElementById('ttt-start');
+            if (tStart) tStart.style.display = 'block';
+
+            if (typeof chessPlaying !== 'undefined') {
+                chessPlaying = false;
+                const cStart = document.getElementById('chess-start');
+                if (cStart) cStart.style.display = 'block';
+            }
+        }
+
+        function startGame(gameName) {
+            stopAllGames();
+            if (gameName === 'pong') {
+                pPlaying = true;
+                const pStart = document.getElementById('pong-start');
+                if (pStart) pStart.style.display = 'none';
+                resetBall();
+            } else if (gameName === 'snake') {
+                sPlaying = true;
+                const sStart = document.getElementById('snake-start');
+                if (sStart) sStart.style.display = 'none';
+                snakeObj.x = 150; snakeObj.y = 150; snakeObj.cells = []; snakeObj.maxCells = 4;
+                snakeObj.dx = grid; snakeObj.dy = 0; sScoreEl.innerText = '0';
+                requestAnimationFrame(loopSnake);
+            } else if (gameName === 'ttt') {
+                tttPlaying = true;
+                const tStart = document.getElementById('ttt-start');
+                if (tStart) tStart.style.display = 'none';
+                resetTTT();
+            } else if (gameName === 'chess') {
+                chessPlaying = true;
+                const cStart = document.getElementById('chess-start');
+                if (cStart) cStart.style.display = 'none';
+                resetChess();
+            }
+        }
+
+        document.getElementById('pong-start').addEventListener('click', () => startGame('pong'));
+        document.getElementById('snake-start').addEventListener('click', () => startGame('snake'));
+        document.getElementById('chess-start').addEventListener('click', () => startGame('chess'));
+
+        // --- SNAKE GAME LOGIC ---
+        const sCanvas = document.getElementById('snake-canvas');
+        const sCtx = sCanvas.getContext('2d');
+        const sScoreEl = document.getElementById('snake-score');
+        const grid = 15;
+        let count = 0;
+        let snakeObj = { x: 150, y: 150, dx: grid, dy: 0, cells: [], maxCells: 4 };
+        let apple = { x: 60, y: 60 };
+        let sPlaying = false;
+
+        function getRandomInt(min, max) { return Math.floor(Math.random() * (max - min)) + min; }
+
+        function loopSnake() {
+            if (!sPlaying) return;
+            requestAnimationFrame(loopSnake);
+            if (++count < 6) return; // control speed (higher is slower)
+            count = 0;
+
+            sCtx.clearRect(0, 0, sCanvas.width, sCanvas.height);
+
+            snakeObj.x += snakeObj.dx;
+            snakeObj.y += snakeObj.dy;
+
+            // Wall wrap-around
+            if (snakeObj.x < 0) snakeObj.x = sCanvas.width - grid;
+            else if (snakeObj.x >= sCanvas.width) snakeObj.x = 0;
+            if (snakeObj.y < 0) snakeObj.y = sCanvas.height - grid;
+            else if (snakeObj.y >= sCanvas.height) snakeObj.y = 0;
+
+            snakeObj.cells.unshift({ x: snakeObj.x, y: snakeObj.y });
+            if (snakeObj.cells.length > snakeObj.maxCells) snakeObj.cells.pop();
+
+            // Draw apple
+            sCtx.fillStyle = 'white';
+            sCtx.fillRect(apple.x, apple.y, grid - 1, grid - 1);
+
+            // Draw snake body
+            sCtx.fillStyle = '#e0e0e0';
+            snakeObj.cells.forEach(function (cell, index) {
+                sCtx.fillRect(cell.x, cell.y, grid - 1, grid - 1);
+
+                // Eat apple
+                if (cell.x === apple.x && cell.y === apple.y) {
+                    snakeObj.maxCells++;
+                    sScoreEl.innerText = snakeObj.maxCells - 4;
+                    apple.x = getRandomInt(0, 20) * grid;
+                    apple.y = getRandomInt(0, 20) * grid;
+                }
+
+                // Death (touching self)
+                for (let i = index + 1; i < snakeObj.cells.length; i++) {
+                    if (cell.x === snakeObj.cells[i].x && cell.y === snakeObj.cells[i].y) {
+                        snakeObj.x = 150; snakeObj.y = 150; snakeObj.cells = []; snakeObj.maxCells = 4;
+                        snakeObj.dx = grid; snakeObj.dy = 0; sScoreEl.innerText = '0';
+                        const sStart = document.getElementById('snake-start');
+                        if (sStart) sStart.style.display = 'block';
+                        sPlaying = false;
+                    }
+                }
+            });
+        }
+
+        document.addEventListener('keydown', function (e) {
+            // Prevent scrolling if snake is actively playing
+            if (sPlaying && [37, 38, 39, 40].includes(e.which)) e.preventDefault();
+
+            if (e.which === 37 && snakeObj.dx === 0) { snakeObj.dx = -grid; snakeObj.dy = 0; }
+            else if (e.which === 38 && snakeObj.dy === 0) { snakeObj.dy = -grid; snakeObj.dx = 0; }
+            else if (e.which === 39 && snakeObj.dx === 0) { snakeObj.dx = grid; snakeObj.dy = 0; }
+            else if (e.which === 40 && snakeObj.dy === 0) { snakeObj.dy = grid; snakeObj.dx = 0; }
+        });
+
+        // Mobile touch support for Snake (Swipe gestures)
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+        sCanvas.addEventListener('touchstart', function (e) {
+            if (!sPlaying) return;
+            // Removed e.preventDefault() here to allow clicks on overlay
+            touchStartX = e.changedTouches[0].screenX;
+            touchStartY = e.changedTouches[0].screenY;
+        }, { passive: false });
+
+        sCanvas.addEventListener('touchmove', function (e) {
+            if (sPlaying) e.preventDefault(); // Prevent scrolling while swiping
+        }, { passive: false });
+
+        sCanvas.addEventListener('touchend', function (e) {
+            if (!sPlaying) return;
+            e.preventDefault();
+            let touchEndX = e.changedTouches[0].screenX;
+            let touchEndY = e.changedTouches[0].screenY;
+
+            let dx = touchEndX - touchStartX;
+            let dy = touchEndY - touchStartY;
+
+            // Only trigger if it's a significant swipe
+            if (Math.abs(dx) > 30 || Math.abs(dy) > 30) {
+                if (Math.abs(dx) > Math.abs(dy)) {
+                    // Horizontal swipe
+                    if (dx > 0 && snakeObj.dx === 0) { snakeObj.dx = grid; snakeObj.dy = 0; } // Right
+                    else if (dx < 0 && snakeObj.dx === 0) { snakeObj.dx = -grid; snakeObj.dy = 0; } // Left
+                } else {
+                    // Vertical swipe
+                    if (dy > 0 && snakeObj.dy === 0) { snakeObj.dy = grid; snakeObj.dx = 0; } // Down
+                    else if (dy < 0 && snakeObj.dy === 0) { snakeObj.dy = -grid; snakeObj.dx = 0; } // Up
+                }
+            }
+        }, { passive: false });
+
+        // --- TIC TAC TOE LOGIC ---
+        const tttCells = document.querySelectorAll('.ttt-cell');
+        const tttStatus = document.getElementById('ttt-status');
+        let tttBoard = Array(9).fill(null);
+        let tttActive = true;
+        let tttPlaying = false;
+
+        const tCard = document.getElementById('ttt-start');
+        if (tCard) tCard.addEventListener('click', () => startGame('ttt'));
+
+        const winLines = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+
+        function checkWin(board, player) {
+            return winLines.some(line => line.every(idx => board[idx] === player));
+        }
+
+        function getAvailable(board) {
+            let spots = [];
+            for (let i = 0; i < 9; i++) if (!board[i]) spots.push(i);
+            return spots;
+        }
+
+        // Hard AI Minimax Algorithm
+        function minimax(newBoard, player) {
+            let availSpots = getAvailable(newBoard);
+
+            // Check terminal states
+            if (checkWin(newBoard, 'X')) return { score: -10 };
+            else if (checkWin(newBoard, 'O')) return { score: 10 };
+            else if (availSpots.length === 0) return { score: 0 };
+
+            let moves = [];
+            for (let i = 0; i < availSpots.length; i++) {
+                let move = {};
+                move.index = availSpots[i];
+                newBoard[availSpots[i]] = player;
+
+                if (player === 'O') move.score = minimax(newBoard, 'X').score;
+                else move.score = minimax(newBoard, 'O').score;
+
+                newBoard[availSpots[i]] = null; // reset
+                moves.push(move);
+            }
+
+            let bestMove;
+            if (player === 'O') {
+                let bestScore = -10000;
+                for (let i = 0; i < moves.length; i++) { if (moves[i].score > bestScore) { bestScore = moves[i].score; bestMove = i; } }
+            } else {
+                let bestScore = 10000;
+                for (let i = 0; i < moves.length; i++) { if (moves[i].score < bestScore) { bestScore = moves[i].score; bestMove = i; } }
+            }
+            return moves[bestMove];
+        }
+
+        function makeAIMove() {
+            if (!tttActive) return;
+            // First move randomly to keep it fresh, otherwise use minimax
+            const avail = getAvailable(tttBoard);
+            let aiIdx;
+            if (avail.length === 8) { aiIdx = avail[Math.floor(Math.random() * avail.length)]; }
+            else {
+                const bestMove = minimax(tttBoard, 'O');
+                aiIdx = bestMove.index;
+            }
+
+            if (aiIdx !== undefined) {
+                tttBoard[aiIdx] = 'O';
+                tttCells[aiIdx].innerText = 'O';
+
+                if (checkWin(tttBoard, 'O')) { tttStatus.innerText = 'AI WINS!'; tttActive = false; setTimeout(resetTTT, 2500); }
+                else if (getAvailable(tttBoard).length === 0) { tttStatus.innerText = 'DRAW!'; tttActive = false; setTimeout(resetTTT, 2500); }
+                else tttStatus.innerText = 'YOUR TURN (X)';
+            }
+        }
+
+        function resetTTT() {
+            tttBoard = Array(9).fill(null);
+            tttCells.forEach(cell => cell.innerText = '');
+            tttActive = true;
+            tttStatus.innerText = 'YOUR TURN (X)';
+        }
+
+        tttCells.forEach(cell => {
+            cell.addEventListener('click', (e) => {
+                if (!tttPlaying || !tttActive) return;
+                const idx = e.target.getAttribute('data-idx');
+                if (!tttBoard[idx]) {
+                    tttBoard[idx] = 'X';
+                    e.target.innerText = 'X';
+
+                    if (checkWin(tttBoard, 'X')) { tttStatus.innerText = 'YOU WIN!'; tttActive = false; setTimeout(resetTTT, 2500); }
+                    else if (getAvailable(tttBoard).length === 0) { tttStatus.innerText = 'DRAW!'; tttActive = false; setTimeout(resetTTT, 2500); }
+                    else { tttStatus.innerText = 'AI THINKING...'; setTimeout(makeAIMove, 400); }
+                }
+            });
+        });
+
+        // --- PARRDONE CHESS LOGIC ---
+        let chessPlaying = false;
+        let chessThinking = false;
+        let chessGameOver = false;
+        let chessSelected = null;
+        let chessLegalForSelected = [];
+        let chessState = null;
+        let chessHistory = [];
+
+        const CHESS_FILES = 'abcdefgh';
+        const CHESS_VALS = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 20000 };
+
+        // Piece-Square Tables (from White's perspective, row 0 = rank 8)
+        const CHESS_PST = {
+            p: [
+                [0, 0, 0, 0, 0, 0, 0, 0],
+                [50, 50, 50, 50, 50, 50, 50, 50],
+                [10, 10, 20, 30, 30, 20, 10, 10],
+                [5, 5, 10, 25, 25, 10, 5, 5],
+                [0, 0, 0, 22, 22, 0, 0, 0],
+                [5, -5, -10, 0, 0, -10, -5, 5],
+                [5, 10, 10, -22, -22, 10, 10, 5],
+                [0, 0, 0, 0, 0, 0, 0, 0]
+            ],
+            n: [
+                [-50, -40, -30, -30, -30, -30, -40, -50],
+                [-40, -20, 0, 0, 0, 0, -20, -40],
+                [-30, 0, 10, 15, 15, 10, 0, -30],
+                [-30, 5, 15, 20, 20, 15, 5, -30],
+                [-30, 0, 15, 20, 20, 15, 0, -30],
+                [-30, 5, 10, 15, 15, 10, 5, -30],
+                [-40, -20, 0, 5, 5, 0, -20, -40],
+                [-50, -40, -30, -30, -30, -30, -40, -50]
+            ],
+            b: [
+                [-20, -10, -10, -10, -10, -10, -10, -20],
+                [-10, 0, 0, 0, 0, 0, 0, -10],
+                [-10, 0, 5, 10, 10, 5, 0, -10],
+                [-10, 5, 5, 10, 10, 5, 5, -10],
+                [-10, 0, 10, 10, 10, 10, 0, -10],
+                [-10, 10, 10, 10, 10, 10, 10, -10],
+                [-10, 5, 0, 0, 0, 0, 5, -10],
+                [-20, -10, -10, -10, -10, -10, -10, -20]
+            ],
+            r: [
+                [0, 0, 0, 0, 0, 0, 0, 0],
+                [5, 10, 10, 10, 10, 10, 10, 5],
+                [-5, 0, 0, 0, 0, 0, 0, -5],
+                [-5, 0, 0, 0, 0, 0, 0, -5],
+                [-5, 0, 0, 0, 0, 0, 0, -5],
+                [-5, 0, 0, 0, 0, 0, 0, -5],
+                [-5, 0, 0, 0, 0, 0, 0, -5],
+                [0, 0, 0, 5, 5, 0, 0, 0]
+            ],
+            q: [
+                [-20, -10, -10, -5, -5, -10, -10, -20],
+                [-10, 0, 0, 0, 0, 0, 0, -10],
+                [-10, 0, 5, 5, 5, 5, 0, -10],
+                [-5, 0, 5, 5, 5, 5, 0, -5],
+                [0, 0, 5, 5, 5, 5, 0, -5],
+                [-10, 5, 5, 5, 5, 5, 0, -10],
+                [-10, 0, 5, 0, 0, 0, 0, -10],
+                [-20, -10, -10, -5, -5, -10, -10, -20]
+            ],
+            k: [
+                [-30, -40, -40, -50, -50, -40, -40, -30],
+                [-30, -40, -40, -50, -50, -40, -40, -30],
+                [-30, -40, -40, -50, -50, -40, -40, -30],
+                [-30, -40, -40, -50, -50, -40, -40, -30],
+                [-20, -30, -30, -40, -40, -30, -30, -20],
+                [-10, -20, -20, -20, -20, -20, -20, -10],
+                [20, 20, 0, 0, 0, 0, 20, 20],
+                [20, 30, 10, 0, 0, 10, 30, 20]
+            ]
+        };
+
+        function chessPieceSVG(color, type) {
+            const fill = color === 'w' ? '#ffffff' : '#0b0b0b';
+            const stroke = color === 'w' ? '#0b0b0b' : '#ffffff';
+            const detail = color === 'w' ? '#0b0b0b' : '#e6e6e2';
+            const common = `fill="${fill}" stroke="${stroke}" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"`;
+            const paths = {
+                p: `<path ${common} d="M22.5 9c-2.2 0-4 1.8-4 4 0 1.4.7 2.6 1.8 3.3-2.5 1.1-4.3 3.6-4.3 6.5 0 2 .9 3.8 2.4 5-3 1.4-5.4 4.8-5.4 8.7h19c0-3.9-2.4-7.3-5.4-8.7 1.5-1.2 2.4-3 2.4-5 0-2.9-1.8-5.4-4.3-6.5 1.1-.7 1.8-1.9 1.8-3.3 0-2.2-1.8-4-4-4z"/><path ${common} d="M11 38.5h23v3H11z"/>`,
+                r: `<path ${common} d="M9 39h27v3H9zM12 36v-4h21v4zM11 14V9h4v2h5V9h5v2h5V9h4v5l-3 3v12l2 3H12l2-3V17z"/>`,
+                n: `<path ${common} d="M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21"/><path ${common} d="M24 18c.38 2.91-5.55 7.37-8 9-3 2-2.82 4.34-5 4-1.04-.94 1.41-3.04 0-3-1 0 .19 1.23-1 2-1 0-4 1-4-4 0-2 6-12 6-12s1.89-1.9 2-3.5c-.73-.99-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.78-1.99 2.5-3c1 0 1 3 1 3"/><circle cx="15" cy="15.5" r="1.2" fill="${detail}"/>`,
+                b: `<path ${common} d="M9 36c3.4-.97 10.1.43 13.5-2 3.4 2.43 10.1 1.03 13.5 2v3H9zM15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2z"/><circle ${common} cx="22.5" cy="8" r="2.4"/><path stroke="${detail}" stroke-width="1.8" stroke-linecap="round" d="M17.5 26h10M20 20l5 5M25 20l-5 5"/>`,
+                q: `<path ${common} d="M9 26c8.5-1.5 21-1.5 27 0l2.5-12.5L31 25l-.3-14.1-5.2 13.6-3-14.5-3 14.5-5.2-13.6L14 25 6.5 13.5z"/><path ${common} d="M9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z"/><circle ${common} cx="6" cy="12" r="2"/><circle ${common} cx="14" cy="9" r="2"/><circle ${common} cx="22.5" cy="8" r="2"/><circle ${common} cx="31" cy="9" r="2"/><circle ${common} cx="39" cy="12" r="2"/>`,
+                k: `<path stroke="${stroke}" stroke-width="2.3" stroke-linecap="round" d="M22.5 11.6V6M20 8h5"/><path ${common} d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5"/><path ${common} d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4v3.5-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10z"/><path stroke="${detail}" stroke-width="1.6" fill="none" d="M11.5 30c5.5-3 15.5-3 21 0M11.5 33.5c5.5-3 15.5-3 21 0"/>`
+            };
+            return `<svg viewBox="0 0 45 45" class="chess-piece-svg" aria-hidden="true">${paths[type]}</svg>`;
+        }
+
+        function createInitialChessState() {
+            const back = ['r', 'n', 'b', 'q', 'k', 'b', 'n', 'r'];
+            const board = Array.from({ length: 8 }, () => Array(8).fill(null));
+            for (let c = 0; c < 8; c++) {
+                board[0][c] = { c: 'b', t: back[c] };
+                board[1][c] = { c: 'b', t: 'p' };
+                board[6][c] = { c: 'w', t: 'p' };
+                board[7][c] = { c: 'w', t: back[c] };
+            }
+            return {
+                board,
+                turn: 'w',
+                castling: { wK: true, wQ: true, bK: true, bQ: true },
+                enPassant: null,
+                captured: { w: [], b: [] },
+                moves: [],
+                lastMove: null
+            };
+        }
+
+        function cloneChessState(st) {
+            return {
+                board: st.board.map(row => row.map(cell => (cell ? { c: cell.c, t: cell.t } : null))),
+                turn: st.turn,
+                castling: { ...st.castling },
+                enPassant: st.enPassant ? { ...st.enPassant } : null,
+                captured: { w: [...st.captured.w], b: [...st.captured.b] },
+                moves: [...st.moves],
+                lastMove: st.lastMove ? { ...st.lastMove } : null
+            };
+        }
+
+        function findKing(board, color) {
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    const p = board[r][c];
+                    if (p && p.c === color && p.t === 'k') return { r, c };
+                }
+            }
+            return null;
+        }
+
+        function isSquareAttacked(board, r, c, byColor) {
+            const pDir = byColor === 'w' ? 1 : -1;
+            for (const dc of [-1, 1]) {
+                const pr = r + pDir, pc = c + dc;
+                if (pr >= 0 && pr < 8 && pc >= 0 && pc < 8) {
+                    const p = board[pr][pc];
+                    if (p && p.c === byColor && p.t === 'p') return true;
+                }
+            }
+            const kJumps = [[-2, -1], [-2, 1], [-1, -2], [-1, 2], [1, -2], [1, 2], [2, -1], [2, 1]];
+            for (const [dr, dc] of kJumps) {
+                const nr = r + dr, nc = c + dc;
+                if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
+                    const p = board[nr][nc];
+                    if (p && p.c === byColor && p.t === 'n') return true;
+                }
+            }
+            for (let dr = -1; dr <= 1; dr++) {
+                for (let dc = -1; dc <= 1; dc++) {
+                    if (dr === 0 && dc === 0) continue;
+                    const nr = r + dr, nc = c + dc;
+                    if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
+                        const p = board[nr][nc];
+                        if (p && p.c === byColor && p.t === 'k') return true;
+                    }
+                }
+            }
+            const ortho = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+            for (const [dr, dc] of ortho) {
+                let nr = r + dr, nc = c + dc;
+                while (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
+                    const p = board[nr][nc];
+                    if (p) {
+                        if (p.c === byColor && (p.t === 'r' || p.t === 'q')) return true;
+                        break;
+                    }
+                    nr += dr; nc += dc;
+                }
+            }
+            const diag = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
+            for (const [dr, dc] of diag) {
+                let nr = r + dr, nc = c + dc;
+                while (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
+                    const p = board[nr][nc];
+                    if (p) {
+                        if (p.c === byColor && (p.t === 'b' || p.t === 'q')) return true;
+                        break;
+                    }
+                    nr += dr; nc += dc;
+                }
+            }
+            return false;
+        }
+
+        function isInCheck(board, color) {
+            const k = findKing(board, color);
+            if (!k) return false;
+            return isSquareAttacked(board, k.r, k.c, color === 'w' ? 'b' : 'w');
+        }
+
+        function applyChessMove(st, mv) {
+            const next = cloneChessState(st);
+            const b = next.board;
+            const piece = b[mv.fr][mv.fc];
+            const enemy = piece.c === 'w' ? 'b' : 'w';
+            let capturedType = b[mv.tr][mv.tc] ? b[mv.tr][mv.tc].t : null;
+
+            b[mv.fr][mv.fc] = null;
+
+            if (mv.ep) {
+                capturedType = 'p';
+                b[mv.fr][mv.tc] = null;
+            }
+
+            if (mv.castle) {
+                const row = mv.fr;
+                if (mv.castle === 'K') { b[row][5] = b[row][7]; b[row][7] = null; }
+                else { b[row][3] = b[row][0]; b[row][0] = null; }
+            }
+
+            const movedType = mv.promo || piece.t;
+            b[mv.tr][mv.tc] = { c: piece.c, t: movedType };
+
+            if (capturedType) next.captured[piece.c].push(capturedType);
+
+            if (piece.t === 'k') {
+                if (piece.c === 'w') { next.castling.wK = false; next.castling.wQ = false; }
+                else { next.castling.bK = false; next.castling.bQ = false; }
+            }
+            if (piece.t === 'r') {
+                if (mv.fr === 7 && mv.fc === 0) next.castling.wQ = false;
+                if (mv.fr === 7 && mv.fc === 7) next.castling.wK = false;
+                if (mv.fr === 0 && mv.fc === 0) next.castling.bQ = false;
+                if (mv.fr === 0 && mv.fc === 7) next.castling.bK = false;
+            }
+            if (mv.tr === 7 && mv.tc === 0) next.castling.wQ = false;
+            if (mv.tr === 7 && mv.tc === 7) next.castling.wK = false;
+            if (mv.tr === 0 && mv.tc === 0) next.castling.bQ = false;
+            if (mv.tr === 0 && mv.tc === 7) next.castling.bK = false;
+
+            next.enPassant = (piece.t === 'p' && Math.abs(mv.tr - mv.fr) === 2)
+                ? { r: (mv.fr + mv.tr) / 2, c: mv.fc }
+                : null;
+
+            next.turn = enemy;
+            next.lastMove = { fr: mv.fr, fc: mv.fc, tr: mv.tr, tc: mv.tc };
+
+            // Simple readable algebraic notation
+            let note = '';
+            if (mv.castle === 'K') note = 'O-O';
+            else if (mv.castle === 'Q') note = 'O-O-O';
+            else {
+                const pSym = piece.t === 'p' ? '' : piece.t.toUpperCase();
+                const cap = capturedType ? (piece.t === 'p' ? CHESS_FILES[mv.fc] + 'x' : 'x') : '';
+                const dest = CHESS_FILES[mv.tc] + (8 - mv.tr);
+                note = pSym + cap + dest + (mv.promo ? '=' + mv.promo.toUpperCase() : '');
+            }
+            next.moves.push(note);
+            return next;
+        }
+
+        function getLegalMoves(st, color) {
+            const b = st.board;
+            const enemy = color === 'w' ? 'b' : 'w';
+            const pseudo = [];
+
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    const p = b[r][c];
+                    if (!p || p.c !== color) continue;
+
+                    if (p.t === 'p') {
+                        const dir = color === 'w' ? -1 : 1;
+                        const startRow = color === 'w' ? 6 : 1;
+                        const promoRow = color === 'w' ? 0 : 7;
+                        const nr = r + dir;
+                        if (nr >= 0 && nr < 8 && !b[nr][c]) {
+                            pseudo.push({ fr: r, fc: c, tr: nr, tc: c, promo: nr === promoRow ? 'q' : null });
+                            if (r === startRow && !b[r + dir * 2][c]) {
+                                pseudo.push({ fr: r, fc: c, tr: r + dir * 2, tc: c });
+                            }
+                        }
+                        for (const dc of [-1, 1]) {
+                            const nc = c + dc;
+                            if (nr < 0 || nr >= 8 || nc < 0 || nc >= 8) continue;
+                            if (b[nr][nc] && b[nr][nc].c === enemy) {
+                                pseudo.push({ fr: r, fc: c, tr: nr, tc: nc, promo: nr === promoRow ? 'q' : null });
+                            } else if (st.enPassant && st.enPassant.r === nr && st.enPassant.c === nc) {
+                                pseudo.push({ fr: r, fc: c, tr: nr, tc: nc, ep: true });
+                            }
+                        }
+                    } else if (p.t === 'n') {
+                        const jumps = [[-2, -1], [-2, 1], [-1, -2], [-1, 2], [1, -2], [1, 2], [2, -1], [2, 1]];
+                        for (const [dr, dc] of jumps) {
+                            const nr = r + dr, nc = c + dc;
+                            if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8 && (!b[nr][nc] || b[nr][nc].c === enemy)) {
+                                pseudo.push({ fr: r, fc: c, tr: nr, tc: nc });
+                            }
+                        }
+                    } else if (p.t === 'b' || p.t === 'r' || p.t === 'q') {
+                        const dirs = p.t === 'b'
+                            ? [[-1, -1], [-1, 1], [1, -1], [1, 1]]
+                            : p.t === 'r'
+                                ? [[-1, 0], [1, 0], [0, -1], [0, 1]]
+                                : [[-1, -1], [-1, 1], [1, -1], [1, 1], [-1, 0], [1, 0], [0, -1], [0, 1]];
+                        for (const [dr, dc] of dirs) {
+                            let nr = r + dr, nc = c + dc;
+                            while (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
+                                if (!b[nr][nc]) {
+                                    pseudo.push({ fr: r, fc: c, tr: nr, tc: nc });
+                                } else {
+                                    if (b[nr][nc].c === enemy) pseudo.push({ fr: r, fc: c, tr: nr, tc: nc });
+                                    break;
+                                }
+                                nr += dr; nc += dc;
+                            }
+                        }
+                    } else if (p.t === 'k') {
+                        for (let dr = -1; dr <= 1; dr++) {
+                            for (let dc = -1; dc <= 1; dc++) {
+                                if (dr === 0 && dc === 0) continue;
+                                const nr = r + dr, nc = c + dc;
+                                if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8 && (!b[nr][nc] || b[nr][nc].c === enemy)) {
+                                    pseudo.push({ fr: r, fc: c, tr: nr, tc: nc });
+                                }
+                            }
+                        }
+                        const homeRow = color === 'w' ? 7 : 0;
+                        if (r === homeRow && c === 4 && !isInCheck(b, color)) {
+                            const canK = color === 'w' ? st.castling.wK : st.castling.bK;
+                            const canQ = color === 'w' ? st.castling.wQ : st.castling.bQ;
+                            if (canK && !b[homeRow][5] && !b[homeRow][6] &&
+                                b[homeRow][7] && b[homeRow][7].c === color && b[homeRow][7].t === 'r' &&
+                                !isSquareAttacked(b, homeRow, 5, enemy) && !isSquareAttacked(b, homeRow, 6, enemy)) {
+                                pseudo.push({ fr: homeRow, fc: 4, tr: homeRow, tc: 6, castle: 'K' });
+                            }
+                            if (canQ && !b[homeRow][3] && !b[homeRow][2] && !b[homeRow][1] &&
+                                b[homeRow][0] && b[homeRow][0].c === color && b[homeRow][0].t === 'r' &&
+                                !isSquareAttacked(b, homeRow, 3, enemy) && !isSquareAttacked(b, homeRow, 2, enemy)) {
+                                pseudo.push({ fr: homeRow, fc: 4, tr: homeRow, tc: 2, castle: 'Q' });
+                            }
+                        }
+                    }
+                }
+            }
+
+            return pseudo.filter(mv => {
+                const next = applyChessMove(st, mv);
+                return !isInCheck(next.board, color);
+            });
+        }
+
+        function isInsufficientMaterial(board) {
+            const pieces = [];
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    const p = board[r][c];
+                    if (p && p.t !== 'k') pieces.push(p);
+                }
+            }
+            if (pieces.length === 0) return true;
+            if (pieces.length === 1 && (pieces[0].t === 'b' || pieces[0].t === 'n')) return true;
+            return false;
+        }
+
+        function evaluateBoard(board) {
+            let score = 0;
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    const p = board[r][c];
+                    if (!p) continue;
+                    const pstRow = p.c === 'w' ? r : 7 - r;
+                    const val = CHESS_VALS[p.t] + CHESS_PST[p.t][pstRow][c];
+                    score += (p.c === 'b' ? val : -val);
+                }
+            }
+            return score;
+        }
+
+        function orderMoves(board, moves) {
+            return moves.sort((a, b) => {
+                const ca = board[a.tr][a.tc] ? CHESS_VALS[board[a.tr][a.tc].t] : (a.ep ? 100 : 0);
+                const cb = board[b.tr][b.tc] ? CHESS_VALS[board[b.tr][b.tc].t] : (b.ep ? 100 : 0);
+                const pa = a.promo ? 800 : 0;
+                const pb = b.promo ? 800 : 0;
+                return (cb + pb) - (ca + pa);
+            });
+        }
+
+        function minimaxChess(st, depth, alpha, beta, maximizing) {
+            const color = maximizing ? 'b' : 'w';
+            const legal = getLegalMoves(st, color);
+            if (legal.length === 0) {
+                if (isInCheck(st.board, color)) return maximizing ? (-99000 - depth) : (99000 + depth);
+                return 0;
+            }
+            if (isInsufficientMaterial(st.board)) return 0;
+            if (depth === 0) return evaluateBoard(st.board);
+
+            orderMoves(st.board, legal);
+
+            if (maximizing) {
+                let best = -Infinity;
+                for (const mv of legal) {
+                    const score = minimaxChess(applyChessMove(st, mv), depth - 1, alpha, beta, false);
+                    if (score > best) best = score;
+                    if (best > alpha) alpha = best;
+                    if (beta <= alpha) break;
+                }
+                return best;
+            } else {
+                let best = Infinity;
+                for (const mv of legal) {
+                    const score = minimaxChess(applyChessMove(st, mv), depth - 1, alpha, beta, true);
+                    if (score < best) best = score;
+                    if (best < beta) beta = best;
+                    if (beta <= alpha) break;
+                }
+                return best;
+            }
+        }
+
+        function pickBestBlackMove(st) {
+            const legal = getLegalMoves(st, 'b');
+            if (legal.length === 0) return null;
+            orderMoves(st.board, legal);
+
+            let bestScore = -Infinity;
+            let bestMoves = [];
+            for (const mv of legal) {
+                const score = minimaxChess(applyChessMove(st, mv), 2, -Infinity, Infinity, false);
+                if (score > bestScore + 4) {
+                    bestScore = score;
+                    bestMoves = [mv];
+                } else if (score >= bestScore - 4) {
+                    bestMoves.push(mv);
+                }
+            }
+            return bestMoves[Math.floor(Math.random() * bestMoves.length)];
+        }
+
+        function renderChessBoard() {
+            const boardEl = document.getElementById('chess-board');
+            const statusEl = document.getElementById('chess-status');
+            const capWEl = document.getElementById('chess-cap-w');
+            const capBEl = document.getElementById('chess-cap-b');
+            const movesEl = document.getElementById('chess-moves');
+            if (!boardEl || !chessState) return;
+
+            const legalTargets = new Map();
+            for (const mv of chessLegalForSelected) {
+                legalTargets.set(`${mv.tr},${mv.tc}`, mv);
+            }
+            const turnCheck = isInCheck(chessState.board, chessState.turn);
+            const kingPos = turnCheck ? findKing(chessState.board, chessState.turn) : null;
+
+            boardEl.innerHTML = '';
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    const sq = document.createElement('div');
+                    const isLight = (r + c) % 2 === 0;
+                    sq.className = `chess-sq ${isLight ? 'light' : 'dark'}`;
+                    sq.dataset.r = String(r);
+                    sq.dataset.c = String(c);
+
+                    const lm = chessState.lastMove;
+                    if (lm && ((lm.fr === r && lm.fc === c) || (lm.tr === r && lm.tc === c))) {
+                        sq.classList.add('last-move');
+                    }
+                    if (chessSelected && chessSelected.r === r && chessSelected.c === c) {
+                        sq.classList.add('selected');
+                    }
+                    if (kingPos && kingPos.r === r && kingPos.c === c) {
+                        sq.classList.add('in-check');
+                    }
+                    const targetMv = legalTargets.get(`${r},${c}`);
+                    if (targetMv) {
+                        const isCap = Boolean(chessState.board[r][c] || targetMv.ep);
+                        sq.classList.add(isCap ? 'legal-capture' : 'legal-move');
+                    }
+
+                    if (c === 0) {
+                        const rk = document.createElement('span');
+                        rk.className = 'chess-coord-rank';
+                        rk.textContent = String(8 - r);
+                        sq.appendChild(rk);
+                    }
+                    if (r === 7) {
+                        const fl = document.createElement('span');
+                        fl.className = 'chess-coord-file';
+                        fl.textContent = CHESS_FILES[c];
+                        sq.appendChild(fl);
+                    }
+
+                    const piece = chessState.board[r][c];
+                    if (piece) {
+                        sq.insertAdjacentHTML('beforeend', chessPieceSVG(piece.c, piece.t));
+                    }
+
+                    sq.addEventListener('click', () => onChessSquareClick(r, c));
+                    boardEl.appendChild(sq);
+                }
+            }
+
+            // Captured rows & Move Log
+            capWEl.innerHTML = chessState.captured.w.map(t => chessPieceSVG('b', t)).join('');
+            capBEl.innerHTML = chessState.captured.b.map(t => chessPieceSVG('w', t)).join('');
+
+            let movesHtml = '';
+            for (let i = 0; i < chessState.moves.length; i += 2) {
+                const wMove = chessState.moves[i] || '';
+                const bMove = chessState.moves[i + 1] || '';
+                movesHtml += `<span class="chess-move-num">${(i / 2) + 1}.</span><span>${wMove}</span><span>${bMove}</span>`;
+            }
+            movesEl.innerHTML = movesHtml;
+            movesEl.scrollTop = movesEl.scrollHeight;
+
+            // Status
+            const legalAll = getLegalMoves(chessState, chessState.turn);
+            if (legalAll.length === 0) {
+                chessGameOver = true;
+                if (turnCheck) {
+                    statusEl.innerText = chessState.turn === 'w' ? 'CHECKMATE // AI WINS' : 'CHECKMATE // YOU WIN!';
+                } else {
+                    statusEl.innerText = 'DRAW // STALEMATE';
+                }
+            } else if (isInsufficientMaterial(chessState.board)) {
+                chessGameOver = true;
+                statusEl.innerText = 'DRAW // INSUFFICIENT MATERIAL';
+            } else {
+                chessGameOver = false;
+                if (chessState.turn === 'w') {
+                    statusEl.innerText = turnCheck ? 'CHECK // YOUR TURN (WHITE)' : 'YOUR TURN (WHITE)';
+                } else {
+                    statusEl.innerText = turnCheck ? 'CHECK // AI THINKING...' : 'AI THINKING...';
+                }
+            }
+        }
+
+        function onChessSquareClick(r, c) {
+            if (!chessPlaying || chessThinking || chessGameOver || chessState.turn !== 'w') return;
+
+            const chosenMove = chessLegalForSelected.find(mv => mv.tr === r && mv.tc === c);
+            if (chosenMove) {
+                chessHistory.push(cloneChessState(chessState));
+                chessState = applyChessMove(chessState, chosenMove);
+                chessSelected = null;
+                chessLegalForSelected = [];
+                renderChessBoard();
+
+                if (!chessGameOver && chessState.turn === 'b') {
+                    chessThinking = true;
+                    setTimeout(() => {
+                        if (!chessPlaying) { chessThinking = false; return; }
+                        const aiMove = pickBestBlackMove(chessState);
+                        if (aiMove) {
+                            chessHistory.push(cloneChessState(chessState));
+                            chessState = applyChessMove(chessState, aiMove);
+                        }
+                        chessThinking = false;
+                        renderChessBoard();
+                    }, 260);
+                }
+                return;
+            }
+
+            const piece = chessState.board[r][c];
+            if (piece && piece.c === 'w') {
+                if (chessSelected && chessSelected.r === r && chessSelected.c === c) {
+                    chessSelected = null;
+                    chessLegalForSelected = [];
+                } else {
+                    chessSelected = { r, c };
+                    chessLegalForSelected = getLegalMoves(chessState, 'w').filter(mv => mv.fr === r && mv.fc === c);
+                }
+            } else {
+                chessSelected = null;
+                chessLegalForSelected = [];
+            }
+            renderChessBoard();
+        }
+
+        function resetChess() {
+            chessState = createInitialChessState();
+            chessHistory = [];
+            chessSelected = null;
+            chessLegalForSelected = [];
+            chessThinking = false;
+            chessGameOver = false;
+            renderChessBoard();
+        }
+
+        document.getElementById('chess-undo').addEventListener('click', () => {
+            if (!chessPlaying || chessThinking || chessHistory.length === 0) return;
+            // Pop back to White's turn
+            let prev = chessHistory.pop();
+            while (prev && prev.turn !== 'w' && chessHistory.length > 0) {
+                prev = chessHistory.pop();
+            }
+            if (prev) {
+                chessState = prev;
+                chessSelected = null;
+                chessLegalForSelected = [];
+                chessGameOver = false;
+                renderChessBoard();
+            }
+        });
+
+        document.getElementById('chess-reset').addEventListener('click', () => {
+            if (!chessPlaying) startGame('chess');
+            else resetChess();
+        });
+
+        // Render initial starting position visibly behind Start overlay
+        resetChess();
+
+        window.__parrdoneChess = {
+            createInitialChessState,
+            getLegalMoves,
+            applyChessMove,
+            isInCheck,
+            isInsufficientMaterial,
+            pickBestBlackMove
+        };
+
+        // --- INTERACTIVE CLOTHING RACK SHOWROOM ---
+        (function initClothingRack() {
+            const RACK_ITEMS = [
+                {
+                    id: '01-jacket-black',
+                    title: 'Matte Leather Workwear Jacket',
+                    frontSrc: 'assets/rack/01-jacket-black-front.png',
+                    sideSrc: 'assets/rack/01-jacket-black-side.png',
+                    heightRatio: 0.86,
+                    sideAspect: 0.333,
+                    frontAspect: 0.77
+                },
+                {
+                    id: '02-tee-black',
+                    title: 'Heavyweight Black Boxy Tee',
+                    frontSrc: 'assets/rack/02-tee-black-front.png',
+                    sideSrc: 'assets/rack/02-tee-black-side.png',
+                    heightRatio: 0.83,
+                    sideAspect: 0.333,
+                    frontAspect: 0.78
+                },
+                {
+                    id: '03-pants-black',
+                    title: 'Tailored Wide-Leg Trousers',
+                    frontSrc: 'assets/rack/03-pants-black-front.png',
+                    sideSrc: 'assets/rack/03-pants-black-side.png',
+                    heightRatio: 0.96,
+                    sideAspect: 0.333,
+                    frontAspect: 0.467
+                },
+                {
+                    id: '04-tee-white',
+                    title: 'Bone Heavyweight Boxy Tee',
+                    frontSrc: 'assets/rack/04-tee-white-front.png',
+                    sideSrc: 'assets/rack/04-tee-white-side.png',
+                    heightRatio: 0.83,
+                    sideAspect: 0.333,
+                    frontAspect: 0.78
+                },
+                {
+                    id: '05-jacket-charcoal',
+                    title: 'Washed Charcoal Leather Jacket',
+                    frontSrc: 'assets/rack/05-jacket-charcoal-front.png',
+                    sideSrc: 'assets/rack/05-jacket-charcoal-side.png',
+                    heightRatio: 0.86,
+                    sideAspect: 0.333,
+                    frontAspect: 0.77
+                },
+                {
+                    id: '06-pants-denim',
+                    title: 'Slate Wide-Leg Denim Trousers',
+                    frontSrc: 'assets/rack/06-pants-denim-front.png',
+                    sideSrc: 'assets/rack/06-pants-denim-side.png',
+                    heightRatio: 0.96,
+                    sideAspect: 0.333,
+                    frontAspect: 0.467
+                },
+                {
+                    id: '07-tee-grey',
+                    title: 'Ash Grey Oversized Tee',
+                    frontSrc: 'assets/rack/07-tee-grey-front.png',
+                    sideSrc: 'assets/rack/07-tee-grey-side.png',
+                    heightRatio: 0.83,
+                    sideAspect: 0.333,
+                    frontAspect: 0.78
+                },
+                {
+                    id: '08-jacket-bone',
+                    title: 'Stone Heavyweight Coach Jacket',
+                    frontSrc: 'assets/rack/08-jacket-bone-front.png',
+                    sideSrc: 'assets/rack/08-jacket-bone-side.png',
+                    heightRatio: 0.86,
+                    sideAspect: 0.333,
+                    frontAspect: 0.77
+                }
+            ];
+
+            const stage = document.getElementById('rack-stage');
+            const barWrap = document.getElementById('rack-bar-wrap');
+            const barImg = document.getElementById('rack-bar-img');
+            const rail = document.getElementById('rack-garments');
+
+            const lightbox = document.getElementById('rack-lightbox');
+            const lbImg = document.getElementById('rack-lb-img');
+            const lbTitle = document.getElementById('rack-lb-title');
+            const lbCounter = document.getElementById('rack-lb-counter');
+            const lbClose = document.getElementById('rack-lb-close');
+            const lbPrev = document.getElementById('rack-lb-prev');
+            const lbNext = document.getElementById('rack-lb-next');
+            const lbStage = document.getElementById('rack-lb-stage');
+
+            if (!stage || !rail || !barImg) return;
+
+            const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+            const lerp = (a, b, t) => a + (b - a) * t;
+
+            // Measured rodTopYRatio inside 1800x58 bar.png (0.3276)
+            const BAR_ROD_TOP_RATIO = 0.3276;
+            const HOOK_APEX_RATIO = 0.015;
+
+            let activeIndex = -1;
+            let lightboxIndex = 0;
+            let isLightboxOpen = false;
+            let lastOpenedIndex = 0;
+
+            const states = RACK_ITEMS.map((item, idx) => {
+                const el = document.createElement('div');
+                el.className = 'rack-item hover-target';
+                el.dataset.index = String(idx);
+                el.setAttribute('role', 'button');
+                el.setAttribute('tabindex', '0');
+                el.setAttribute('aria-label', `${item.title} — Coming Soon`);
+
+                const pivot = document.createElement('div');
+                pivot.className = 'rack-item-pivot';
+
+                const sideImg = document.createElement('img');
+                sideImg.className = 'garment-side';
+                sideImg.src = item.sideSrc;
+                sideImg.alt = `${item.title} side profile`;
+                sideImg.draggable = false;
+
+                const frontImg = document.createElement('img');
+                frontImg.className = 'garment-front';
+                frontImg.src = item.frontSrc;
+                frontImg.alt = `${item.title} — Coming Soon`;
+                frontImg.draggable = false;
+
+                sideImg.addEventListener('load', () => {
+                    if (sideImg.naturalHeight > 0) {
+                        item.sideAspect = sideImg.naturalWidth / sideImg.naturalHeight;
+                    }
+                });
+                frontImg.addEventListener('load', () => {
+                    if (frontImg.naturalHeight > 0) {
+                        item.frontAspect = frontImg.naturalWidth / frontImg.naturalHeight;
+                    }
+                });
+
+                pivot.appendChild(sideImg);
+                pivot.appendChild(frontImg);
+                el.appendChild(pivot);
+                rail.appendChild(el);
+
+                // Register with ParrDone googly-eye cursor
+                el.addEventListener('mouseenter', () => {
+                    cursor.classList.add('hovered');
+                    if (!isTouchDevice) activeIndex = idx;
+                });
+                el.addEventListener('mouseleave', () => {
+                    cursor.classList.remove('hovered');
+                });
+
+                el.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (isTouchDevice && activeIndex !== idx) {
+                        activeIndex = idx;
+                        return;
+                    }
+                    openLightbox(idx);
+                });
+
+                el.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openLightbox(idx);
+                    }
+                });
+
+                return {
+                    item,
+                    el,
+                    pivot,
+                    sideImg,
+                    frontImg,
+                    open: 0,
+                    x: 0,
+                    vx: 0,
+                    sway: 0,
+                    initialized: false
+                };
+            });
+
+            function syncBarGeometry() {
+                const stageW = stage.clientWidth;
+                const stageH = stage.clientHeight;
+                if (!stageW || !stageH) return { stageW: 1200, stageH: 700, railH: 560 };
+
+                const barH = barImg.clientHeight || (stageW * (58 / 1800));
+                const barTop = barWrap.offsetTop;
+                const rodTopPx = barTop + barH * BAR_ROD_TOP_RATIO;
+                const railH = Math.max(260, stageH - rodTopPx - 28);
+                const railTopPx = rodTopPx - (railH * 0.85) * HOOK_APEX_RATIO;
+
+                rail.style.top = `${railTopPx}px`;
+                rail.style.height = `${railH}px`;
+                return { stageW, stageH, railH };
+            }
+
+            // Smooth pointer scrubbing across the rail
+            stage.addEventListener('mousemove', (e) => {
+                if (isTouchDevice || isLightboxOpen) return;
+                const rect = stage.getBoundingClientRect();
+                const px = e.clientX - rect.left;
+                const py = e.clientY - rect.top;
+
+                if (py < rect.height * 0.04 || py > rect.height * 0.94) {
+                    activeIndex = -1;
+                    return;
+                }
+
+                let bestIdx = -1;
+                let bestDist = Infinity;
+                for (let i = 0; i < states.length; i++) {
+                    const d = Math.abs(px - states[i].x);
+                    if (d < bestDist) {
+                        bestDist = d;
+                        bestIdx = i;
+                    }
+                }
+                const threshold = Math.max(64, rect.width * 0.105);
+                activeIndex = bestDist <= threshold ? bestIdx : -1;
+            });
+
+            stage.addEventListener('mouseleave', () => {
+                if (!isTouchDevice) activeIndex = -1;
+            });
+
+            document.addEventListener('click', (e) => {
+                if (isTouchDevice && !stage.contains(e.target) && !isLightboxOpen) {
+                    activeIndex = -1;
+                }
+            });
+
+            function updateRackFrame() {
+                const { stageW, railH } = syncBarGeometry();
+                const usableLeft = stageW * 0.065;
+                const usableRight = stageW * 0.935;
+                const usableSpan = usableRight - usableLeft;
+                const centerSpanX = stageW * 0.5;
+
+                // Update open progress and desired footprint per garment
+                const slotWidths = new Array(states.length);
+                let totalRequestedW = 0;
+
+                for (let i = 0; i < states.length; i++) {
+                    const st = states[i];
+                    const targetOpen = (i === activeIndex) ? 1 : 0;
+                    const speed = targetOpen > st.open ? 0.16 : 0.12;
+                    st.open += (targetOpen - st.open) * speed;
+                    if (Math.abs(targetOpen - st.open) < 0.001) st.open = targetOpen;
+
+                    const garmentH = railH * st.item.heightRatio;
+                    const sideW = garmentH * st.item.sideAspect;
+                    const frontW = garmentH * st.item.frontAspect;
+
+                    const sideFootprint = Math.max(34, sideW * 0.62);
+                    const frontFootprint = Math.max(sideFootprint, frontW * 0.96);
+                    slotWidths[i] = lerp(sideFootprint, frontFootprint, st.open);
+                    totalRequestedW += slotWidths[i];
+                }
+
+                // Distribute centered across inner bar span without colliding with end brackets
+                const gap = states.length > 1
+                    ? Math.max(6, (usableSpan - totalRequestedW) / (states.length - 1))
+                    : 0;
+                const packedTotalW = totalRequestedW + gap * (states.length - 1);
+                let cursorX = centerSpanX - Math.min(usableSpan, packedTotalW) * 0.5;
+                const scaleFactor = packedTotalW > usableSpan ? (usableSpan / packedTotalW) : 1;
+
+                for (let i = 0; i < states.length; i++) {
+                    const st = states[i];
+                    const wScaled = slotWidths[i] * scaleFactor;
+                    const targetX = cursorX + wScaled * 0.5;
+                    cursorX += wScaled + gap * scaleFactor;
+
+                    if (!st.initialized) {
+                        st.x = targetX;
+                        st.initialized = true;
+                    } else {
+                        const prevX = st.x;
+                        st.x += (targetX - st.x) * 0.16;
+                        const dx = st.x - prevX;
+                        st.vx = st.vx * 0.72 + dx * 0.28;
+                        const targetSway = clamp(-st.vx * 0.48, -3.5, 3.5);
+                        st.sway += (targetSway - st.sway) * 0.18;
+                    }
+
+                    const p = st.open;
+                    const garmentH = railH * st.item.heightRatio;
+                    const sideH = garmentH;
+                    const frontH = garmentH;
+
+                    st.sideImg.style.height = `${sideH}px`;
+                    st.frontImg.style.height = `${frontH}px`;
+
+                    // Smooth 3D swivel crossfade around the hook
+                    const sideOpacity = clamp(1 - (p - 0.14) / 0.34, 0, 1);
+                    const frontOpacity = clamp((p - 0.18) / 0.36, 0, 1);
+
+                    st.sideImg.style.opacity = sideOpacity.toFixed(3);
+                    st.sideImg.style.transform = `translateX(-50%) rotateY(${(-p * 68).toFixed(2)}deg) scaleX(${(1 + p * 0.22).toFixed(3)})`;
+
+                    st.frontImg.style.opacity = frontOpacity.toFixed(3);
+                    st.frontImg.style.transform = `translateX(-50%) rotateY(${((1 - p) * 74).toFixed(2)}deg)`;
+
+                    const zLift = (p * 36).toFixed(1);
+                    const scalePop = (1 + p * 0.035).toFixed(4);
+                    st.el.style.transform = `translate3d(${st.x.toFixed(2)}px, 0px, ${zLift}px) rotateZ(${st.sway.toFixed(2)}deg) scale(${scalePop})`;
+                    st.el.style.zIndex = String(i === activeIndex ? 30 : Math.round(5 + p * 20));
+                }
+
+                requestAnimationFrame(updateRackFrame);
+            }
+
+            requestAnimationFrame(updateRackFrame);
+
+            // --- LIGHTBOX CONTROLLER ---
+            function renderLightboxContent(dir) {
+                const item = RACK_ITEMS[lightboxIndex];
+                const num = String(lightboxIndex + 1).padStart(2, '0');
+                const tot = String(RACK_ITEMS.length).padStart(2, '0');
+
+                if (dir) {
+                    const outClass = dir > 0 ? 'animating-out-left' : 'animating-out-right';
+                    lbImg.classList.add(outClass);
+                    setTimeout(() => {
+                        lbImg.src = item.frontSrc;
+                        lbImg.alt = `${item.title} — Coming Soon`;
+                        lbTitle.textContent = item.title;
+                        lbCounter.textContent = `${num} / ${tot}`;
+                        lbImg.classList.remove(outClass);
+                    }, 150);
+                } else {
+                    lbImg.src = item.frontSrc;
+                    lbImg.alt = `${item.title} — Coming Soon`;
+                    lbTitle.textContent = item.title;
+                    lbCounter.textContent = `${num} / ${tot}`;
+                }
+            }
+
+            function openLightbox(idx) {
+                lightboxIndex = (idx + RACK_ITEMS.length) % RACK_ITEMS.length;
+                lastOpenedIndex = lightboxIndex;
+                isLightboxOpen = true;
+                renderLightboxContent(0);
+                lightbox.classList.add('active');
+                lightbox.setAttribute('aria-hidden', 'false');
+                document.body.classList.add('no-scroll');
+            }
+
+            function closeLightbox() {
+                isLightboxOpen = false;
+                lightbox.classList.remove('active');
+                lightbox.setAttribute('aria-hidden', 'true');
+                document.body.classList.remove('no-scroll');
+            }
+
+            function stepLightbox(delta) {
+                lightboxIndex = (lightboxIndex + delta + RACK_ITEMS.length) % RACK_ITEMS.length;
+                lastOpenedIndex = lightboxIndex;
+                renderLightboxContent(delta);
+            }
+
+            lbClose.addEventListener('click', closeLightbox);
+            lbPrev.addEventListener('click', () => stepLightbox(-1));
+            lbNext.addEventListener('click', () => stepLightbox(1));
+
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) closeLightbox();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !isLightboxOpen && window.parent !== window) {
+                    window.parent.postMessage('hrldev-showcase-exit', '*');
+                    return;
+                }
+                if (!isLightboxOpen) return;
+                if (e.key === 'Escape') closeLightbox();
+                else if (e.key === 'ArrowLeft') { e.preventDefault(); stepLightbox(-1); }
+                else if (e.key === 'ArrowRight') { e.preventDefault(); stepLightbox(1); }
+            });
+
+            let lbTouchX = 0;
+            lbStage.addEventListener('touchstart', (e) => {
+                lbTouchX = e.changedTouches[0].clientX;
+            }, { passive: true });
+            lbStage.addEventListener('touchend', (e) => {
+                const dx = e.changedTouches[0].clientX - lbTouchX;
+                if (Math.abs(dx) > 40) stepLightbox(dx < 0 ? 1 : -1);
+            }, { passive: true });
+
+            barImg.addEventListener('load', syncBarGeometry);
+            window.addEventListener('resize', syncBarGeometry);
+        })();
+
+    </script>
+</body>
+
+</html>

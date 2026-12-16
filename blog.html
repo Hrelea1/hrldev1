@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog</title>
+  <meta name="description" content="Articole, studii de caz și note de atelier despre design UI/UX, branding, arhitectură web și tehnologie din studioul HrlDEV." />
+  <link rel="icon" type="image/svg+xml" href="assets/clear%20glasses.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <script src="config.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body class="page-blog">
+  <a class="skip-link" href="#main">Sari la conținut</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="HrlDEV — Pagina principală">
+        <img class="brand__mascot" src="assets/invertlogo.svg" alt="Logo HrlDEV" width="44" height="43" />
+      </a>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Deschide meniul">
+        <span class="nav-toggle__bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navigație principală">
+        <div class="site-nav__group site-nav__group--left">
+          <a class="nav-link" href="portofoliu.html">Portofoliu</a>
+          <a class="nav-link" href="servicii.html">Servicii</a>
+          <a class="nav-link" href="blog.html" aria-current="page" hidden>Blog</a>
+        </div>
+        <div class="site-nav__group site-nav__group--right">
+          <a class="nav-link" href="faq.html" hidden>FAQs</a>
+          <a class="nav-link" href="despre-noi.html">Despre noi</a>
+          <button class="nav-link nav-link--btn" type="button" data-open-contact data-plan="general" data-cta-source="header-blog" data-track="cta_click" data-track-label="Header Contact">
+            Contact
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Pure Black Editorial Blog Archive (runforthehills.com/blog style) -->
+    <section class="curtain-section curtain-sheet--black rfth-blog-page" id="blog" data-curtain data-nav-bg="#000000" data-nav-theme="dark" aria-labelledby="blog-page-title">
+      <div class="container rfth-blog-page__inner">
+        <h1 id="blog-page-title" class="rfth-blog-heading" data-reveal>Ultimele articole din studio</h1>
+
+        <!-- =========================================================================
+             TEMPLATE LISTĂ ARTICOLE BLOG:
+             Pentru fiecare articol nou:
+             1. Duplică fișierul blog-articol.html (ex. blog-nume-articol.html)
+             2. Schimbă href="blog-articol.html" de pe <a class="rfth-blog-card__link">
+             3. Înlocuiește blocul .rfth-blog-card__placeholder cu un element imagine (clasa rfth-blog-card__img)
+             ========================================================================= -->
+        <div class="rfth-blog-grid">
+          <article class="rfth-blog-card" data-reveal>
+            <a class="rfth-blog-card__link" href="blog-articol.html">
+              <div class="rfth-blog-card__media">
+                <!-- Înlocuiește div-ul placeholder cu imaginea articolului (clasa rfth-blog-card__img) -->
+                <div class="rfth-blog-card__placeholder rfth-blog-card__placeholder--1" aria-hidden="true">
+                  <span class="rfth-blog-card__placeholder-kicker">ARTICOL 01 · PLACEHOLDER</span>
+                  <span class="rfth-blog-card__placeholder-meta">Copertă verticală · 3 : 4</span>
+                </div>
+              </div>
+              <h2 class="rfth-blog-card__title">Titlu articol placeholder — De ce contează designul custom în mediul digital</h2>
+              <p class="rfth-blog-card__date"><time datetime="2026-11-14">14 Noiembrie 2026</time></p>
+            </a>
+          </article>
+
+          <article class="rfth-blog-card" data-reveal style="--reveal-delay: 50ms">
+            <a class="rfth-blog-card__link" href="blog-articol.html">
+              <div class="rfth-blog-card__media">
+                <!-- Înlocuiește div-ul placeholder cu imaginea articolului (clasa rfth-blog-card__img) -->
+                <div class="rfth-blog-card__placeholder rfth-blog-card__placeholder--2" aria-hidden="true">
+                  <span class="rfth-blog-card__placeholder-kicker">ARTICOL 02 · PLACEHOLDER</span>
+                  <span class="rfth-blog-card__placeholder-meta">Copertă verticală · 3 : 4</span>
+                </div>
+              </div>
+              <h2 class="rfth-blog-card__title">Arhitectura unui brand memorabil înainte de prima linie de cod</h2>
+              <p class="rfth-blog-card__date"><time datetime="2026-10-28">28 Octombrie 2026</time></p>
+            </a>
+          </article>
+
+          <article class="rfth-blog-card" data-reveal style="--reveal-delay: 100ms">
+            <a class="rfth-blog-card__link" href="blog-articol.html">
+              <div class="rfth-blog-card__media">
+                <!-- Înlocuiește div-ul placeholder cu imaginea articolului (clasa rfth-blog-card__img) -->
+                <div class="rfth-blog-card__placeholder rfth-blog-card__placeholder--3" aria-hidden="true">
+                  <span class="rfth-blog-card__placeholder-kicker">ARTICOL 03 · PLACEHOLDER</span>
+                  <span class="rfth-blog-card__placeholder-meta">Copertă verticală · 3 : 4</span>
+                </div>
+              </div>
+              <h2 class="rfth-blog-card__title">Capcana template-urilor și costul ascuns al site-urilor lente</h2>
+              <p class="rfth-blog-card__date"><time datetime="2026-10-09">9 Octombrie 2026</time></p>
+            </a>
+          </article>
+
+          <article class="rfth-blog-card" data-reveal>
+            <a class="rfth-blog-card__link" href="blog-articol.html">
+              <div class="rfth-blog-card__media">
+                <!-- Înlocuiește div-ul placeholder cu imaginea articolului (clasa rfth-blog-card__img) -->
+                <div class="rfth-blog-card__placeholder rfth-blog-card__placeholder--4" aria-hidden="true">
+                  <span class="rfth-blog-card__placeholder-kicker">ARTICOL 04 · PLACEHOLDER</span>
+                  <span class="rfth-blog-card__placeholder-meta">Copertă verticală · 3 : 4</span>
+                </div>
+              </div>
+              <h2 class="rfth-blog-card__title">Arta și haosul generării de nume și direcții vizuale</h2>
+              <p class="rfth-blog-card__date"><time datetime="2026-09-21">21 Septembrie 2026</time></p>
+            </a>
+          </article>
+
+          <article class="rfth-blog-card" data-reveal style="--reveal-delay: 50ms">
+            <a class="rfth-blog-card__link" href="blog-articol.html">
+              <div class="rfth-blog-card__media">
+                <!-- Înlocuiește div-ul placeholder cu imaginea articolului (clasa rfth-blog-card__img) -->
+                <div class="rfth-blog-card__placeholder rfth-blog-card__placeholder--5" aria-hidden="true">
+                  <span class="rfth-blog-card__placeholder-kicker">ARTICOL 05 · PLACEHOLDER</span>
+                  <span class="rfth-blog-card__placeholder-meta">Copertă verticală · 3 : 4</span>
+                </div>
+              </div>
+              <h2 class="rfth-blog-card__title">Ce vine primul: identitatea vizuală sau structura paginilor</h2>
+              <p class="rfth-blog-card__date"><time datetime="2026-09-04">4 Septembrie 2026</time></p>
+            </a>
+          </article>
+
+          <article class="rfth-blog-card" data-reveal style="--reveal-delay: 100ms">
+            <a class="rfth-blog-card__link" href="blog-articol.html">
+              <div class="rfth-blog-card__media">
+                <!-- Înlocuiește div-ul placeholder cu imaginea articolului (clasa rfth-blog-card__img) -->
+                <div class="rfth-blog-card__placeholder rfth-blog-card__placeholder--6" aria-hidden="true">
+                  <span class="rfth-blog-card__placeholder-kicker">ARTICOL 06 · PLACEHOLDER</span>
+                  <span class="rfth-blog-card__placeholder-meta">Copertă verticală · 3 : 4</span>
+                </div>
+              </div>
+              <h2 class="rfth-blog-card__title">Cum integrăm inteligența artificială fără să pierdem caracterul uman</h2>
+              <p class="rfth-blog-card__date"><time datetime="2026-08-19">19 August 2026</time></p>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="site-footer" data-nav-bg="transparent" data-nav-theme="light">
+    <div class="footer-landscape">
+      <img
+        class="footer-landscape__clouds-img"
+        src="assets/footer-clouds.png"
+        alt="Nori atmosferici pe cer"
+        width="960"
+        height="480"
+        loading="lazy"
+        aria-hidden="true"
+      />
+
+      <nav class="footer-arch-nav" aria-label="Navigație footer">
+        <a class="footer-arch-link footer-arch-link--1" href="index.html">Acasă</a>
+        <a class="footer-arch-link footer-arch-link--2" href="despre-noi.html">Despre noi</a>
+        <a class="footer-arch-link footer-arch-link--3" href="servicii.html">Servicii</a>
+        <a class="footer-arch-link footer-arch-link--4" href="portofoliu.html">Portofoliu</a>
+        <a class="footer-arch-link footer-arch-link--5" href="blog.html" hidden>Blog</a>
+        <a class="footer-arch-link footer-arch-link--6" href="#contact-dialog" data-open-contact data-plan="general" data-cta-source="footer-arch-contact">Contact</a>
+      </nav>
+
+      <p class="footer-landscape__wordmark" aria-label="© hrlDEV">
+        <span class="footer-landscape__copyright" aria-hidden="true">&copy;</span><span>hrlDEV</span>
+      </p>
+
+      <img
+        class="footer-landscape__hill-img"
+        src="assets/serFooter.png"
+        alt="Peisaj colinar HrlDEV"
+        width="1800"
+        height="1200"
+        loading="lazy"
+        aria-hidden="true"
+      />
+
+      <button class="footer-scroll-top" type="button" data-scroll-top aria-label="Înapoi sus">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M18 15l-6-6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Sus</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Shared Native <dialog> Lead Capture Modal -->
+  <dialog id="contact-dialog" class="modal" aria-labelledby="contact-dialog-title">
+    <div class="modal__header">
+      <div>
+        <h2 id="contact-dialog-title" class="modal__title">Hai să discutăm despre proiectul tău</h2>
+        <p class="modal__subtitle">Completează formularul și revenim cu o propunere clară.</p>
+      </div>
+      <button class="modal__close" type="button" data-modal-close aria-label="Închide fereastra">&times;</button>
+    </div>
+    <div class="modal__body">
+      <form id="lead-form" class="lead-form" novalidate>
+        <input type="hidden" id="lead-cta-source" name="cta_source" value="contact" />
+        <div class="honeypot" aria-hidden="true">
+          <label for="lead-company-url">Website</label>
+          <input type="text" id="lead-company-url" name="company_url" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="form-field">
+          <label for="lead-name">Nume complet *</label>
+          <input type="text" id="lead-name" name="name" required autocomplete="name" aria-describedby="err-name" />
+          <span class="field-error" id="err-name" data-error-for="name"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="lead-email">Email *</label>
+          <input type="email" id="lead-email" name="email" required autocomplete="email" aria-describedby="err-email" />
+          <span class="field-error" id="err-email" data-error-for="email"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="lead-phone">Telefon (opțional)</label>
+          <input type="tel" id="lead-phone" name="phone" autocomplete="tel" aria-describedby="err-phone" />
+          <span class="field-error" id="err-phone" data-error-for="phone"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="lead-plan">Pachet / subiect</label>
+          <select id="lead-plan" name="plan">
+            <option value="general">Întrebare generală</option>
+            <option value="consultatie">Consultație gratuită</option>
+            <option value="pagina-prezentare">Pagină de prezentare (890 RON)</option>
+            <option value="site-corporate">Site Corporate (2500 RON)</option>
+            <option value="aplicatie-web">Aplicație Web (Preț personalizat)</option>
+            <option value="suport">Suport tehnic</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="lead-message">Despre proiect *</label>
+          <textarea id="lead-message" name="message" required placeholder="Spune-ne pe scurt ce dorești să construiești..." aria-describedby="err-message"></textarea>
+          <span class="field-error" id="err-message" data-error-for="message"></span>
+        </div>
+
+        <div id="lead-status" class="form-status" role="status" aria-live="polite"></div>
+
+        <button id="lead-submit" class="btn btn-primary" type="submit">Trimite solicitarea</button>
+      </form>
+    </div>
+  </dialog>
+</body>
+</html>
