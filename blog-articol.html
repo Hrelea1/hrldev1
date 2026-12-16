@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Articol</title>
   <meta name="description"
-    content="Template reutilizabil de articol editorial HrlDEV cu titlu, autor, text pe două coloane și galerie vizuală pe întreaga lățime." />
+    content="Cum lucrăm la HrlDEV: procesul nostru complet, de la consultație și direcție vizuală până la programare custom, lansare și mentenanță." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="David · HrlDEV" />
   <meta name="theme-color" content="#000000" />
@@ -14,20 +14,20 @@
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="ro_RO" />
   <meta property="og:site_name" content="HrlDEV" />
-  <meta property="og:title" content="Articol — HrlDEV Blog" />
+  <meta property="og:title" content="Cum lucrăm la HrlDEV: procesul complet, de la idee la lansare" />
   <meta property="og:description"
-    content="Template reutilizabil de articol editorial HrlDEV cu titlu, autor, text pe două coloane și galerie vizuală pe întreaga lățime." />
+    content="Cum lucrăm la HrlDEV: procesul nostru complet, de la consultație și direcție vizuală până la programare custom, lansare și mentenanță." />
   <meta property="og:url" content="https://hrldev.ro/blog-articol.html" />
   <meta property="og:image" content="https://hrldev.ro/assets/starry-night.jpg" />
   <meta property="og:image:width" content="1280" />
   <meta property="og:image:height" content="1014" />
-  <meta property="og:image:alt" content="Articol editorial HrlDEV Studio" />
+  <meta property="og:image:alt" content="Procesul creativ și tehnic HrlDEV" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Articol — HrlDEV Blog" />
+  <meta name="twitter:title" content="Cum lucrăm la HrlDEV: procesul complet, de la idee la lansare" />
   <meta name="twitter:description"
-    content="Template reutilizabil de articol editorial HrlDEV cu titlu, autor, text pe două coloane și galerie vizuală pe întreaga lățime." />
+    content="Cum lucrăm la HrlDEV: procesul nostru complet, de la consultație și direcție vizuală până la programare custom, lansare și mentenanță." />
   <meta name="twitter:image" content="https://hrldev.ro/assets/starry-night.jpg" />
-  <meta name="twitter:image:alt" content="Articol editorial HrlDEV Studio" />
+  <meta name="twitter:image:alt" content="Procesul creativ și tehnic HrlDEV" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -35,8 +35,8 @@
       {
         "@type": "BlogPosting",
         "@id": "https://hrldev.ro/blog-articol.html#article",
-        "headline": "Articol — HrlDEV Blog",
-        "description": "Template reutilizabil de articol editorial HrlDEV cu titlu, autor, text pe două coloane și galerie vizuală pe întreaga lățime.",
+        "headline": "Cum lucrăm la HrlDEV: procesul nostru, de la idee la produs final",
+        "description": "Cum lucrăm la HrlDEV: procesul nostru complet, de la consultație și direcție vizuală până la programare custom, lansare și mentenanță.",
         "url": "https://hrldev.ro/blog-articol.html",
         "inLanguage": "ro",
         "author": {
@@ -119,82 +119,99 @@
       data-nav-bg="#ffffff" data-nav-theme="light" aria-labelledby="article-title">
       <!-- Top Cover Image: 40% viewport height cu filtru tint -->
       <div class="rfth-article-cover" data-nav-bg="transparent" data-nav-theme="dark">
-        <!-- Înlocuiește div-ul de mai jos cu imaginea de copertă (clasa rfth-article-cover__img) -->
-        <div class="rfth-article-cover__placeholder" aria-hidden="true">
-          <span class="rfth-article-cover__placeholder-kicker">COPERTĂ ARTICOL · 40VH · FILTRU TINT</span>
-        </div>
+        <picture>
+          <source srcset="assets/starry-night.webp" type="image/webp" />
+          <img class="rfth-article-cover__img" src="assets/starry-night.jpg" alt="Procesul creativ și tehnic HrlDEV"
+            width="1280" height="1014" decoding="async" />
+        </picture>
       </div>
 
       <div class="rfth-article-container">
-        <!-- =========================================================================
-             TEMPLATE STANDARDIZAT ARTICOL BLOG:
-             1. Duplică acest fișier (ex: blog-titlu-articol.html)
-             2. Înlocuiește cover-ul (.rfth-article-cover__placeholder) cu un element imagine (clasa rfth-article-cover__img)
-             3. Actualizează titlul (h1.rfth-article-title) și autorul (h3.rfth-article-author)
-             4. Scrie textul în cele două coloane (.rfth-article-columns) folosind h2.rfth-article-subhead și p
-             5. Adaugă imaginile dedesubt ca figure.rfth-article-media (clasa rfth-article-media__img) — 75vw × 125vh, fără colțuri rotunjite
-             ========================================================================= -->
         <article class="rfth-article">
           <header class="rfth-article-header" data-reveal>
-            <h1 id="article-title" class="rfth-article-title">Titlu articol placeholder — Design &amp; Structură</h1>
+            <h1 id="article-title" class="rfth-article-title">Cum lucrăm la HrlDEV: procesul nostru, de la idee la produs final</h1>
             <h3 class="rfth-article-author">de David · HrlDEV</h3>
           </header>
 
           <div class="rfth-article-columns" data-reveal style="--reveal-delay: 50ms">
             <div class="rfth-article-col">
-              <h2 class="rfth-article-subhead">Subtitlu secțiune unu — Context</h2>
+              <h2 class="rfth-article-subhead">01. Consultație, obiective și structură</h2>
               <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. În acest paragraf introductiv placeholder poți
-                prezenta contextul temei, observația din spatele proiectului sau problema de design identificată
-                împreună cu clientul. Textul rămâne încadrat strict în coloana de 75% din lățimea ecranului, cu spațiere
-                strânsă între cele două coloane editoriale.
+                Fiecare proiect începe cu o discuție aplicată despre afacerea ta, publicul țintă și rezultatul concret pe
+                care îl urmărești. Nu pornim direct de la culori sau efecte vizuale, ci clarificăm mai întâi ce trebuie
+                să înțeleagă vizitatorul în primele secunde și care este acțiunea principală pe care dorim să o facă.
               </p>
               <p>
-                Fiecare decizie vizuală pornește de la o structură clară a informației: ce trebuie să înțeleagă
-                cititorul din prima privire, cum curge povestea pe verticală și cum susțin imaginile brute mesajul fără
-                ornamente inutile sau cadre încărcate.
+                Pe baza acestei conversații construim arhitectura informației, structura paginilor, livrabilele exacte
+                și un calendar realist de execuție, astfel încât fiecare etapă să fie transparentă de la început până la
+                final.
+              </p>
+
+              <h2 class="rfth-article-subhead">02. Direcție vizuală și design UI/UX</h2>
+              <p>
+                Odată stabilită structura, trecem la identitatea vizuală și prototiparea ecranelor. Alegem sistemul
+                tipografic, paleta de culori, ritmul secțiunilor și ierarhia elementelor pentru desktop și mobil, fără
+                template-uri reciclate care fac brandurile să arate la fel.
+              </p>
+              <p>
+                Validăm împreună fiecare ecran important înainte de a scrie codul final, ajustând detaliile de lizibilitate,
+                contrast și flux până când interfața reflectă exact personalitatea afacerii tale.
               </p>
             </div>
 
             <div class="rfth-article-col">
-              <h2 class="rfth-article-subhead">Subtitlu secțiune doi — Proces</h2>
+              <h2 class="rfth-article-subhead">03. Programare 100% custom și performanță</h2>
               <p>
-                În coloana din dreapta continui ideea cu pașii concreți, observațiile de atelier sau deciziile tehnice
-                din spatele execuției. Spațiul redus dintre coloane păstrează densitatea și ritmul unei pagini de
-                revistă tipărite.
+                Implementăm fiecare pagină de la zero în HTML, CSS și JavaScript curat, optimizat pentru viteză mare de
+                încărcare, scoruri solide Core Web Vitals și indexare SEO tehnică. Comprimăm resursele media, evităm
+                dependențele inutile și testăm atent experiența pe dispozitive mobile.
               </p>
               <p>
-                Sub text, fără nicio linie despărțitoare sau grilă artificială, intră direct fișierele media pe întreaga
-                lățime a containerului de 75%, cu margini drepte și înălțime generoasă de 125% din ecran, într-o
-                estetică brută și directă.
+                Când proiectul cere funcționalități avansate, conectăm formulare securizate cu protecție anti-bot,
+                calendare de programări, baze de date dedicate, integrări API sau automatizări care elimină munca
+                manuală repetitivă.
+              </p>
+
+              <h2 class="rfth-article-subhead">04. Lansare, mentenanță și proiectele noastre</h2>
+              <p>
+                Înainte de publicare verificăm toate linkurile, formularele, certificatul SSL, domeniul și metadatele SEO.
+                După lansare primești 100% proprietate asupra codului sursă și a tuturor activelor digitale, plus opțiunea
+                de mentenanță tehnică continuă pentru backup-uri, monitorizare și extinderi viitoare.
+              </p>
+              <p>
+                La momentul de față avem 4 proiecte finalizate și 4 clienți fericiți de serviciile noastre, iar în paralel
+                lucrăm activ și la proiectele noastre proprii, unde testăm constant idei noi de design, performanță și
+                produse digitale.
               </p>
             </div>
           </div>
 
           <div class="rfth-article-gallery" data-reveal style="--reveal-delay: 90ms">
             <figure class="rfth-article-media">
-              <!-- Înlocuiește div-ul placeholder cu imaginea articolului (clasa rfth-article-media__img) -->
-              <div class="rfth-article-media__placeholder rfth-article-media__placeholder--dark">
-                <span class="rfth-article-media__placeholder-kicker">MEDIA 01 · RAW 75VW × 125VH</span>
-                <span class="rfth-article-media__placeholder-title">Aici intră primul vizual brut al articolului</span>
-              </div>
+              <picture>
+                <source srcset="assets/portfolio/05-agency-intro.webp" type="image/webp" />
+                <img class="rfth-article-media__img" src="assets/portfolio/05-agency-intro.jpg"
+                  alt="Direcție vizuală și manifest editorial HrlDEV Studio" width="900" height="1273" loading="lazy"
+                  decoding="async" />
+              </picture>
             </figure>
 
             <figure class="rfth-article-media">
-              <!-- Înlocuiește div-ul placeholder cu a doua imagine a articolului (clasa rfth-article-media__img) -->
-              <div class="rfth-article-media__placeholder rfth-article-media__placeholder--light">
-                <span class="rfth-article-media__placeholder-kicker">MEDIA 02 · RAW 75VW × 125VH</span>
-                <span class="rfth-article-media__placeholder-title">Aici intră al doilea vizual sau planșa
-                  tehnică</span>
-              </div>
+              <picture>
+                <source srcset="assets/portfolio/06-halftone-quote.webp" type="image/webp" />
+                <img class="rfth-article-media__img" src="assets/portfolio/06-halftone-quote.jpg"
+                  alt="Compoziție editorială halftone și tipografie circulară HrlDEV" width="900" height="1273"
+                  loading="lazy" decoding="async" />
+              </picture>
             </figure>
 
             <figure class="rfth-article-media">
-              <!-- Înlocuiește div-ul placeholder cu a treia imagine a articolului (clasa rfth-article-media__img) -->
-              <div class="rfth-article-media__placeholder rfth-article-media__placeholder--dark">
-                <span class="rfth-article-media__placeholder-kicker">MEDIA 03 · RAW 75VW × 125VH</span>
-                <span class="rfth-article-media__placeholder-title">Poți adăuga oricâte blocuri media în stivă</span>
-              </div>
+              <picture>
+                <source srcset="assets/portfolio/09-art-festival.webp" type="image/webp" />
+                <img class="rfth-article-media__img" src="assets/portfolio/09-art-festival.jpg"
+                  alt="Identitate vizuală și afiș serigrafic realizat de studioul HrlDEV" width="900" height="1273"
+                  loading="lazy" decoding="async" />
+              </picture>
             </figure>
           </div>
         </article>

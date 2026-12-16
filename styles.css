@@ -3210,6 +3210,7 @@ body.page-services dialog.modal--rfth-service {
 
 /* Global Book-a-Meeting Turnstile Gate (#booking-dialog) */
 dialog.modal--rfth-booking,
+body.page-home dialog.modal--rfth-booking,
 body.page-services dialog.modal--rfth-booking,
 body.page-blog dialog.modal--rfth-booking,
 body.page-portfolio dialog.modal--rfth-booking {
@@ -3859,13 +3860,16 @@ body.page-about {
 }
 
 .rfth-about-section {
-  padding-block: calc(var(--header-height) + clamp(52px, 9vh, 104px)) clamp(64px, 9vh, 112px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: calc(var(--header-height) + 24px) clamp(48px, 6vh, 80px);
   background: #ffffff;
   color: #111111;
 }
 
 .rfth-about-clients {
-  padding-block: clamp(72px, 11vh, 128px);
+  padding-block: clamp(72px, 10vh, 120px);
 }
 
 .rfth-about-section__inner {
@@ -3950,21 +3954,20 @@ body.page-about {
 }
 
 .rfth-about-reel {
+  height: 100vh;
   min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(56px, 8vh, 96px) clamp(20px, 4vw, 48px);
+  padding: 0;
+  overflow: hidden;
   background: #000000;
   color: #ffffff;
 }
 
 .rfth-about-video-frame {
   position: relative;
-  width: min(84vw, 1120px);
-  aspect-ratio: 16 / 9;
-  background: #0d0d0d;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  width: 100%;
+  height: 100%;
+  background: #000000;
+  border: 0;
   overflow: hidden;
 }
 
@@ -5600,12 +5603,14 @@ html.js [data-clip-reveal].is-visible {
   }
 
   .rfth-about-reel {
-    min-height: 70svh;
-    padding: 40px 16px;
+    height: 100svh;
+    min-height: 100svh;
+    padding: 0;
   }
 
   .rfth-about-video-frame {
     width: 100%;
+    height: 100%;
   }
 
   .rfth-about-founder {

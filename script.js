@@ -1277,7 +1277,7 @@
         )}`;
         showStatus(
           'error',
-          `Nu am putut trimite formularul acum. Datele tale au rămas completate — poți încerca din nou sau <a href="${mailto}">trimite direct prin email</a>.`
+          `Nu am putut trimite formularul acum. Datele tale au rămas completate, poți încerca din nou sau <a href="${mailto}">trimite direct prin email</a>.`
         );
       } finally {
         submitBtn.disabled = false;
@@ -1442,7 +1442,7 @@
       statusBox.className = 'form-status is-visible form-status--error';
       statusBox.textContent = '';
       const prefix = document.createTextNode(
-        'Nu am putut trimite solicitarea acum. Datele tale au rămas completate — poți încerca din nou sau '
+        'Nu am putut trimite solicitarea acum. Datele tale au rămas completate, poți încerca din nou sau '
       );
       const mailto = `mailto:${encodeURIComponent(config.fallbackEmail || 'contact@hrldev.ro')}?subject=${encodeURIComponent(
         `Solicitare HrlDEV (${planSlug})`
@@ -2691,7 +2691,7 @@
 
           serverVerified = true;
           syncProceedButton();
-          setStatus('verified', 'Verificare reușită — te redirecționăm către calendar...');
+          setStatus('verified', 'Verificare reușită, te redirecționăm către calendar...');
           trackEvent('booking_turnstile_verified', activeCtx.ctaSource || 'booking-gate', {
             server_verified: preCheck.requireServerVerify,
           });

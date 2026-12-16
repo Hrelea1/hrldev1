@@ -299,13 +299,16 @@ const reelCount = (despreHtml.match(/rfth-about-video-frame/g) || []).length;
 assert.ok(
   despreHtml.includes('rfth-about-what') &&
   despreHtml.includes('rfth-about-clients') &&
-  reelCount === 2 &&
+  reelCount === 1 &&
+  !despreHtml.includes('id="video-proces"') &&
+  despreHtml.includes('4 proiecte finalizate') &&
+  despreHtml.includes('4 clienți fericiți') &&
   despreHtml.includes('assets/david.mp4') &&
   despreHtml.includes('rfth-about-founder') &&
   despreHtml.includes('Despre fondator') &&
   despreHtml.includes('assets/about/about-portrait.png') &&
   despreHtml.includes('about-portrait'),
-  `despre-noi.html must render Ce facem, Cu cine am lucrat, hero video + reel frame (found ${reelCount}), and moved hero inside Despre fondator`
+  `despre-noi.html must render Ce facem, Cu cine am lucrat (4 proiecte/clienti), 1 hero video frame (found ${reelCount}), and moved hero inside Despre fondator`
 );
 
 assert.ok(!despreHtml.includes('hero-wave.js'), 'despre-noi.html should not load hero-wave.js');
