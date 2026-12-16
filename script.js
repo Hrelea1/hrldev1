@@ -1097,12 +1097,17 @@
     const siteKey = String(o.siteKey || '').trim();
     const skipForLocal = Boolean(o.isFileProtocol || (o.isLocalPreview && !o.enableTurnstileOnLocalhost));
     if (skipForLocal || !siteKey) {
-      box.textContent =
-        o.localMessage ||
-        'Verificarea Cloudflare Turnstile se activează automat pe domeniul public. (Previzualizare locală)';
+      const msg =
+        typeof o.localMessage === 'string'
+          ? o.localMessage
+          : 'Verificarea Cloudflare Turnstile se activează automat pe domeniul public. (Previzualizare locală)';
+      box.textContent = msg;
+      box.hidden = msg.length === 0;
       if (typeof o.onLocalReady === 'function') o.onLocalReady();
       return;
     }
+
+    box.hidden = false;
 
     const tryRender = (attemptsLeft) => {
       if (window.turnstile && typeof window.turnstile.render === 'function') {
@@ -2550,8 +2555,9 @@
       const bar = document.createElement('div');
       bar.className = 'rfth-booking-modal__bar';
       const kicker = document.createElement('span');
+      kicker.id = 'booking-dialog-title';
       kicker.className = 'rfth-service-modal__cat';
-      kicker.textContent = 'Programează o întâlnire';
+      kicker.textContent = 'Programează un apel';
       const closeBtn = document.createElement('button');
       closeBtn.type = 'button';
       closeBtn.className = 'rfth-service-modal__close';
@@ -2561,23 +2567,12 @@
       bar.appendChild(kicker);
       bar.appendChild(closeBtn);
 
-      const titleEl = document.createElement('h2');
-      titleEl.id = 'booking-dialog-title';
-      titleEl.className = 'rfth-booking-modal__title';
-      titleEl.textContent = 'Rezervă o discuție în calendar';
-
-      const ctxEl = document.createElement('p');
-      ctxEl.className = 'rfth-booking-modal__context';
-      ctxEl.setAttribute('data-booking-context', '');
-      ctxEl.hidden = true;
-
       const descEl = document.createElement('p');
       descEl.className = 'rfth-booking-modal__desc';
-      descEl.textContent =
-        'Confirmă mai jos că ești om prin Cloudflare Turnstile și te redirecționăm direct către calendarul nostru pentru a alege ziua și ora potrivită.';
+      descEl.textContent = 'La HrlDEV apreciem timpul clientului și respectăm fiecare programare.';
 
       const turnstileEl = document.createElement('div');
-      turnstileEl.className = 'turnstile-box rfth-booking-modal__turnstile';
+      turnstileEl.className = 'rfth-booking-modal__turnstile';
       turnstileEl.setAttribute('data-booking-turnstile', '');
 
       const statusEl = document.createElement('p');
@@ -2585,41 +2580,27 @@
       statusEl.setAttribute('data-booking-status', '');
       statusEl.setAttribute('role', 'status');
       statusEl.setAttribute('aria-live', 'polite');
+      statusEl.hidden = true;
 
       const proceedBtn = document.createElement('button');
       proceedBtn.type = 'button';
       proceedBtn.className = 'rfth-service-modal__cta rfth-service-modal__cta--primary rfth-booking-modal__cta';
       proceedBtn.setAttribute('data-booking-proceed', '');
       proceedBtn.disabled = true;
-      proceedBtn.textContent = 'Continuă spre calendar';
-
-      const fallbackWrap = document.createElement('p');
-      fallbackWrap.className = 'rfth-booking-modal__fallback';
-      fallbackWrap.appendChild(document.createTextNode('Preferi să ne scrii un mesaj? '));
-      const fallbackBtn = document.createElement('button');
-      fallbackBtn.type = 'button';
-      fallbackBtn.className = 'rfth-inline-link';
-      fallbackBtn.setAttribute('data-booking-fallback', '');
-      fallbackBtn.textContent = 'Completează formularul aici.';
-      fallbackWrap.appendChild(fallbackBtn);
+      proceedBtn.textContent = 'Mergi la calendar';
 
       dialog.appendChild(bar);
-      dialog.appendChild(titleEl);
-      dialog.appendChild(ctxEl);
       dialog.appendChild(descEl);
       dialog.appendChild(turnstileEl);
       dialog.appendChild(statusEl);
       dialog.appendChild(proceedBtn);
-      dialog.appendChild(fallbackWrap);
       document.body.appendChild(dialog);
     }
 
     const closeBtn = dialog.querySelector('[data-booking-close]');
-    const ctxEl = dialog.querySelector('[data-booking-context]');
     const turnstileBox = dialog.querySelector('[data-booking-turnstile]');
     const statusEl = dialog.querySelector('[data-booking-status]');
     const proceedBtn = dialog.querySelector('[data-booking-proceed]');
-    const fallbackBtn = dialog.querySelector('[data-booking-fallback]');
 
     let turnstileToken = '';
     let turnstileWidgetId = null;
@@ -2668,6 +2649,7 @@
       statusEl.className = 'rfth-booking-modal__status';
       if (mode) statusEl.classList.add(`rfth-booking-modal__status--${mode}`);
       statusEl.textContent = text || '';
+      statusEl.hidden = !text;
     };
 
     const syncProceedButton = () => {
@@ -2685,19 +2667,6 @@
       setStatus('', '');
 
       const contextLabel = sanitizeText(activeCtx.title || '', 120);
-      if (ctxEl) {
-        if (contextLabel) {
-          ctxEl.textContent = `Subiect selectat: ${contextLabel}`;
-          ctxEl.hidden = false;
-        } else {
-          ctxEl.textContent = '';
-          ctxEl.hidden = true;
-        }
-      }
-
-      if (fallbackBtn) {
-        fallbackBtn.closest('.rfth-booking-modal__fallback').hidden = typeof openFallbackLeadForm !== 'function';
-      }
 
       syncProceedButton();
       if (typeof dialog.showModal === 'function') dialog.showModal();
@@ -2711,8 +2680,7 @@
         isFileProtocol,
         isLocalPreview,
         enableTurnstileOnLocalhost,
-        localMessage:
-          'Verificarea Cloudflare Turnstile se activează automat pe domeniul public (hrldev.ro). În previzualizarea locală poți deschide calendarul direct mai jos.',
+        localMessage: '',
         getWidgetId: () => turnstileWidgetId,
         setWidgetId: (id) => {
           turnstileWidgetId = id;
@@ -2811,15 +2779,6 @@
         dialog.close();
       }
     });
-
-    if (fallbackBtn) {
-      fallbackBtn.addEventListener('click', () => {
-        cancelRedirect();
-        const ctx = { ...activeCtx };
-        dialog.close();
-        if (typeof openFallbackLeadForm === 'function') openFallbackLeadForm(ctx);
-      });
-    }
 
     document.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-book-meeting]');
