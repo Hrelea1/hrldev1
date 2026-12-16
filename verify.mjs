@@ -134,9 +134,9 @@ for (const page of PAGES) {
   assert.equal(leftText, 'Portofoliu Servicii Blog', `${page}: balanced left nav group mismatch`);
   assert.equal(rightText, 'FAQs Despre noi Contact', `${page}: balanced right nav group mismatch`);
   assert.ok(Math.abs(leftText.length - rightText.length) <= 2, `${page}: nav left/right character lengths must be balanced`);
-  assert.match(headerMatch[0], /href="blog\.html"[^>]*\bhidden\b/, `${page}: header Blog link must be hidden`);
+  assert.doesNotMatch(headerMatch[0], /href="blog\.html"[^>]*\bhidden\b/, `${page}: header Blog link must be visible`);
   assert.doesNotMatch(headerMatch[0], /href="faq\.html"[^>]*\bhidden\b/, `${page}: header FAQs link must be visible`);
-  assert.match(html, /class="footer-arch-link footer-arch-link--5"[^>]*\bhidden\b/, `${page}: footer Blog link must be hidden`);
+  assert.doesNotMatch(html, /class="footer-arch-link footer-arch-link--5"[^>]*\bhidden\b/, `${page}: footer Blog link must be visible`);
 }
 
 // Verify hero-wave.js is loaded on museum painting heroes (index.html Starry Night & servicii.html Creation of Adam)
