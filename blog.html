@@ -86,7 +86,7 @@
           <a class="nav-link" href="blog.html" aria-current="page" hidden>Blog</a>
         </div>
         <div class="site-nav__group site-nav__group--right">
-          <a class="nav-link" href="faq.html" hidden>FAQs</a>
+          <a class="nav-link" href="faq.html">FAQs</a>
           <a class="nav-link" href="despre-noi.html">Despre noi</a>
           <button class="nav-link nav-link--btn" type="button" data-open-contact data-plan="general" data-cta-source="header-blog" data-track="cta_click" data-track-label="Header Contact">
             Contact
@@ -102,95 +102,34 @@
       <div class="container rfth-blog-page__inner">
         <h1 id="blog-page-title" class="rfth-blog-heading" data-reveal>Ultimele articole din studio</h1>
 
-        <!-- =========================================================================
-             TEMPLATE LISTĂ ARTICOLE BLOG:
-             Pentru fiecare articol nou:
-             1. Duplică fișierul blog-articol.html (ex. blog-nume-articol.html)
-             2. Schimbă href="blog-articol.html" de pe <a class="rfth-blog-card__link">
-             3. Înlocuiește blocul .rfth-blog-card__placeholder cu un element imagine (clasa rfth-blog-card__img)
-             ========================================================================= -->
         <div class="rfth-blog-grid">
           <article class="rfth-blog-card" data-reveal>
+            <a class="rfth-blog-card__link" href="blog-cum-stie-google.html">
+              <div class="rfth-blog-card__media">
+                <picture>
+                  <source srcset="assets/blog/cum-stie-google-cover.webp" type="image/webp" />
+                  <img class="rfth-blog-card__img" src="assets/blog/cum-stie-google-cover.jpg"
+                    alt="Ilustrație editorială pentru articolul Cum știe Google ce site-uri să apară primele"
+                    width="1000" height="1300" decoding="async" />
+                </picture>
+              </div>
+              <h2 class="rfth-blog-card__title">Cum știe Google ce site-uri să apară primele?</h2>
+              <p class="rfth-blog-card__date"><time datetime="2026-12-16">16 Decembrie 2026</time></p>
+            </a>
+          </article>
+
+          <article class="rfth-blog-card" data-reveal style="--reveal-delay: 50ms">
             <a class="rfth-blog-card__link" href="blog-articol.html">
               <div class="rfth-blog-card__media">
-                <!-- Înlocuiește div-ul placeholder cu imaginea articolului (clasa rfth-blog-card__img) -->
-                <div class="rfth-blog-card__placeholder rfth-blog-card__placeholder--1" aria-hidden="true">
-                  <span class="rfth-blog-card__placeholder-kicker">ARTICOL 01 · PLACEHOLDER</span>
-                  <span class="rfth-blog-card__placeholder-meta">Copertă verticală · 3 : 4</span>
-                </div>
+                <picture>
+                  <source srcset="assets/starry-night.webp" type="image/webp" />
+                  <img class="rfth-blog-card__img" src="assets/starry-night.jpg"
+                    alt="Procesul creativ și tehnic HrlDEV" width="1280" height="1014" loading="lazy"
+                    decoding="async" />
+                </picture>
               </div>
               <h2 class="rfth-blog-card__title">Cum lucrăm la HrlDEV: procesul nostru, de la idee la produs final</h2>
               <p class="rfth-blog-card__date"><time datetime="2026-11-14">14 Noiembrie 2026</time></p>
-            </a>
-          </article>
-
-          <article class="rfth-blog-card" data-reveal style="--reveal-delay: 50ms">
-            <a class="rfth-blog-card__link" href="blog-articol.html">
-              <div class="rfth-blog-card__media">
-                <!-- Înlocuiește div-ul placeholder cu imaginea articolului (clasa rfth-blog-card__img) -->
-                <div class="rfth-blog-card__placeholder rfth-blog-card__placeholder--2" aria-hidden="true">
-                  <span class="rfth-blog-card__placeholder-kicker">ARTICOL 02 · PLACEHOLDER</span>
-                  <span class="rfth-blog-card__placeholder-meta">Copertă verticală · 3 : 4</span>
-                </div>
-              </div>
-              <h2 class="rfth-blog-card__title">Arhitectura unui brand memorabil înainte de prima linie de cod</h2>
-              <p class="rfth-blog-card__date"><time datetime="2026-10-28">28 Octombrie 2026</time></p>
-            </a>
-          </article>
-
-          <article class="rfth-blog-card" data-reveal style="--reveal-delay: 100ms">
-            <a class="rfth-blog-card__link" href="blog-articol.html">
-              <div class="rfth-blog-card__media">
-                <!-- Înlocuiește div-ul placeholder cu imaginea articolului (clasa rfth-blog-card__img) -->
-                <div class="rfth-blog-card__placeholder rfth-blog-card__placeholder--3" aria-hidden="true">
-                  <span class="rfth-blog-card__placeholder-kicker">ARTICOL 03 · PLACEHOLDER</span>
-                  <span class="rfth-blog-card__placeholder-meta">Copertă verticală · 3 : 4</span>
-                </div>
-              </div>
-              <h2 class="rfth-blog-card__title">Capcana template-urilor și costul ascuns al site-urilor lente</h2>
-              <p class="rfth-blog-card__date"><time datetime="2026-10-09">9 Octombrie 2026</time></p>
-            </a>
-          </article>
-
-          <article class="rfth-blog-card" data-reveal>
-            <a class="rfth-blog-card__link" href="blog-articol.html">
-              <div class="rfth-blog-card__media">
-                <!-- Înlocuiește div-ul placeholder cu imaginea articolului (clasa rfth-blog-card__img) -->
-                <div class="rfth-blog-card__placeholder rfth-blog-card__placeholder--4" aria-hidden="true">
-                  <span class="rfth-blog-card__placeholder-kicker">ARTICOL 04 · PLACEHOLDER</span>
-                  <span class="rfth-blog-card__placeholder-meta">Copertă verticală · 3 : 4</span>
-                </div>
-              </div>
-              <h2 class="rfth-blog-card__title">Arta și haosul generării de nume și direcții vizuale</h2>
-              <p class="rfth-blog-card__date"><time datetime="2026-09-21">21 Septembrie 2026</time></p>
-            </a>
-          </article>
-
-          <article class="rfth-blog-card" data-reveal style="--reveal-delay: 50ms">
-            <a class="rfth-blog-card__link" href="blog-articol.html">
-              <div class="rfth-blog-card__media">
-                <!-- Înlocuiește div-ul placeholder cu imaginea articolului (clasa rfth-blog-card__img) -->
-                <div class="rfth-blog-card__placeholder rfth-blog-card__placeholder--5" aria-hidden="true">
-                  <span class="rfth-blog-card__placeholder-kicker">ARTICOL 05 · PLACEHOLDER</span>
-                  <span class="rfth-blog-card__placeholder-meta">Copertă verticală · 3 : 4</span>
-                </div>
-              </div>
-              <h2 class="rfth-blog-card__title">Ce vine primul: identitatea vizuală sau structura paginilor</h2>
-              <p class="rfth-blog-card__date"><time datetime="2026-09-04">4 Septembrie 2026</time></p>
-            </a>
-          </article>
-
-          <article class="rfth-blog-card" data-reveal style="--reveal-delay: 100ms">
-            <a class="rfth-blog-card__link" href="blog-articol.html">
-              <div class="rfth-blog-card__media">
-                <!-- Înlocuiește div-ul placeholder cu imaginea articolului (clasa rfth-blog-card__img) -->
-                <div class="rfth-blog-card__placeholder rfth-blog-card__placeholder--6" aria-hidden="true">
-                  <span class="rfth-blog-card__placeholder-kicker">ARTICOL 06 · PLACEHOLDER</span>
-                  <span class="rfth-blog-card__placeholder-meta">Copertă verticală · 3 : 4</span>
-                </div>
-              </div>
-              <h2 class="rfth-blog-card__title">Cum integrăm inteligența artificială fără să pierdem caracterul uman</h2>
-              <p class="rfth-blog-card__date"><time datetime="2026-08-19">19 August 2026</time></p>
             </a>
           </article>
         </div>

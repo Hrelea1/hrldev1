@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cum știe Google ce site-uri să apară primele?</title>
+  <meta name="description"
+    content="O introducere tehnică în crawling, indexare, algoritmi de clasare, backlink-uri și intenția de căutare: cum decide Google ce site-uri ajung pe locul 1." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="David · HrlDEV" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="canonical" href="https://hrldev.ro/blog-cum-stie-google.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ro_RO" />
+  <meta property="og:site_name" content="HrlDEV" />
+  <meta property="og:title" content="Cum știe Google ce site-uri să apară primele?" />
+  <meta property="og:description"
+    content="O introducere tehnică în crawling, indexare, algoritmi de clasare, backlink-uri și intenția de căutare: cum decide Google ce site-uri ajung pe locul 1." />
+  <meta property="og:url" content="https://hrldev.ro/blog-cum-stie-google.html" />
+  <meta property="og:image" content="https://hrldev.ro/assets/blog/cum-stie-google-cover.jpg" />
+  <meta property="og:image:width" content="1000" />
+  <meta property="og:image:height" content="1300" />
+  <meta property="og:image:alt" content="Ilustrație editorială pentru articolul Cum știe Google ce site-uri să apară primele" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cum știe Google ce site-uri să apară primele?" />
+  <meta name="twitter:description"
+    content="O introducere tehnică în crawling, indexare, algoritmi de clasare, backlink-uri și intenția de căutare: cum decide Google ce site-uri ajung pe locul 1." />
+  <meta name="twitter:image" content="https://hrldev.ro/assets/blog/cum-stie-google-cover.jpg" />
+  <meta name="twitter:image:alt" content="Ilustrație editorială pentru articolul Cum știe Google ce site-uri să apară primele" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": "https://hrldev.ro/blog-cum-stie-google.html#article",
+        "headline": "Cum știe Google ce site-uri să apară primele?",
+        "description": "O introducere tehnică în crawling, indexare, algoritmi de clasare, backlink-uri și intenția de căutare: cum decide Google ce site-uri ajung pe locul 1.",
+        "datePublished": "2026-12-16",
+        "url": "https://hrldev.ro/blog-cum-stie-google.html",
+        "inLanguage": "ro",
+        "author": {
+          "@type": "Person",
+          "name": "David"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "HrlDEV",
+          "url": "https://hrldev.ro/"
+        },
+        "image": "https://hrldev.ro/assets/blog/cum-stie-google-cover.jpg"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Acasă", "item": "https://hrldev.ro/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://hrldev.ro/blog.html" },
+          { "@type": "ListItem", "position": 3, "name": "Cum știe Google ce site-uri să apară primele?", "item": "https://hrldev.ro/blog-cum-stie-google.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="assets/clear%20glasses.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <script src="config.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+
+<body class="page-blog-article">
+  <a class="skip-link" href="#main">Sari la conținut</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="HrlDEV — Pagina principală">
+        <img class="brand__mascot" src="assets/clear%20glasses.svg" alt="Logo HrlDEV" width="44" height="43" />
+      </a>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav"
+        aria-label="Deschide meniul">
+        <span class="nav-toggle__bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navigație principală">
+        <div class="site-nav__group site-nav__group--left">
+          <a class="nav-link" href="portofoliu.html">Portofoliu</a>
+          <a class="nav-link" href="servicii.html">Servicii</a>
+          <a class="nav-link" href="blog.html" hidden>Blog</a>
+        </div>
+        <div class="site-nav__group site-nav__group--right">
+          <a class="nav-link" href="faq.html">FAQs</a>
+          <a class="nav-link" href="despre-noi.html">Despre noi</a>
+          <button class="nav-link nav-link--btn" type="button" data-open-contact data-plan="general"
+            data-cta-source="header-blog-article" data-track="cta_click" data-track-label="Header Contact">
+            Contact
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Pure White Editorial Blog Article Template -->
+    <section class="curtain-section curtain-sheet--white rfth-article-page" id="articol" data-curtain
+      data-nav-bg="#ffffff" data-nav-theme="light" aria-labelledby="article-title">
+      <!-- Top Cover Image: 40% viewport height cu filtru tint -->
+      <div class="rfth-article-cover" data-nav-bg="transparent" data-nav-theme="dark">
+        <picture>
+          <source srcset="assets/blog/cum-stie-google-cover.webp" type="image/webp" />
+          <img class="rfth-article-cover__img" src="assets/blog/cum-stie-google-cover.jpg"
+            alt="Ilustrație editorială pentru articolul Cum știe Google ce site-uri să apară primele"
+            width="1000" height="1300" style="object-position: center 22%;" decoding="async" />
+        </picture>
+      </div>
+
+      <div class="rfth-article-container">
+        <article class="rfth-article">
+          <header class="rfth-article-header" data-reveal>
+            <h1 id="article-title" class="rfth-article-title">Cum știe Google ce site-uri să apară primele?</h1>
+            <h3 class="rfth-article-author">de David · HrlDEV</h3>
+          </header>
+
+          <div class="rfth-article-columns" data-reveal style="--reveal-delay: 50ms">
+            <div class="rfth-article-col">
+              <p>
+                O introducere tehnică în crawling, indexare, algoritmi de clasare, backlink-uri și intenția de căutare.
+              </p>
+              <p>
+                De fiecare dată când tastezi o întrebare pe Google și apeși Enter, motorul de căutare analizează sute de
+                miliarde de pagini web și îți întoarce cele mai relevante răspunsuri într-o fracțiune de secundă. Ce se
+                întâmplă în spatele „cortinei”?
+              </p>
+              <p>
+                Răspunsul scurt este că motorul de căutare se folosește de un index, care funcționează ca o bază de date
+                foarte bine organizată. La momentul de față, în indexul Google sunt clasate peste 400 de miliarde de
+                documente și pagini web. Pentru a gestiona eficient o bază de date atât de mare, există un algoritm de
+                clasare care determină cel mai bun răspuns pentru fiecare căutare. Pentru a înțelege de ce un site ajunge
+                pe locul 1 și altul pe pagina 10, trebuie să privim sub capotă, la cele trei etape fundamentale ale
+                motorului de căutare: crawling, indexare și clasare (ranking).
+              </p>
+
+              <h2 class="rfth-article-subhead">Arhitectura din spate: cele 3 etape ale căutării</h2>
+              <p>
+                Imaginează-ți internetul ca pe o bibliotecă infinită, în care cărțile sunt aruncate pe podea, fără
+                etichete, și apar milioane de pagini noi în fiecare zi. Misiunea Google este să găsească aceste pagini,
+                să le catalogheze și să îți aducă exact cartea de care ai nevoie. Procesul pornește de la codul brut al
+                internetului (HTML, CSS, JavaScript și imagini), trece prin analiza, randarea și stocarea în indexul
+                Google și se încheie cu sortarea rezultatelor la cerere pe pagina afișată utilizatorului (SERP).
+              </p>
+
+              <h2 class="rfth-article-subhead">1. Crawling (Explorarea web-ului)</h2>
+              <p>
+                Nu există un registru central al tuturor site-urilor din lume. De aceea, Google folosește programe
+                automate numite crawlere (sau „păianjeni” / spiders), cel mai cunoscut fiind Googlebot.
+              </p>
+              <p>
+                Googlebot descoperă o pagină nouă în două moduri principale. Primul este urmărirea link-urilor, pornind
+                de la pagini deja cunoscute și accesând toate link-urile găsite pe ele. Al doilea este citirea unui
+                Sitemap, un fișier special (XML Sitemap) pe care proprietarii de site-uri îl pot trimite ca hartă a
+                tuturor paginilor importante de pe site.
+              </p>
+
+              <h2 class="rfth-article-subhead">2. Indexarea (Catalogarea informației)</h2>
+              <p>
+                După ce Googlebot descarcă o pagină, începe etapa de indexare. Aici, Google încearcă să înțeleagă despre
+                ce este vorba pe acea pagină: analizează textul, titlurile, imaginile, videoclipurile și etichetele din
+                codul HTML.
+              </p>
+              <p>
+                Un detaliu tehnic esențial este randarea (rendering). Multe site-uri moderne folosesc JavaScript pentru
+                a încărca conținutul dinamic. Google folosește o versiune automată a browserului Chrome (Headless
+                Chromium) pentru a executa codul JavaScript și a „vedea” pagina exact așa cum o vede un utilizator
+                uman.
+              </p>
+              <p>
+                Tot în această etapă, Google identifică paginile duplicate. Dacă același produs dintr-un magazin online
+                poate fi accesat prin două link-uri diferite, Google alege o singură versiune principală, numită pagină
+                canonică, pe care o va stoca și afișa în rezultate. Este important de demontat și un mit des întâlnit:
+                faptul că o pagină a fost explorată (crawled) nu garantează că va fi și indexată. Dacă pagina are
+                conținut de calitate slabă, este duplicat sau conține eticheta noindex, Google o va ignora.
+              </p>
+
+              <h2 class="rfth-article-subhead">3. Ranking (Clasarea și servirea rezultatelor)</h2>
+              <p>
+                Când tastezi o căutare, intră în scenă algoritmii de clasare. Aceștia nu reprezintă o singură formulă
+                matematică, ci o suită de sisteme, inclusiv modele de inteligență artificială precum RankBrain sau BERT,
+                care evaluează sute de factori în timp real.
+              </p>
+            </div>
+
+            <div class="rfth-article-col">
+              <h2 class="rfth-article-subhead">Cum decide algoritmul cine merită locul 1?</h2>
+              <p>
+                Pentru a sorta paginile din index, Google se bazează pe câțiva piloni principali: intenția de căutare,
+                autoritatea (backlink-urile), calitatea conținutului și experiența utilizatorului.
+              </p>
+              <p>
+                Înainte de a căuta cuvinte cheie, Google încearcă să înțeleagă ce vrea de fapt utilizatorul să obțină,
+                adică intenția de căutare (Search Intent). Dacă scrii „pizza”, Google știe că probabil vrei să comanzi
+                una din apropiere, nu să citești istoria pizzei pe Wikipedia.
+              </p>
+              <p>
+                Intenția informațională apare atunci când utilizatorul vrea să afle ceva sau să învețe, de exemplu „cum
+                funcționează panourile solare”, iar Google afișează articole explicative, ghiduri și clipuri YouTube.
+                Intenția navigațională apare când cineva vrea să ajungă pe un site specific, precum „login eMAG” sau „BCR
+                internet banking”, situație în care este afișată pagina oficială a brandului respectiv.
+              </p>
+              <p>
+                Intenția comercială se manifestă atunci când utilizatorul compară opțiuni înainte de a cumpăra, de pildă
+                „cel mai bun laptop sub 4000 lei”, primind recenzii, topuri și tabele comparative. Intenția tranzacțională
+                indică faptul că persoana este gata să cumpere sau să acționeze, cum ar fi „cumpără iPhone 16”, unde
+                apar pagini de produs din magazine online.
+              </p>
+
+              <h2 class="rfth-article-subhead">Backlink-urile: voturile de încredere ale internetului</h2>
+              <p>
+                În anii '90, fondatorii Google, Larry Page și Sergey Brin, au revoluționat căutarea online cu un algoritm
+                numit PageRank. Ideea a fost inspirată din mediul academic: o lucrare științifică citată de mulți
+                cercetători de top este probabil mai valoroasă decât una pe care nu o citează nimeni.
+              </p>
+              <p>
+                Pe internet, aceste „citări” sunt backlink-urile, adică link-uri de pe alte site-uri care trimit către
+                pagina ta. Totuși, nu toate voturile sunt egale: un singur link de la o publicație de renume, o
+                universitate sau o instituție oficială valorează mult mai mult decât 100 de link-uri de pe bloguri
+                obscure sau forumuri de spam.
+              </p>
+
+              <h2 class="rfth-article-subhead">Calitatea conținutului (E-E-A-T) și experiența tehnică</h2>
+              <p>
+                Google evaluează paginile folosind un cadru numit E-E-A-T (Experience, Expertise, Authoritativeness,
+                Trustworthiness, adică experiență, expertiză, autoritate și încredere). De exemplu, pentru un articol
+                medical, Google va favoriza o pagină scrisă sau verificată de un medic în detrimentul unei postări
+                anonime pe un forum.
+              </p>
+              <p>
+                În plus, contează și partea tehnică. Prin mobile-first indexing, Google analizează în principal versiunea
+                de mobil a site-ului tău, deoarece majoritatea căutărilor vin de pe telefon. La fel de importante sunt
+                viteza și stabilitatea (Core Web Vitals): dacă două pagini au informații la fel de bune, cea care se
+                încarcă rapid și nu „sare” pe ecran în timp ce o citești va avea un avantaj. În același timp, contextul
+                utilizatorului, precum locația, limba și istoricul recent, schimbă rezultatele: cineva care caută
+                „reparații biciclete” în Cluj va vedea rezultate complet diferite față de cineva din București.
+              </p>
+
+              <h2 class="rfth-article-subhead">De ce contează toate acestea în viața de zi cu zi și în business?</h2>
+              <p>
+                Înțelegerea modului în care funcționează motoarele de căutare nu este utilă doar programatorilor sau
+                specialiștilor în marketing. Pentru utilizatorul obișnuit, aceasta oferă un filtru critic: știi acum că
+                primele rezultate marcate cu „Sponsorizat” sunt reclame plătite și nu reflectă neapărat cea mai bună
+                calitate organică, și înțelegi de ce formularea precisă a unei întrebări, schimbând intenția de căutare,
+                îți poate aduce răspunsuri mult mai bune.
+              </p>
+              <p>
+                Pentru afaceri și creatori de conținut, vizibilitatea organică (SEO, Search Engine Optimization) este unul
+                dintre cele mai sustenabile canale de atragere a clienților. Google nu acceptă bani pentru a clasa un
+                site mai sus în rezultatele organice. O afacere mică, dar cu un site rapid, bine structurat tehnic și cu
+                articole care răspund clar la întrebările clienților, poate depăși corporații gigantice fără să plătească
+                pentru fiecare click.
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="site-footer" data-nav-bg="transparent" data-nav-theme="light">
+    <div class="footer-landscape">
+      <picture>
+        <source srcset="assets/footer-clouds.webp" type="image/webp" />
+        <img class="footer-landscape__clouds-img" src="assets/footer-clouds.png" alt="Nori atmosferici pe cer" width="960"
+          height="480" loading="lazy" decoding="async" aria-hidden="true" />
+      </picture>
+
+      <nav class="footer-arch-nav" aria-label="Navigație footer">
+        <a class="footer-arch-link footer-arch-link--1" href="index.html">Acasă</a>
+        <a class="footer-arch-link footer-arch-link--2" href="despre-noi.html">Despre noi</a>
+        <a class="footer-arch-link footer-arch-link--3" href="servicii.html">Servicii</a>
+        <a class="footer-arch-link footer-arch-link--4" href="portofoliu.html">Portofoliu</a>
+        <a class="footer-arch-link footer-arch-link--5" href="blog.html" hidden>Blog</a>
+        <a class="footer-arch-link footer-arch-link--6" href="#contact-dialog" data-open-contact data-plan="general"
+          data-cta-source="footer-arch-contact">Contact</a>
+      </nav>
+
+      <p class="footer-landscape__wordmark" aria-label="© hrlDEV">
+        <span class="footer-landscape__copyright" aria-hidden="true">&copy;</span><span>hrlDEV</span>
+      </p>
+
+      <picture>
+        <source srcset="assets/serFooter.webp" type="image/webp" />
+        <img class="footer-landscape__hill-img" src="assets/serFooter.png" alt="Peisaj colinar HrlDEV" width="1800"
+          height="1200" loading="lazy" decoding="async" aria-hidden="true" />
+      </picture>
+
+      <button class="footer-scroll-top" type="button" data-scroll-top aria-label="Înapoi sus">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M18 15l-6-6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+        <span>Sus</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Shared Native <dialog> Lead Capture Modal -->
+  <dialog id="contact-dialog" class="modal" aria-labelledby="contact-dialog-title">
+    <div class="modal__header">
+      <div>
+        <h2 id="contact-dialog-title" class="modal__title">Hai să discutăm despre proiectul tău</h2>
+        <p class="modal__subtitle">Completează formularul și revenim cu o propunere clară.</p>
+      </div>
+      <button class="modal__close" type="button" data-modal-close aria-label="Închide fereastra">&times;</button>
+    </div>
+    <div class="modal__body">
+      <form id="lead-form" class="lead-form" novalidate>
+        <input type="hidden" id="lead-cta-source" name="cta_source" value="contact" />
+        <div class="honeypot" aria-hidden="true">
+          <label for="lead-company-url">Website</label>
+          <input type="text" id="lead-company-url" name="company_url" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="form-field">
+          <label for="lead-name">Nume complet *</label>
+          <input type="text" id="lead-name" name="name" required autocomplete="name" aria-describedby="err-name" />
+          <span class="field-error" id="err-name" data-error-for="name"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="lead-email">Email *</label>
+          <input type="email" id="lead-email" name="email" required autocomplete="email" aria-describedby="err-email" />
+          <span class="field-error" id="err-email" data-error-for="email"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="lead-phone">Telefon (opțional)</label>
+          <input type="tel" id="lead-phone" name="phone" autocomplete="tel" aria-describedby="err-phone" />
+          <span class="field-error" id="err-phone" data-error-for="phone"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="lead-plan">Pachet / subiect</label>
+          <select id="lead-plan" name="plan">
+            <option value="general">Întrebare generală</option>
+            <option value="consultatie">Consultație gratuită</option>
+            <option value="pagina-prezentare">Pagină de prezentare (890 RON)</option>
+            <option value="site-corporate">Site Corporate (2500 RON)</option>
+            <option value="aplicatie-web">Aplicație Web (Preț personalizat)</option>
+            <option value="suport">Suport tehnic</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="lead-message">Despre proiect *</label>
+          <textarea id="lead-message" name="message" required
+            placeholder="Spune-ne pe scurt ce dorești să construiești..." aria-describedby="err-message"></textarea>
+          <span class="field-error" id="err-message" data-error-for="message"></span>
+        </div>
+
+        <div id="lead-status" class="form-status" role="status" aria-live="polite"></div>
+
+        <button id="lead-submit" class="btn btn-primary" type="submit">Trimite solicitarea</button>
+      </form>
+    </div>
+  </dialog>
+</body>
+
+</html>

@@ -37,6 +37,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://hrldev.ro/blog-cum-stie-google.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://hrldev.ro/faq.html</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>

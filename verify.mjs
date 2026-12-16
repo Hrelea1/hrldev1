@@ -49,7 +49,7 @@ const {
   WALNUT_BUCKETS,
 } = require('./hero-wave.js');
 
-const PAGES = ['index.html', 'despre-noi.html', 'servicii.html', 'portofoliu.html', 'blog.html', 'blog-articol.html', 'faq.html'];
+const PAGES = ['index.html', 'despre-noi.html', 'servicii.html', 'portofoliu.html', 'blog.html', 'blog-articol.html', 'blog-cum-stie-google.html', 'faq.html'];
 
 assert.ok(!fs.existsSync(path.join(root, 'ghid-client.html')), 'ghid-client.html must be deleted');
 
@@ -77,6 +77,7 @@ for (const page of PAGES) {
     'despre-noi.html': 'Despre noi',
     'blog.html': 'Blog',
     'blog-articol.html': 'Articol',
+    'blog-cum-stie-google.html': 'Cum știe Google ce site-uri să apară primele?',
     'faq.html': 'FAQs',
   };
   const titleMatch = html.match(/<title>([^<]+)<\/title>/i);
@@ -134,7 +135,7 @@ for (const page of PAGES) {
   assert.equal(rightText, 'FAQs Despre noi Contact', `${page}: balanced right nav group mismatch`);
   assert.ok(Math.abs(leftText.length - rightText.length) <= 2, `${page}: nav left/right character lengths must be balanced`);
   assert.match(headerMatch[0], /href="blog\.html"[^>]*\bhidden\b/, `${page}: header Blog link must be hidden`);
-  assert.match(headerMatch[0], /href="faq\.html"[^>]*\bhidden\b/, `${page}: header FAQs link must be hidden`);
+  assert.doesNotMatch(headerMatch[0], /href="faq\.html"[^>]*\bhidden\b/, `${page}: header FAQs link must be visible`);
   assert.match(html, /class="footer-arch-link footer-arch-link--5"[^>]*\bhidden\b/, `${page}: footer Blog link must be hidden`);
 }
 
@@ -333,9 +334,28 @@ assert.ok(!blogHtml.includes('hero-wave.js'), 'blog.html should not load hero-wa
 const blogCardCount = (blogHtml.match(/class="rfth-blog-card"/g) || []).length;
 assert.ok(
   blogHtml.includes('rfth-blog-grid') &&
-  blogCardCount >= 6 &&
-  blogHtml.includes('href="blog-articol.html"'),
-  `blog.html must include .rfth-blog-grid with at least 6 .rfth-blog-card items linking to blog-articol.html (found ${blogCardCount})`
+  blogCardCount >= 2 &&
+  blogHtml.includes('href="blog-articol.html"') &&
+  blogHtml.includes('href="blog-cum-stie-google.html"') &&
+  !blogHtml.includes('PLACEHOLDER') &&
+  !blogHtml.includes('rfth-blog-card__placeholder'),
+  `blog.html must include .rfth-blog-grid with at least 2 real .rfth-blog-card items linking to blog-articol.html and blog-cum-stie-google.html without placeholders (found ${blogCardCount})`
+);
+
+const blogGoogleHtml = pageContents.get('blog-cum-stie-google.html');
+assert.ok(
+  blogGoogleHtml.includes('class="page-blog-article"') &&
+  blogGoogleHtml.includes('Montserrat') &&
+  blogGoogleHtml.includes('PT+Serif') &&
+  blogGoogleHtml.includes('rfth-article-cover') &&
+  blogGoogleHtml.includes('rfth-article-columns') &&
+  blogGoogleHtml.includes('assets/blog/cum-stie-google-cover.jpg') &&
+  !blogGoogleHtml.includes('Plaintext') &&
+  !blogGoogleHtml.includes('Brilliance Tech') &&
+  !blogGoogleHtml.includes('SEO Optimizers') &&
+  !blogGoogleHtml.includes('Google for Developers') &&
+  !blogGoogleHtml.includes('hero-wave.js'),
+  'blog-cum-stie-google.html must follow the clean editorial article layout without raw formatting or pasted source labels'
 );
 
 const blogArticleHtml = pageContents.get('blog-articol.html');
