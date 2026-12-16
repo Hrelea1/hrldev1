@@ -636,32 +636,89 @@
     let step = 7;
     let cols = 0;
     let rows = 0;
+    let invCols = 1;
+    let invRows = 1;
     let revealMaxPx = 165;
     let borderX = 0.06;
     let borderY = 0.095;
     let time = 0.4; // Starts directly on crisp focal composition
     let lastTs = 0;
+    let lastRenderTs = 0;
     let rafId = 0;
     let inView = true;
+    let covered = host.dataset.curtainCovered === 'true';
+    let lastMx = '';
+    let lastMy = '';
+    let lastMr = '';
+    let lastRevealActive = false;
 
     const bucketPoints = activeBuckets.map(() => []);
+    let bucketSprites = [];
+    let uBaseByCol = new Float32Array(0);
+    let vBaseByRow = new Float32Array(0);
+    let cellNoiseGrid = new Float32Array(0);
+    let surgeByCol = new Float32Array(0);
+    const starPulses = new Float32Array(STARRY_STARS.length);
 
     function syncRevealVars() {
+      if (!pointer.active && smoothPointer.strength < 0.004) {
+        smoothPointer.strength = 0;
+      }
       smoothPointer.radiusX = revealMaxPx / Math.max(1, width);
       smoothPointer.radiusY = revealMaxPx / Math.max(1, height);
       smoothPointer.active = smoothPointer.strength > 0.01;
       if (!revealEl) return;
-      revealEl.style.setProperty('--mx', (smoothPointer.x * width).toFixed(1) + 'px');
-      revealEl.style.setProperty('--my', (smoothPointer.y * height).toFixed(1) + 'px');
-      revealEl.style.setProperty('--mr', (smoothPointer.strength * revealMaxPx).toFixed(1) + 'px');
-      revealEl.classList.toggle('is-active', smoothPointer.active);
+
+      const nextActive = smoothPointer.active;
+      if (nextActive || lastRevealActive) {
+        const mx = (smoothPointer.x * width).toFixed(1) + 'px';
+        const my = (smoothPointer.y * height).toFixed(1) + 'px';
+        const mr = (smoothPointer.strength * revealMaxPx).toFixed(1) + 'px';
+        if (mx !== lastMx) {
+          revealEl.style.setProperty('--mx', mx);
+          lastMx = mx;
+        }
+        if (my !== lastMy) {
+          revealEl.style.setProperty('--my', my);
+          lastMy = my;
+        }
+        if (mr !== lastMr) {
+          revealEl.style.setProperty('--mr', mr);
+          lastMr = mr;
+        }
+      }
+      if (nextActive !== lastRevealActive) {
+        revealEl.classList.toggle('is-active', nextActive);
+        lastRevealActive = nextActive;
+      }
+    }
+
+    function buildBucketSprites() {
+      const radiusScale = isStarry ? step / 7 : 1;
+      bucketSprites = activeBuckets.map((bucket) => {
+        const r = bucket.radius * radiusScale;
+        const cssSize = Math.ceil((r + 1.5) * 2);
+        const halfCss = cssSize * 0.5;
+        const spr = document.createElement('canvas');
+        spr.width = Math.max(1, Math.ceil(cssSize * dpr));
+        spr.height = Math.max(1, Math.ceil(cssSize * dpr));
+        const sctx = spr.getContext('2d');
+        if (sctx) {
+          sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          sctx.fillStyle = bucket.fill;
+          sctx.beginPath();
+          sctx.arc(halfCss, halfCss, r, 0, TAU);
+          sctx.fill();
+        }
+        return { canvas: spr, cssSize, halfCss };
+      });
     }
 
     function resize() {
       const rect = host.getBoundingClientRect();
       width = Math.max(1, Math.floor(rect.width));
       height = Math.max(1, Math.floor(rect.height));
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
       if (isWalnut) {
         step = width < 768 ? 5 : 4;
@@ -670,17 +727,47 @@
         const padY = parseFloat(cs.paddingTop) || 28;
         borderX = Math.min(0.45, (padX + 2) / width);
         borderY = Math.min(0.45, (padY + 2) / height);
+      } else if (isStarry) {
+        step = width < 768 ? 10 : 9;
+        revealMaxPx = width < 768 ? 115 : 165;
       } else {
-        step = width < 768 ? (isStarry ? 8 : 9) : 7;
+        step = width < 768 ? 9 : 7;
         revealMaxPx = width < 768 ? 115 : 165;
       }
 
       cols = Math.ceil(width / step);
       rows = Math.ceil(height / step);
+      invCols = 1 / Math.max(1, cols - 1);
+      invRows = 1 / Math.max(1, rows - 1);
+
+      if (isStarry) {
+        const cover = getStarryCoverTransform(width, height);
+        uBaseByCol = new Float32Array(cols);
+        vBaseByRow = new Float32Array(rows);
+        surgeByCol = new Float32Array(cols);
+        cellNoiseGrid = new Float32Array(cols * rows);
+        for (let col = 0; col < cols; col++) {
+          const nx = col * invCols;
+          uBaseByCol[col] = clamp01((nx * cover.vw - cover.ox) / cover.rw);
+        }
+        for (let row = 0; row < rows; row++) {
+          const ny = row * invRows;
+          vBaseByRow[row] = clamp01((ny * cover.vh - cover.oy) / cover.rh);
+          const rowBase = row * cols;
+          for (let col = 0; col < cols; col++) {
+            cellNoiseGrid[rowBase + col] = cellNoise(col * invCols, ny);
+          }
+        }
+      }
+
+      buildBucketSprites();
 
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      lastMx = '';
+      lastMy = '';
+      lastMr = '';
       syncRevealVars();
 
       if (reducedMotion || !rafId) renderFrame(time);
@@ -764,14 +851,49 @@
         bucketPoints[b].length = 0;
       }
 
-      const invCols = 1 / Math.max(1, cols - 1);
-      const invRows = 1 / Math.max(1, rows - 1);
       const offset = step * 0.5;
       const starryOmega = TAU / STARRY_CYCLE_SECONDS;
+      const phase1 = t * starryOmega * 2;
+      const phase2 = t * starryOmega;
+
+      if (isStarry) {
+        const cycle = (((t % STARRY_CYCLE_SECONDS) + STARRY_CYCLE_SECONDS) % STARRY_CYCLE_SECONDS) / STARRY_CYCLE_SECONDS;
+        for (let col = 0; col < cols; col++) {
+          const nx = col * invCols;
+          const surgeIn = smoothstep(0.24, 0.44, cycle - nx * 0.08);
+          const coalesceOut = smoothstep(0.72, 0.94, cycle - (1 - nx) * 0.08);
+          surgeByCol[col] = clamp01(surgeIn * (1 - coalesceOut));
+        }
+        for (let sIdx = 0; sIdx < STARRY_STARS.length; sIdx++) {
+          const s = STARRY_STARS[sIdx];
+          starPulses[sIdx] = Math.pow(0.5 + 0.5 * Math.sin(t * starryOmega * s.freq + s.phase), 4) * (s.isMoon ? 0.55 : 1);
+        }
+      }
+
+      const ptrStrength =
+        typeof smoothPointer.strength === 'number'
+          ? clamp01(smoothPointer.strength)
+          : smoothPointer.active
+            ? 1
+            : 0;
+      const hasPtr = ptrStrength > 0.01;
+      const ptrX = smoothPointer.x;
+      const ptrY = smoothPointer.y;
+      const invRx = 1 / (smoothPointer.radiusX || 0.12);
+      const invRy = 1 / (smoothPointer.radiusY || 0.22);
+      const lensCut = ptrStrength * 0.62;
+      const lensOuter = ptrStrength * 1.12;
+      const lensRimSpan = ptrStrength * 0.5;
+      const calmLow = ptrStrength * 0.85;
+      const calmHigh = ptrStrength * 1.8;
 
       for (let row = 0; row < rows; row++) {
         const ny = row * invRows;
+        if (isStarry && ny > 0.96) continue;
         const y = row * step + offset;
+        const vBase = isStarry ? vBaseByRow[row] : 0;
+        const rowBase = row * cols;
+
         for (let col = 0; col < cols; col++) {
           const nx = col * invCols;
           let idx;
@@ -782,13 +904,88 @@
             idx = sampleWalnutFrameBucket(nx, ny, t, pointer, borderX, borderY);
             if (idx < 0) continue;
           } else if (isStarry) {
-            idx = sampleStarryNightBucket(nx, ny, t, smoothPointer, width, height);
-            if (idx < 0) continue;
-            const surge = getStarrySurge(nx, t);
-            const { lensCalm } = getStarryLensCalm(nx, ny, smoothPointer);
-            const driftAmp = (0.65 + 1.95 * surge) * lensCalm;
-            dx = driftAmp * Math.sin(ny * 10 - t * starryOmega * 2 + nx * 6);
-            dy = driftAmp * 0.72 * Math.cos(nx * 11 - t * starryOmega + ny * 8);
+            const noise = cellNoiseGrid[rowBase + col];
+            if (ny > 0.89 && noise > (0.96 - ny) / 0.07) continue;
+
+            let lensCalm = 1;
+            if (hasPtr) {
+              const dlx = (nx - ptrX) * invRx;
+              const dly = (ny - ptrY) * invRy;
+              const dLens = Math.hypot(dlx, dly);
+              if (dLens < lensCut) continue;
+              if (dLens < lensOuter) {
+                const rimFrac = (dLens - lensCut) / lensRimSpan;
+                if (noise > rimFrac * rimFrac) continue;
+              }
+              lensCalm = smoothstep(calmLow, calmHigh, dLens);
+            }
+
+            const uBase = uBaseByCol[col];
+            const rawSurge = surgeByCol[col];
+            const surge = rawSurge * lensCalm;
+            const skyWeight = (1 - smoothstep(0.58, 0.76, vBase)) * smoothstep(0.22, 0.32, uBase);
+            const cypressSway =
+              (1 - smoothstep(0.28, 0.36, uBase)) * smoothstep(0.1, 0.18, uBase) * (1 - smoothstep(0.55, 0.88, vBase));
+
+            const waveAmp = (0.012 + 0.044 * surge) * lensCalm;
+            const du =
+              skyWeight * waveAmp * Math.sin(vBase * 16 - phase1 + uBase * 8) +
+              cypressSway * (0.008 + 0.022 * surge) * lensCalm * Math.sin(vBase * 12 - phase1);
+            const dv =
+              (skyWeight * (0.009 + 0.032 * surge) + 0.006 * surge) *
+              lensCalm *
+              Math.cos(uBase * 18 - phase2 + vBase * 10);
+
+            const mapCol = Math.min(STARRY_MAP_W - 1, Math.max(0, Math.round(clamp01(uBase + du) * (STARRY_MAP_W - 1))));
+            const mapRow = Math.min(STARRY_MAP_H - 1, Math.max(0, Math.round(clamp01(vBase + dv) * (STARRY_MAP_H - 1))));
+            const baseBucket = STARRY_MAP_DATA[mapRow * STARRY_MAP_W + mapCol];
+
+            const su = uBase + du * 0.45;
+            const sv = vBase + dv * 0.45;
+            let maxSpark = 0;
+            for (let sIdx = 0; sIdx < STARRY_STARS.length; sIdx++) {
+              const s = STARRY_STARS[sIdx];
+              const sdu = su - s.u;
+              if (sdu > s.r || sdu < -s.r) continue;
+              const sdv = sv - s.v;
+              if (sdv > s.r || sdv < -s.r) continue;
+              const d2 = sdu * sdu + sdv * sdv;
+              const r2 = s.r * s.r;
+              if (d2 > r2) continue;
+              const radial = Math.exp(-d2 / (r2 * 0.22));
+              const cross =
+                Math.exp(-Math.abs(sdu) * 150) * Math.exp(-Math.abs(sdv) * 32) +
+                Math.exp(-Math.abs(sdv) * 150) * Math.exp(-Math.abs(sdu) * 32);
+              const shape = clamp01(radial * 0.85 + cross * 0.75);
+              const val = starPulses[sIdx] * shape;
+              if (val > maxSpark) maxSpark = val;
+            }
+            const spark = clamp01(maxSpark) * lensCalm;
+
+            if (spark > 0.72) idx = 12;
+            else if (spark > 0.42) idx = 11;
+            else if (spark > 0.22 && baseBucket <= 5) idx = 10;
+            else if (baseBucket <= 5) {
+              const ripple = Math.sin(uBase * 24 - phase1 + vBase * 12) + 0.45 * Math.cos(uBase * 11 + phase2 - vBase * 16);
+              if (surge > 0.1 && baseBucket <= 1 && ripple < -0.55 && noise < surge * 0.42) continue;
+              const shift = Math.round(ripple * (1.05 + 1.15 * surge) * lensCalm);
+              idx = Math.max(0, Math.min(5, baseBucket + shift));
+            } else if (baseBucket >= 6 && baseBucket <= 8 && surge > 0.15 && cypressSway > 0.2) {
+              const shimmer = Math.round(Math.sin(vBase * 22 - phase1 + uBase * 16) * 0.9 * surge);
+              idx = Math.max(6, Math.min(8, baseBucket + shimmer));
+            } else if (baseBucket >= 9) {
+              const twinkle = Math.sin(uBase * 34 + vBase * 28 - phase1);
+              if (baseBucket === 9 && twinkle > 0.72 * (2 - lensCalm)) idx = 10;
+              else if (baseBucket === 10 && twinkle < -0.75 * (2 - lensCalm)) idx = 9;
+              else if (baseBucket === 10 && twinkle > 0.85 * (2 - lensCalm)) idx = 11;
+              else idx = baseBucket;
+            } else {
+              idx = baseBucket;
+            }
+
+            const driftAmp = (0.65 + 1.95 * rawSurge) * lensCalm;
+            dx = driftAmp * Math.sin(ny * 10 - phase1 + nx * 6);
+            dy = driftAmp * 0.72 * Math.cos(nx * 11 - phase2 + ny * 8);
           } else {
             const density = sampleWaveDensity(nx, ny, t, smoothPointer);
             if (density < activeBuckets[0].min) continue;
@@ -803,16 +1000,11 @@
       for (let b = 0; b < activeBuckets.length; b++) {
         const pts = bucketPoints[b];
         if (!pts.length) continue;
-        const { radius, fill } = activeBuckets[b];
-        ctx.fillStyle = fill;
-        ctx.beginPath();
+        const spr = bucketSprites[b];
+        if (!spr) continue;
         for (let i = 0; i < pts.length; i += 2) {
-          const x = pts[i];
-          const y = pts[i + 1];
-          ctx.moveTo(x + radius, y);
-          ctx.arc(x, y, radius, 0, TAU);
+          ctx.drawImage(spr.canvas, pts[i] - spr.halfCss, pts[i + 1] - spr.halfCss, spr.cssSize, spr.cssSize);
         }
-        ctx.fill();
       }
 
       if (isStarry) {
@@ -822,10 +1014,18 @@
 
     function tick(ts) {
       rafId = 0;
-      if (!inView || document.hidden || reducedMotion) return;
+      if (!inView || document.hidden || reducedMotion || covered) return;
+
+      const isPointerIdle = !pointer.active && smoothPointer.strength < 0.005;
+      const minInterval = isPointerIdle ? 33 : 0;
+      if (minInterval > 0 && lastRenderTs && ts - lastRenderTs < minInterval) {
+        rafId = window.requestAnimationFrame(tick);
+        return;
+      }
 
       const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
       lastTs = ts;
+      lastRenderTs = ts;
       time += dt;
 
       if (hasReveal) {
@@ -842,8 +1042,9 @@
     }
 
     function start() {
-      if (reducedMotion || rafId || !inView || document.hidden) return;
+      if (reducedMotion || rafId || !inView || document.hidden || covered) return;
       lastTs = 0;
+      lastRenderTs = 0;
       rafId = window.requestAnimationFrame(tick);
     }
 
@@ -852,6 +1053,12 @@
       window.cancelAnimationFrame(rafId);
       rafId = 0;
     }
+
+    host.addEventListener('curtain-visibility', (e) => {
+      covered = Boolean(e && e.detail && e.detail.covered);
+      if (covered) stop();
+      else start();
+    });
 
     if ('ResizeObserver' in window) {
       new ResizeObserver(resize).observe(host);

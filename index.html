@@ -13,7 +13,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
-    rel="stylesheet" />
+    rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
+    rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="styles.css" />
   <script>document.documentElement.classList.add('js');</script>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
@@ -74,8 +77,12 @@
     <section class="hero curtain-section" data-curtain data-nav-bg="transparent" data-nav-theme="dark"
       aria-labelledby="hero-title">
       <div class="hero-painting-reveal" data-hero-reveal aria-hidden="true">
-        <img class="hero-painting-reveal__img" src="assets/starry-night.jpg"
-          alt="Noaptea înstelată de Vincent van Gogh (1889)" width="1280" height="1014" />
+        <picture>
+          <source srcset="assets/starry-night.webp" type="image/webp" />
+          <img class="hero-painting-reveal__img" src="assets/starry-night.jpg"
+            alt="Noaptea înstelată de Vincent van Gogh (1889)" width="1280" height="1014" loading="lazy"
+            decoding="async" fetchpriority="low" />
+        </picture>
       </div>
       <canvas class="hero-wave-canvas" data-hero-wave="starry-night" aria-hidden="true"></canvas>
       <div class="container">
@@ -137,7 +144,7 @@
     <!-- Curtain 3: Full-Screen Ambient Studio Video -->
     <section class="curtain-section curtain-sheet--black rfth-video-curtain" data-curtain data-nav-bg="#000000"
       data-nav-theme="dark" aria-label="Prezentare video HrlDEV">
-      <video class="rfth-video-curtain__media" autoplay muted loop playsinline preload="auto"
+      <video class="rfth-video-curtain__media" autoplay muted loop playsinline preload="none"
         poster="assets/david-poster.jpg" data-ambient-video>
         <source src="assets/david.mp4" type="video/mp4" />
       </video>
@@ -160,9 +167,12 @@
                 data-lightbox-desc="Portret halftone roșu-negru cu tipografie circulară pentru seria editorială 2026."
                 data-lightbox-asset="assets/portfolio/06-halftone-quote.jpg"
                 aria-label="Previzualizează proiectul STAND ON YOUR OWN">
-                <img class="rfth-project-card__img" src="assets/portfolio/06-halftone-quote.jpg"
-                  alt="Poster STAND ON YOUR OWN — portret halftone roșu-negru și tipografie circulară" width="900"
-                  height="1273" loading="lazy" />
+                <picture>
+                  <source srcset="assets/portfolio/06-halftone-quote.webp" type="image/webp" />
+                  <img class="rfth-project-card__img" src="assets/portfolio/06-halftone-quote.jpg"
+                    alt="Poster STAND ON YOUR OWN — portret halftone roșu-negru și tipografie circulară" width="900"
+                    height="1273" loading="lazy" decoding="async" />
+                </picture>
               </button>
               <div class="rfth-project-card__body">
                 <h3 class="rfth-project-card__title">STAND ON YOUR OWN</h3>
@@ -181,9 +191,12 @@
                 data-lightbox-desc="Serigrafie halftone albastru ultramarin și compoziție ritmică pentru festivaluri."
                 data-lightbox-asset="assets/portfolio/09-art-festival.jpg"
                 aria-label="Previzualizează proiectul FESTIVAL DE ARTĂ">
-                <img class="rfth-project-card__img" src="assets/portfolio/09-art-festival.jpg"
-                  alt="Poster FESTIVAL DE ARTĂ — serigrafie halftone albastru ultramarin" width="900" height="1273"
-                  loading="lazy" />
+                <picture>
+                  <source srcset="assets/portfolio/09-art-festival.webp" type="image/webp" />
+                  <img class="rfth-project-card__img" src="assets/portfolio/09-art-festival.jpg"
+                    alt="Poster FESTIVAL DE ARTĂ — serigrafie halftone albastru ultramarin" width="900" height="1273"
+                    loading="lazy" decoding="async" />
+                </picture>
               </button>
               <div class="rfth-project-card__body">
                 <h3 class="rfth-project-card__title">FESTIVAL DE ARTĂ</h3>
@@ -202,9 +215,12 @@
                 data-lightbox-desc="Afiș de expoziție de artă contemporană pe fundal antracit cu accente ocre."
                 data-lightbox-asset="assets/portfolio/11-contemporary-exhibition.jpg"
                 aria-label="Previzualizează proiectul EXIT EXPOZIȚIE 14/12">
-                <img class="rfth-project-card__img" src="assets/portfolio/11-contemporary-exhibition.jpg"
-                  alt="Poster EXIT Expoziție de artă contemporană pe fundal antracit" width="900" height="1273"
-                  loading="lazy" />
+                <picture>
+                  <source srcset="assets/portfolio/11-contemporary-exhibition.webp" type="image/webp" />
+                  <img class="rfth-project-card__img" src="assets/portfolio/11-contemporary-exhibition.jpg"
+                    alt="Poster EXIT Expoziție de artă contemporană pe fundal antracit" width="900" height="1273"
+                    loading="lazy" decoding="async" />
+                </picture>
               </button>
               <div class="rfth-project-card__body">
                 <h3 class="rfth-project-card__title">EXIT · EXPOZIȚIE 14/12</h3>
@@ -226,9 +242,12 @@
                 data-lightbox-desc="Manifest grafic de agenție creativă: tipografie masivă și duotone roșu-negru."
                 data-lightbox-asset="assets/portfolio/05-agency-intro.jpg"
                 aria-label="Previzualizează proiectul HI! HRLDEV STUDIO">
-                <img class="rfth-project-card__img" src="assets/portfolio/05-agency-intro.jpg"
-                  alt="Poster HI! HRLDEV STUDIO — manifest grafic de agenție creativă" width="900" height="1273"
-                  loading="lazy" />
+                <picture>
+                  <source srcset="assets/portfolio/05-agency-intro.webp" type="image/webp" />
+                  <img class="rfth-project-card__img" src="assets/portfolio/05-agency-intro.jpg"
+                    alt="Poster HI! HRLDEV STUDIO — manifest grafic de agenție creativă" width="900" height="1273"
+                    loading="lazy" decoding="async" />
+                </picture>
               </button>
               <div class="rfth-project-card__body">
                 <h3 class="rfth-project-card__title">HI! HRLDEV STUDIO</h3>
@@ -247,7 +266,7 @@
                 data-lightbox-desc="Motion reel editorial cu introducere CRT retro și tranziție fashion în natură."
                 data-lightbox-asset="assets/portfolio/24-retro-behind-the-scenes.mp4"
                 aria-label="Previzualizează proiectul video BY HRLDEV RETRO REEL">
-                <video class="rfth-project-card__video" autoplay muted loop playsinline preload="metadata"
+                <video class="rfth-project-card__video" autoplay muted loop playsinline preload="none"
                   poster="assets/portfolio/24-retro-behind-the-scenes-poster.jpg" data-ambient-video>
                   <source src="assets/portfolio/24-retro-behind-the-scenes.mp4" type="video/mp4" />
                 </video>
@@ -273,8 +292,12 @@
                 data-lightbox-desc="Ilustrație artizanală cu textură de pastel și cadru grafic pentru bistrouri."
                 data-lightbox-asset="assets/portfolio/19-tomato-poster.jpg"
                 aria-label="Previzualizează proiectul TOMATO PRINT">
-                <img class="rfth-project-card__img" src="assets/portfolio/19-tomato-poster.jpg"
-                  alt="Poster ilustrat TOMATO PRINT în pastel roșu și verde" width="900" height="1273" loading="lazy" />
+                <picture>
+                  <source srcset="assets/portfolio/19-tomato-poster.webp" type="image/webp" />
+                  <img class="rfth-project-card__img" src="assets/portfolio/19-tomato-poster.jpg"
+                    alt="Poster ilustrat TOMATO PRINT în pastel roșu și verde" width="900" height="1273" loading="lazy"
+                    decoding="async" />
+                </picture>
               </button>
               <div class="rfth-project-card__body">
                 <h3 class="rfth-project-card__title">TOMATO PRINT</h3>
@@ -293,8 +316,12 @@
                 data-lightbox-desc="Poster de film cu siluetă grafică dinamică și tipografie bold elvețiană."
                 data-lightbox-asset="assets/portfolio/17-surreal-movie.jpg"
                 aria-label="Previzualizează proiectul SURREAL 2026">
-                <img class="rfth-project-card__img" src="assets/portfolio/17-surreal-movie.jpg"
-                  alt="Poster de film SURREAL 2026 cu siluetă monocromă" width="900" height="1273" loading="lazy" />
+                <picture>
+                  <source srcset="assets/portfolio/17-surreal-movie.webp" type="image/webp" />
+                  <img class="rfth-project-card__img" src="assets/portfolio/17-surreal-movie.jpg"
+                    alt="Poster de film SURREAL 2026 cu siluetă monocromă" width="900" height="1273" loading="lazy"
+                    decoding="async" />
+                </picture>
               </button>
               <div class="rfth-project-card__body">
                 <h3 class="rfth-project-card__title">SURREAL · 2026</h3>
@@ -564,8 +591,11 @@
   <!-- Global Footer -->
   <footer class="site-footer" data-nav-bg="transparent" data-nav-theme="light">
     <div class="footer-landscape">
-      <img class="footer-landscape__clouds-img" src="assets/footer-clouds.png" alt="Nori atmosferici pe cer" width="960"
-        height="480" loading="lazy" aria-hidden="true" />
+      <picture>
+        <source srcset="assets/footer-clouds.webp" type="image/webp" />
+        <img class="footer-landscape__clouds-img" src="assets/footer-clouds.png" alt="Nori atmosferici pe cer" width="960"
+          height="480" loading="lazy" decoding="async" aria-hidden="true" />
+      </picture>
 
       <nav class="footer-arch-nav" aria-label="Navigație footer">
         <a class="footer-arch-link footer-arch-link--1" href="index.html">Acasă</a>
@@ -581,8 +611,11 @@
         <span class="footer-landscape__copyright" aria-hidden="true">&copy;</span><span>hrlDEV</span>
       </p>
 
-      <img class="footer-landscape__hill-img" src="assets/serFooter.png" alt="Peisaj colinar HrlDEV" width="1800"
-        height="1200" loading="lazy" aria-hidden="true" />
+      <picture>
+        <source srcset="assets/serFooter.webp" type="image/webp" />
+        <img class="footer-landscape__hill-img" src="assets/serFooter.png" alt="Peisaj colinar HrlDEV" width="1800"
+          height="1200" loading="lazy" decoding="async" aria-hidden="true" />
+      </picture>
 
       <button class="footer-scroll-top" type="button" data-scroll-top aria-label="Înapoi sus">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">

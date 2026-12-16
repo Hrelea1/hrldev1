@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /snippets/
+Disallow: /supabase/
+Disallow: /poze%20noi/
+Disallow: /config.js
+Disallow: /config.example.js
+Disallow: /verify.mjs
+
+Sitemap: https://hrldev.ro/sitemap.xml

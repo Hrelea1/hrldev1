@@ -696,6 +696,14 @@
     );
     const surfaceEls = [...document.querySelectorAll('[data-nav-bg]')];
     let rafPending = false;
+    let headerHeight = header.offsetHeight || 88;
+    let lastScrolled = null;
+    let lastBg = '';
+    let lastTheme = '';
+
+    const updateHeaderHeight = () => {
+      headerHeight = header.offsetHeight || 88;
+    };
 
     const sync = () => {
       rafPending = false;
@@ -707,8 +715,11 @@
           heroBottom = hero.getBoundingClientRect().bottom;
         }
       }
-      const headerHeight = header.offsetHeight || 88;
-      header.classList.toggle('is-scrolled', isHeaderPastHero(heroBottom, headerHeight, window.scrollY));
+      const nextScrolled = isHeaderPastHero(heroBottom, headerHeight, window.scrollY);
+      if (nextScrolled !== lastScrolled) {
+        header.classList.toggle('is-scrolled', nextScrolled);
+        lastScrolled = nextScrolled;
+      }
 
       if (surfaceEls.length) {
         const probeY = Math.round(headerHeight);
@@ -723,19 +734,27 @@
         });
         const matched = resolveNavSurface(surfaces, probeY);
         if (matched.bg && matched.theme) {
-          header.style.setProperty('--nav-bg', matched.bg);
-          const drawerBg =
-            matched.bg === 'transparent'
-              ? matched.theme === 'dark'
-                ? '#0b152e'
-                : '#ffffff'
-              : matched.bg;
-          header.style.setProperty('--nav-drawer-bg', drawerBg);
-          header.dataset.navTheme = matched.theme;
-          if (brandLogo) {
-            const nextLogo = resolveHeaderLogo(matched.theme);
-            if (brandLogo.getAttribute('src') !== nextLogo) {
-              brandLogo.setAttribute('src', nextLogo);
+          if (matched.bg !== lastBg || matched.theme !== lastTheme) {
+            if (matched.bg !== lastBg) {
+              header.style.setProperty('--nav-bg', matched.bg);
+              lastBg = matched.bg;
+            }
+            const drawerBg =
+              matched.bg === 'transparent'
+                ? matched.theme === 'dark'
+                  ? '#0b152e'
+                  : '#ffffff'
+                : matched.bg;
+            header.style.setProperty('--nav-drawer-bg', drawerBg);
+            if (matched.theme !== lastTheme) {
+              header.dataset.navTheme = matched.theme;
+              lastTheme = matched.theme;
+              if (brandLogo) {
+                const nextLogo = resolveHeaderLogo(matched.theme);
+                if (brandLogo.getAttribute('src') !== nextLogo) {
+                  brandLogo.setAttribute('src', nextLogo);
+                }
+              }
             }
           }
         }
@@ -750,7 +769,10 @@
 
     sync();
     window.addEventListener('scroll', scheduleSync, { passive: true });
-    window.addEventListener('resize', scheduleSync, { passive: true });
+    window.addEventListener('resize', () => {
+      updateHeaderHeight();
+      scheduleSync();
+    }, { passive: true });
   }
 
   /* 1c. Global Footer Scroll-to-Top Action */
@@ -772,18 +794,41 @@
     if (!curtains.length) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+    const lastTops = new Array(curtains.length).fill('');
+    const lastCovers = new Array(Math.max(0, curtains.length - 1)).fill('');
+    const lastCovered = new Array(Math.max(0, curtains.length - 1)).fill(false);
+
     const syncTops = () => {
       const vh = window.innerHeight || document.documentElement.clientHeight || 800;
-      curtains.forEach((el) => {
-        el.style.top = `${computeStickyTop(el.offsetHeight, vh)}px`;
-      });
+      const heights = curtains.map((el) => el.offsetHeight);
+      for (let i = 0; i < curtains.length; i++) {
+        const nextTop = `${computeStickyTop(heights[i], vh)}px`;
+        if (nextTop !== lastTops[i]) {
+          curtains[i].style.top = nextTop;
+          lastTops[i] = nextTop;
+        }
+      }
     };
 
     const syncCover = () => {
       const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      const nextTops = new Array(Math.max(0, curtains.length - 1));
       for (let i = 0; i < curtains.length - 1; i++) {
-        const nextTop = curtains[i + 1].getBoundingClientRect().top;
-        curtains[i].style.setProperty('--curtain-cover', String(computeCurtainCover(nextTop, vh)));
+        nextTops[i] = curtains[i + 1].getBoundingClientRect().top;
+      }
+      for (let i = 0; i < curtains.length - 1; i++) {
+        const cover = computeCurtainCover(nextTops[i], vh);
+        const coverStr = String(cover);
+        if (coverStr !== lastCovers[i]) {
+          curtains[i].style.setProperty('--curtain-cover', coverStr);
+          lastCovers[i] = coverStr;
+        }
+        const covered = cover >= 0.99;
+        if (covered !== lastCovered[i]) {
+          lastCovered[i] = covered;
+          curtains[i].dataset.curtainCovered = covered ? 'true' : 'false';
+          curtains[i].dispatchEvent(new CustomEvent('curtain-visibility', { detail: { covered } }));
+        }
       }
     };
 
@@ -1276,7 +1321,7 @@
           else v.pause();
         });
       },
-      { threshold: 0.01 }
+      { threshold: 0.01, rootMargin: '350px 0px' }
     );
     videos.forEach((v) => observer.observe(v));
   }
@@ -2219,11 +2264,17 @@
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
     const controllers = [];
     let rafPending = false;
+    let headerHeight = header ? header.offsetHeight : 88;
+    let lastActiveId = '';
+
+    const updateHeaderHeight = () => {
+      headerHeight = header ? header.offsetHeight : 88;
+    };
 
     const syncShowcase = () => {
       rafPending = false;
       const vh = window.innerHeight || document.documentElement.clientHeight || 800;
-      const topBand = (header ? header.offsetHeight : 88) + 24;
+      const topBand = headerHeight + 24;
       let activeId = null;
 
       for (let i = 0; i < items.length; i++) {
@@ -2234,18 +2285,23 @@
         if ((rect.bottom < 0 || rect.top > vh) && controllers[i]) {
           controllers[i].setInteractive(false);
         }
+        if (controllers[i]) controllers[i].invalidateRect();
       }
 
-      if (activeId) {
-        document.body.dataset.activeShowcase = activeId;
-        document.body.dataset.showcaseFull = 'true';
-      } else {
-        delete document.body.dataset.activeShowcase;
-        delete document.body.dataset.showcaseFull;
+      const nextActive = activeId || '';
+      if (nextActive !== lastActiveId) {
+        lastActiveId = nextActive;
+        if (activeId) {
+          document.body.dataset.activeShowcase = activeId;
+          document.body.dataset.showcaseFull = 'true';
+        } else {
+          delete document.body.dataset.activeShowcase;
+          delete document.body.dataset.showcaseFull;
+        }
+        items.forEach((el) => {
+          el.classList.toggle('is-active', el.getAttribute('data-showcase-project') === activeId);
+        });
       }
-      items.forEach((el) => {
-        el.classList.toggle('is-active', el.getAttribute('data-showcase-project') === activeId);
-      });
     };
 
     const scheduleSync = () => {
@@ -2262,6 +2318,7 @@
       const cursor = el.querySelector('[data-showcase-cursor]');
       const focusBtn = el.querySelector('[data-showcase-focus]');
       let interactive = false;
+      let shellRect = null;
 
       if (focusBtn && stage) {
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2278,7 +2335,11 @@
         if (enabled && cursor) cursor.classList.remove('is-visible');
       };
 
-      controllers.push({ shell, isInteractive: () => interactive, setInteractive });
+      const invalidateRect = () => {
+        shellRect = null;
+      };
+
+      controllers.push({ shell, isInteractive: () => interactive, setInteractive, invalidateRect });
 
       if (unlockBtn) {
         unlockBtn.addEventListener('click', () => {
@@ -2291,14 +2352,19 @@
 
         const moveCursor = (e) => {
           if (interactive || !finePointer.matches || !shell || !cursor) return;
-          const pos = computeShowcaseCursorPos(e.clientX, e.clientY, shell.getBoundingClientRect());
+          if (!shellRect) shellRect = shell.getBoundingClientRect();
+          const pos = computeShowcaseCursorPos(e.clientX, e.clientY, shellRect);
           cursor.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0) translate(-50%, -115%)`;
           cursor.classList.add('is-visible');
         };
 
-        unlockBtn.addEventListener('pointerenter', moveCursor);
+        unlockBtn.addEventListener('pointerenter', (e) => {
+          shellRect = shell ? shell.getBoundingClientRect() : null;
+          moveCursor(e);
+        });
         unlockBtn.addEventListener('pointermove', moveCursor);
         unlockBtn.addEventListener('pointerleave', () => {
+          shellRect = null;
           if (cursor) cursor.classList.remove('is-visible');
         });
       }
@@ -2326,7 +2392,10 @@
 
     syncShowcase();
     window.addEventListener('scroll', scheduleSync, { passive: true });
-    window.addEventListener('resize', scheduleSync, { passive: true });
+    window.addEventListener('resize', () => {
+      updateHeaderHeight();
+      scheduleSync();
+    }, { passive: true });
   }
 
   /* 11. Inline Expandable Editorial Copy (index.html #despre-noi) */

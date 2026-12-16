@@ -1434,13 +1434,13 @@
 
         <div class="hero-images-container">
             <div class="hero-img-col">
-                <img src="3.png" alt="Fashion 1" class="hover-target">
+                <img src="3.webp" alt="Fashion 1" class="hover-target" loading="lazy" decoding="async">
             </div>
             <div class="hero-img-col">
-                <img src="Gemini_Generated_Image_jsuju0jsuju0jsuj.png" alt="Bag" class="hover-target">
+                <img src="Gemini_Generated_Image_jsuju0jsuju0jsuj.webp" alt="Bag" class="hover-target" loading="lazy" decoding="async">
             </div>
             <div class="hero-img-col">
-                <img src="IMG_5818.png" alt="Fashion 3" class="hover-target">
+                <img src="IMG_5818.webp" alt="Fashion 3" class="hover-target" loading="lazy" decoding="async">
             </div>
         </div>
     </section>
@@ -1449,8 +1449,8 @@
     <section class="rack-section" id="studio" aria-label="ParrDone Upcoming Collection Rail">
         <div class="rack-stage" id="rack-stage">
             <div class="rack-bar-wrap" id="rack-bar-wrap">
-                <img src="assets/rack/bar.png" alt="Chrome clothing rack bar" class="rack-bar-img" id="rack-bar-img"
-                    draggable="false">
+                <img src="assets/rack/bar.webp" alt="Chrome clothing rack bar" class="rack-bar-img" id="rack-bar-img"
+                    loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="rack-garments" id="rack-garments"></div>
         </div>
@@ -1490,26 +1490,26 @@
             <h2>Look // 01</h2>
             <div class="project-tag">View Collection</div>
             <!-- Data attributes for horizontal scroll injected images -->
-            <img src="assets/editorial-portrait.jpg" alt="Look 01 Editorial" style="display:none;" class="p-img-1">
-            <img src="3.png" alt="Look 01 Detail" style="display:none;" class="p-img-2">
+            <img src="assets/editorial-portrait.jpg" alt="Look 01 Editorial" style="display:none;" class="p-img-1" loading="lazy" decoding="async">
+            <img src="3.webp" alt="Look 01 Detail" style="display:none;" class="p-img-2" loading="lazy" decoding="async">
         </div>
 
         <div class="project-row project-trigger hover-target" data-project="Look 02">
             <div class="project-idx text-mono">02</div>
             <h2>Look // 02</h2>
             <div class="project-tag">View Collection</div>
-            <img src="IMG_5818.png" alt="Look 02 Editorial" style="display:none;" class="p-img-1">
-            <img src="3.png" alt="Look 02 Detail" style="display:none;" class="p-img-2">
+            <img src="IMG_5818.webp" alt="Look 02 Editorial" style="display:none;" class="p-img-1" loading="lazy" decoding="async">
+            <img src="3.webp" alt="Look 02 Detail" style="display:none;" class="p-img-2" loading="lazy" decoding="async">
         </div>
 
         <div class="project-row project-trigger hover-target" data-project="Details">
             <div class="project-idx text-mono">03</div>
             <h2>Details //</h2>
             <div class="project-tag">View Collection</div>
-            <img src="Gemini_Generated_Image_jsuju0jsuju0jsuj.png" alt="ParrDone Bag Detail" style="display:none;"
-                class="p-img-1">
+            <img src="Gemini_Generated_Image_jsuju0jsuju0jsuj.webp" alt="ParrDone Bag Detail" style="display:none;"
+                class="p-img-1" loading="lazy" decoding="async">
             <img src="assets/editorial-portrait.jpg" alt="Collar and Chain Detail" style="display:none;"
-                class="p-img-2">
+                class="p-img-2" loading="lazy" decoding="async">
         </div>
     </section>
 
@@ -1656,9 +1656,14 @@
             cursor.style.display = 'none';
         }
 
+        let cursorRaf = 0;
+
         document.addEventListener('mousemove', (e) => {
             mouseX = e.clientX;
             mouseY = e.clientY;
+            if (!isTouchDevice && !cursorRaf) {
+                cursorRaf = requestAnimationFrame(animateCursor);
+            }
 
             pupils.forEach(pupil => {
                 const rect = pupil.parentElement.getBoundingClientRect();
@@ -1683,12 +1688,17 @@
         });
 
         function animateCursor() {
-            cursorX += (mouseX - cursorX) * 0.15;
-            cursorY += (mouseY - cursorY) * 0.15;
+            cursorRaf = 0;
+            const dx = mouseX - cursorX;
+            const dy = mouseY - cursorY;
+            cursorX += dx * 0.15;
+            cursorY += dy * 0.15;
             cursor.style.transform = `translate(${cursorX}px, ${cursorY}px) translate(-50%, -50%)`;
-            requestAnimationFrame(animateCursor);
+            if (Math.abs(dx) > 0.25 || Math.abs(dy) > 0.25) {
+                cursorRaf = requestAnimationFrame(animateCursor);
+            }
         }
-        if (!isTouchDevice) { animateCursor(); }
+        if (!isTouchDevice) { cursorRaf = requestAnimationFrame(animateCursor); }
 
         const hoverTargets = document.querySelectorAll('.hover-target');
         hoverTargets.forEach(target => {
@@ -1703,6 +1713,7 @@
         let isProjectViewActive = false;
         let currentScroll = 0;
         let targetScroll = 0;
+        let projectScrollRaf = 0;
 
         document.querySelectorAll('.project-trigger').forEach(trigger => {
             trigger.addEventListener('click', () => {
@@ -1719,14 +1730,14 @@
 
                 scrollTrack.innerHTML = `
                     <div class="h-project-slide">
-                        <img src="${img1}" alt="Slide 1">
+                        <img src="${img1}" alt="Slide 1" decoding="async">
                         <div class="slide-caption">
                             <span>${title} / 01</span>
                             <span>Editorial</span>
                         </div>
                     </div>
                     <div class="h-project-slide">
-                        <img src="${img2}" alt="Slide 2">
+                        <img src="${img2}" alt="Slide 2" decoding="async">
                         <div class="slide-caption">
                             <span>${title} / 02</span>
                             <span>Detail</span>
@@ -1738,9 +1749,19 @@
 
         closeProject.addEventListener('click', () => {
             isProjectViewActive = false;
+            if (projectScrollRaf) {
+                cancelAnimationFrame(projectScrollRaf);
+                projectScrollRaf = 0;
+            }
             projectView.classList.remove('active');
             document.body.classList.remove('no-scroll');
         });
+
+        function startProjectScrollLoop() {
+            if (!projectScrollRaf && isProjectViewActive) {
+                projectScrollRaf = requestAnimationFrame(animateProjectScroll);
+            }
+        }
 
         window.addEventListener('wheel', (e) => {
             if (!isProjectViewActive) return;
@@ -1748,16 +1769,19 @@
             targetScroll += e.deltaY * 1.5;
             const maxScroll = scrollTrack.scrollWidth - window.innerWidth;
             targetScroll = Math.max(0, Math.min(targetScroll, maxScroll));
+            startProjectScrollLoop();
         }, { passive: false });
 
         function animateProjectScroll() {
-            if (isProjectViewActive) {
-                currentScroll += (targetScroll - currentScroll) * 0.1;
-                scrollTrack.style.transform = `translate3d(-${currentScroll}px, 0, 0)`;
+            projectScrollRaf = 0;
+            if (!isProjectViewActive) return;
+            const diff = targetScroll - currentScroll;
+            currentScroll += diff * 0.1;
+            scrollTrack.style.transform = `translate3d(-${currentScroll}px, 0, 0)`;
+            if (Math.abs(diff) > 0.25) {
+                projectScrollRaf = requestAnimationFrame(animateProjectScroll);
             }
-            requestAnimationFrame(animateProjectScroll);
         }
-        animateProjectScroll();
 
         // Reveals
         const revealElements = document.querySelectorAll('.reveal');
@@ -1933,18 +1957,25 @@
             drawCircle(bgBall.x, bgBall.y, bgBall.radius, bgBall.color);
         }
 
+        let pongRaf = 0;
         function gameLoop() {
+            pongRaf = 0;
+            if (!pPlaying) return;
             updatePong();
             renderPong();
-            requestAnimationFrame(gameLoop);
+            pongRaf = requestAnimationFrame(gameLoop);
         }
 
-        // Only start loop after rendering is complete to avoid initial visual stutter
-        requestAnimationFrame(gameLoop);
+        // Draw static initial Pong frame instead of spinning an idle 60fps loop
+        renderPong();
 
         // --- GAME CONTROLLER ---
         function stopAllGames() {
             pPlaying = false;
+            if (pongRaf) {
+                cancelAnimationFrame(pongRaf);
+                pongRaf = 0;
+            }
             const pStart = document.getElementById('pong-start');
             if (pStart) pStart.style.display = 'block';
 
@@ -1970,6 +2001,7 @@
                 const pStart = document.getElementById('pong-start');
                 if (pStart) pStart.style.display = 'none';
                 resetBall();
+                if (!pongRaf) pongRaf = requestAnimationFrame(gameLoop);
             } else if (gameName === 'snake') {
                 sPlaying = true;
                 const sStart = document.getElementById('snake-start');
@@ -2827,8 +2859,8 @@
                 {
                     id: '01-jacket-black',
                     title: 'Matte Leather Workwear Jacket',
-                    frontSrc: 'assets/rack/01-jacket-black-front.png',
-                    sideSrc: 'assets/rack/01-jacket-black-side.png',
+                    frontSrc: 'assets/rack/01-jacket-black-front.webp',
+                    sideSrc: 'assets/rack/01-jacket-black-side.webp',
                     heightRatio: 0.86,
                     sideAspect: 0.333,
                     frontAspect: 0.77
@@ -2836,8 +2868,8 @@
                 {
                     id: '02-tee-black',
                     title: 'Heavyweight Black Boxy Tee',
-                    frontSrc: 'assets/rack/02-tee-black-front.png',
-                    sideSrc: 'assets/rack/02-tee-black-side.png',
+                    frontSrc: 'assets/rack/02-tee-black-front.webp',
+                    sideSrc: 'assets/rack/02-tee-black-side.webp',
                     heightRatio: 0.83,
                     sideAspect: 0.333,
                     frontAspect: 0.78
@@ -2845,8 +2877,8 @@
                 {
                     id: '03-pants-black',
                     title: 'Tailored Wide-Leg Trousers',
-                    frontSrc: 'assets/rack/03-pants-black-front.png',
-                    sideSrc: 'assets/rack/03-pants-black-side.png',
+                    frontSrc: 'assets/rack/03-pants-black-front.webp',
+                    sideSrc: 'assets/rack/03-pants-black-side.webp',
                     heightRatio: 0.96,
                     sideAspect: 0.333,
                     frontAspect: 0.467
@@ -2854,8 +2886,8 @@
                 {
                     id: '04-tee-white',
                     title: 'Bone Heavyweight Boxy Tee',
-                    frontSrc: 'assets/rack/04-tee-white-front.png',
-                    sideSrc: 'assets/rack/04-tee-white-side.png',
+                    frontSrc: 'assets/rack/04-tee-white-front.webp',
+                    sideSrc: 'assets/rack/04-tee-white-side.webp',
                     heightRatio: 0.83,
                     sideAspect: 0.333,
                     frontAspect: 0.78
@@ -2863,8 +2895,8 @@
                 {
                     id: '05-jacket-charcoal',
                     title: 'Washed Charcoal Leather Jacket',
-                    frontSrc: 'assets/rack/05-jacket-charcoal-front.png',
-                    sideSrc: 'assets/rack/05-jacket-charcoal-side.png',
+                    frontSrc: 'assets/rack/05-jacket-charcoal-front.webp',
+                    sideSrc: 'assets/rack/05-jacket-charcoal-side.webp',
                     heightRatio: 0.86,
                     sideAspect: 0.333,
                     frontAspect: 0.77
@@ -2872,8 +2904,8 @@
                 {
                     id: '06-pants-denim',
                     title: 'Slate Wide-Leg Denim Trousers',
-                    frontSrc: 'assets/rack/06-pants-denim-front.png',
-                    sideSrc: 'assets/rack/06-pants-denim-side.png',
+                    frontSrc: 'assets/rack/06-pants-denim-front.webp',
+                    sideSrc: 'assets/rack/06-pants-denim-side.webp',
                     heightRatio: 0.96,
                     sideAspect: 0.333,
                     frontAspect: 0.467
@@ -2881,8 +2913,8 @@
                 {
                     id: '07-tee-grey',
                     title: 'Ash Grey Oversized Tee',
-                    frontSrc: 'assets/rack/07-tee-grey-front.png',
-                    sideSrc: 'assets/rack/07-tee-grey-side.png',
+                    frontSrc: 'assets/rack/07-tee-grey-front.webp',
+                    sideSrc: 'assets/rack/07-tee-grey-side.webp',
                     heightRatio: 0.83,
                     sideAspect: 0.333,
                     frontAspect: 0.78
@@ -2890,8 +2922,8 @@
                 {
                     id: '08-jacket-bone',
                     title: 'Stone Heavyweight Coach Jacket',
-                    frontSrc: 'assets/rack/08-jacket-bone-front.png',
-                    sideSrc: 'assets/rack/08-jacket-bone-side.png',
+                    frontSrc: 'assets/rack/08-jacket-bone-front.webp',
+                    sideSrc: 'assets/rack/08-jacket-bone-side.webp',
                     heightRatio: 0.86,
                     sideAspect: 0.333,
                     frontAspect: 0.77
@@ -2941,12 +2973,16 @@
                 sideImg.className = 'garment-side';
                 sideImg.src = item.sideSrc;
                 sideImg.alt = `${item.title} side profile`;
+                sideImg.loading = 'lazy';
+                sideImg.decoding = 'async';
                 sideImg.draggable = false;
 
                 const frontImg = document.createElement('img');
                 frontImg.className = 'garment-front';
                 frontImg.src = item.frontSrc;
                 frontImg.alt = `${item.title} — Coming Soon`;
+                frontImg.loading = 'lazy';
+                frontImg.decoding = 'async';
                 frontImg.draggable = false;
 
                 sideImg.addEventListener('load', () => {
