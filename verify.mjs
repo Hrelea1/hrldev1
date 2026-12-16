@@ -161,9 +161,13 @@ assert.ok(!pageContents.get('index.html').includes('id="proces"'), 'index.html m
 assert.ok(!pageContents.get('index.html').includes('device-frame__dot'), 'index.html must not contain old browser device-frame');
 assert.ok(pageContents.get('index.html').includes('hero-scroll-cue'), 'index.html must include hero-scroll-cue');
 assert.ok(fs.existsSync(path.join(root, 'assets/invertlogo.svg')), 'Missing dark-theme invertlogo.svg');
-for (const darkTopPage of ['index.html', 'portofoliu.html', 'blog.html', 'blog-articol.html']) {
-  const hdr = pageContents.get(darkTopPage).match(/<header\b[^>]*>[\s\S]*?<\/header>/i);
-  assert.ok(hdr && hdr[0].includes('assets/invertlogo.svg'), `${darkTopPage}: header must start with assets/invertlogo.svg on dark top surface`);
+for (const blackTopPage of ['portofoliu.html', 'blog.html']) {
+  const hdr = pageContents.get(blackTopPage).match(/<header\b[^>]*>[\s\S]*?<\/header>/i);
+  assert.ok(hdr && hdr[0].includes('assets/invertlogo.svg'), `${blackTopPage}: header must start with assets/invertlogo.svg on black top surface`);
+}
+for (const nonBlackTopPage of ['index.html', 'servicii.html', 'despre-noi.html', 'blog-articol.html', 'faq.html']) {
+  const hdr = pageContents.get(nonBlackTopPage).match(/<header\b[^>]*>[\s\S]*?<\/header>/i);
+  assert.ok(hdr && hdr[0].includes('assets/clear%20glasses.svg'), `${nonBlackTopPage}: header must start with assets/clear%20glasses.svg on non-black top surface`);
 }
 const indexNormalized = pageContents.get('index.html').replace(/\s+/g, ' ');
 assert.ok(
@@ -296,11 +300,12 @@ assert.ok(
   despreHtml.includes('rfth-about-what') &&
   despreHtml.includes('rfth-about-clients') &&
   reelCount === 2 &&
+  despreHtml.includes('assets/david.mp4') &&
   despreHtml.includes('rfth-about-founder') &&
   despreHtml.includes('Despre fondator') &&
   despreHtml.includes('assets/about/about-portrait.png') &&
   despreHtml.includes('about-portrait'),
-  `despre-noi.html must render Ce facem, Cu cine am lucrat, 2 video placeholders (found ${reelCount}), and moved hero inside Despre fondator`
+  `despre-noi.html must render Ce facem, Cu cine am lucrat, hero video + reel frame (found ${reelCount}), and moved hero inside Despre fondator`
 );
 
 assert.ok(!despreHtml.includes('hero-wave.js'), 'despre-noi.html should not load hero-wave.js');
@@ -880,9 +885,14 @@ const fastBotWizard = validateLeadWizard(
 assert.equal(fastBotWizard.valid, false);
 assert.equal(fastBotWizard.spam, true);
 assert.equal(fastBotWizard.reason, 'too_fast');
-assert.equal(resolveHeaderLogo('dark'), 'assets/invertlogo.svg', 'Dark background must use invertlogo.svg');
-assert.equal(resolveHeaderLogo('light'), 'assets/clear%20glasses.svg', 'Light background must use clear glasses.svg');
-assert.equal(resolveHeaderLogo(''), 'assets/clear%20glasses.svg', 'Empty theme safely defaults to clear glasses.svg');
+assert.equal(resolveHeaderLogo('#000000'), 'assets/invertlogo.svg', 'Black #000000 background must use invertlogo.svg');
+assert.equal(resolveHeaderLogo('#000'), 'assets/invertlogo.svg', 'Black #000 background must use invertlogo.svg');
+assert.equal(resolveHeaderLogo('black'), 'assets/invertlogo.svg', 'Named black background must use invertlogo.svg');
+assert.equal(resolveHeaderLogo('#ffffff'), 'assets/clear%20glasses.svg', 'White background must use clear glasses.svg');
+assert.equal(resolveHeaderLogo('transparent'), 'assets/clear%20glasses.svg', 'Transparent background must use clear glasses.svg');
+assert.equal(resolveHeaderLogo('#2940ff'), 'assets/clear%20glasses.svg', 'Blue showcase background must use clear glasses.svg');
+assert.equal(resolveHeaderLogo('#e62b1e'), 'assets/clear%20glasses.svg', 'Red showcase background must use clear glasses.svg');
+assert.equal(resolveHeaderLogo(''), 'assets/clear%20glasses.svg', 'Empty background safely defaults to clear glasses.svg');
 
 assert.equal(DEFAULT_BOOKING_URL, 'https://koalendar.com/e/hrelea');
 assert.deepEqual(

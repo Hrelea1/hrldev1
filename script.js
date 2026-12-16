@@ -462,10 +462,10 @@
     return lastSlot === 'left' ? 'right' : 'left';
   }
 
-  function resolveHeaderLogo(theme) {
-    return String(theme || '').trim().toLowerCase() === 'dark'
-      ? 'assets/invertlogo.svg'
-      : 'assets/clear%20glasses.svg';
+  function resolveHeaderLogo(bg) {
+    const norm = String(bg || '').trim().toLowerCase().replace(/\s+/g, '');
+    const isBlack = norm === '#000' || norm === '#000000' || norm === 'black' || norm === 'rgb(0,0,0)';
+    return isBlack ? 'assets/invertlogo.svg' : 'assets/clear%20glasses.svg';
   }
 
   function buildTurnstileVerifyRequest(config, token, action) {
@@ -738,6 +738,12 @@
             if (matched.bg !== lastBg) {
               header.style.setProperty('--nav-bg', matched.bg);
               lastBg = matched.bg;
+              if (brandLogo) {
+                const nextLogo = resolveHeaderLogo(matched.bg);
+                if (brandLogo.getAttribute('src') !== nextLogo) {
+                  brandLogo.setAttribute('src', nextLogo);
+                }
+              }
             }
             const drawerBg =
               matched.bg === 'transparent'
@@ -749,12 +755,6 @@
             if (matched.theme !== lastTheme) {
               header.dataset.navTheme = matched.theme;
               lastTheme = matched.theme;
-              if (brandLogo) {
-                const nextLogo = resolveHeaderLogo(matched.theme);
-                if (brandLogo.getAttribute('src') !== nextLogo) {
-                  brandLogo.setAttribute('src', nextLogo);
-                }
-              }
             }
           }
         }

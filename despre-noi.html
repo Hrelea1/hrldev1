@@ -5,6 +5,47 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Despre noi</title>
   <meta name="description" content="Află cine este echipa HrlDEV, cum construim site-uri 100% custom și explorează portofoliul nostru de proiecte." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="HrlDEV Studio" />
+  <meta name="theme-color" content="#faf8f3" />
+  <link rel="canonical" href="https://hrldev.ro/despre-noi.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ro_RO" />
+  <meta property="og:site_name" content="HrlDEV" />
+  <meta property="og:title" content="Despre noi — HrlDEV Studio" />
+  <meta property="og:description" content="Află cine este echipa HrlDEV, cum construim site-uri 100% custom și explorează portofoliul nostru de proiecte." />
+  <meta property="og:url" content="https://hrldev.ro/despre-noi.html" />
+  <meta property="og:image" content="https://hrldev.ro/assets/starry-night.jpg" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="1014" />
+  <meta property="og:image:alt" content="Despre noi — HrlDEV Studio" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Despre noi — HrlDEV Studio" />
+  <meta name="twitter:description" content="Află cine este echipa HrlDEV, cum construim site-uri 100% custom și explorează portofoliul nostru de proiecte." />
+  <meta name="twitter:image" content="https://hrldev.ro/assets/starry-night.jpg" />
+  <meta name="twitter:image:alt" content="Despre noi — HrlDEV Studio" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        "@id": "https://hrldev.ro/despre-noi.html#about",
+        "name": "Despre noi — HrlDEV Studio",
+        "description": "Află cine este echipa HrlDEV, cum construim site-uri 100% custom și explorează portofoliul nostru de proiecte.",
+        "url": "https://hrldev.ro/despre-noi.html",
+        "inLanguage": "ro"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Acasă", "item": "https://hrldev.ro/" },
+          { "@type": "ListItem", "position": 2, "name": "Despre noi", "item": "https://hrldev.ro/despre-noi.html" }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="icon" type="image/svg+xml" href="assets/clear%20glasses.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -85,15 +126,12 @@
       </div>
     </section>
 
-    <!-- Curtain 2: Full-Screen Studio Showreel Video Placeholder #1 -->
-    <section class="curtain-section curtain-sheet--black rfth-about-reel" id="video-studio" data-curtain data-nav-bg="#000000" data-nav-theme="dark" aria-label="Showreel Studio — Placeholder Video 1">
+    <!-- Curtain 2: Full-Screen Studio Showreel Video -->
+    <section class="curtain-section curtain-sheet--black rfth-about-reel" id="video-studio" data-curtain data-nav-bg="#000000" data-nav-theme="dark" aria-label="Prezentare video studio HrlDEV">
       <div class="rfth-about-video-frame" data-reveal>
-        <!-- Înlocuiește blocul .rfth-about-video-placeholder cu un element video HTML5 (clasa rfth-about-video, autoplay, loop, muted, playsinline) -->
-        <div class="rfth-about-video-placeholder">
-          <span class="rfth-about-video-placeholder__kicker">VIDEO 01 · PLACEHOLDER</span>
-          <span class="rfth-about-video-placeholder__title">Showreel Proiecte &amp; Studio</span>
-          <span class="rfth-about-video-placeholder__meta">Cadru 16 : 9 · Pregătit pentru fișierul video MP4</span>
-        </div>
+        <video class="rfth-about-video" autoplay muted loop playsinline preload="none" poster="assets/david-poster.jpg" data-ambient-video>
+          <source src="assets/david.mp4" type="video/mp4" />
+        </video>
         <span class="rfth-about-video-badge" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
             <path d="M11 5L6 9H2v6h4l5 4V5z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" />
