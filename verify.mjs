@@ -29,6 +29,8 @@ const {
   resolveNextPreviewSlot,
   shouldShowServiceHoverMedia,
   resolveHeaderLogo,
+  isLocalPreviewOrigin,
+  formatTurnstileError,
   resolveBookingGateState,
   DEFAULT_BOOKING_URL,
   buildServiceDetail,
@@ -348,6 +350,7 @@ assert.ok(
   blogGoogleHtml.includes('Montserrat') &&
   blogGoogleHtml.includes('PT+Serif') &&
   blogGoogleHtml.includes('rfth-article-cover') &&
+  blogGoogleHtml.includes('<h3 class="rfth-article-author">David Hrelea</h3>') &&
   blogGoogleHtml.includes('rfth-article-columns') &&
   blogGoogleHtml.includes('assets/blog/cum-stie-google-cover.jpg') &&
   !blogGoogleHtml.includes('Plaintext') &&
@@ -369,14 +372,14 @@ assert.ok(!blogArticleHtml.includes('hero-wave.js'), 'blog-articol.html should n
 assert.ok(
   blogArticleHtml.includes('rfth-article-cover') &&
   blogArticleHtml.includes('rfth-article-header') &&
-  blogArticleHtml.includes('<h3 class="rfth-article-author"') &&
+  blogArticleHtml.includes('<h3 class="rfth-article-author">David Hrelea</h3>') &&
   blogArticleHtml.includes('rfth-article-columns') &&
   blogArticleHtml.includes('rfth-article-subhead') &&
-  blogArticleHtml.includes('rfth-article-gallery') &&
-  blogArticleHtml.includes('rfth-article-media') &&
+  !blogArticleHtml.includes('>01. ') &&
+  !blogArticleHtml.includes('rfth-article-gallery') &&
   !blogArticleHtml.includes('rfth-article-gallery__row--2up') &&
   !blogArticleHtml.includes('rfth-article-footer-nav'),
-  'blog-articol.html must follow standardized 40vh cover + 75vw header(h1/h3) + 2-column prose + raw 125vh stacked media template'
+  'blog-articol.html must follow standardized 40vh cover + 75vw header(h1/h3 David Hrelea) + unnumbered 2-column prose without stacked gallery images'
 );
 
 const faqHtml = pageContents.get('faq.html');
@@ -966,6 +969,61 @@ assert.deepEqual(
   { url: 'https://koalendar.com/e/hrelea', requireTurnstile: false, requireServerVerify: false, canProceed: true },
   'Unsafe URLs fall back to Koalendar https URL and local file:// preview unlocks manual click'
 );
+
+assert.equal(isLocalPreviewOrigin('file:', ''), true, 'file: protocol is local preview');
+assert.equal(isLocalPreviewOrigin('http:', '127.0.0.1'), true, '127.0.0.1 is local preview');
+assert.equal(isLocalPreviewOrigin('http:', 'localhost'), true, 'localhost is local preview');
+assert.equal(isLocalPreviewOrigin('http:', '::1'), true, '::1 is local preview');
+assert.equal(isLocalPreviewOrigin('https:', 'hrldev.ro'), false, 'Production hrldev.ro is NOT local preview');
+assert.equal(isLocalPreviewOrigin('https:', 'www.hrldev.ro'), false, 'Production www.hrldev.ro is NOT local preview');
+
+assert.deepEqual(
+  resolveBookingGateState({
+    bookingUrl: 'https://koalendar.com/e/hrelea',
+    supabaseUrl: 'https://demo.supabase.co',
+    turnstileSiteKey: '0x4AAAAAAGzMPWazlul-uByR',
+    turnstileToken: '',
+    serverVerified: false,
+    hostname: '127.0.0.1',
+  }),
+  { url: 'https://koalendar.com/e/hrelea', requireTurnstile: false, requireServerVerify: false, canProceed: true },
+  '127.0.0.1 local dev preview bypasses production Turnstile hostname restriction cleanly'
+);
+assert.deepEqual(
+  resolveBookingGateState({
+    bookingUrl: 'https://koalendar.com/e/hrelea',
+    supabaseUrl: 'https://demo.supabase.co',
+    turnstileSiteKey: '0x4AAAAAAGzMPWazlul-uByR',
+    turnstileToken: '',
+    serverVerified: false,
+    hostname: '127.0.0.1',
+    enableTurnstileOnLocalhost: true,
+  }),
+  { url: 'https://koalendar.com/e/hrelea', requireTurnstile: true, requireServerVerify: true, canProceed: false },
+  'Explicit enableTurnstileOnLocalhost enforces Turnstile even on 127.0.0.1'
+);
+assert.deepEqual(
+  resolveBookingGateState({
+    bookingUrl: 'https://koalendar.com/e/hrelea',
+    supabaseUrl: 'https://demo.supabase.co',
+    turnstileSiteKey: '0x4AAAAAAGzMPWazlul-uByR',
+    turnstileToken: '',
+    serverVerified: false,
+    hostname: 'hrldev.ro',
+  }),
+  { url: 'https://koalendar.com/e/hrelea', requireTurnstile: true, requireServerVerify: true, canProceed: false },
+  'Production domain hrldev.ro always enforces Turnstile and server siteverify'
+);
+
+assert.ok(
+  formatTurnstileError('110200').includes('110200') && formatTurnstileError('110200').includes('Cloudflare'),
+  'formatTurnstileError(110200) must clearly identify unauthorized domain'
+);
+assert.ok(
+  formatTurnstileError('200500').includes('200500'),
+  'formatTurnstileError(200500) must surface error code for blocked widget iframe'
+);
+assert.equal(formatTurnstileError(''), 'Verificarea Turnstile a eșuat. Reîncearcă.');
 
 assert.equal(buildTurnstileVerifyRequest({ supabaseUrl: '' }, 'tok', 'booking'), null, 'Missing supabaseUrl returns null');
 assert.equal(buildTurnstileVerifyRequest({ supabaseUrl: 'https://demo.supabase.co' }, '', 'booking'), null, 'Missing token returns null');

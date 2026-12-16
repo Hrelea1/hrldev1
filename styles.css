@@ -3276,6 +3276,9 @@ body.page-portfolio dialog.modal--rfth-booking {
   margin: 22px auto 0;
   display: flex;
   justify-content: center;
+  align-items: center;
+  text-align: center;
+  line-height: 1.5;
   min-height: 65px;
   font-family: 'PT Serif', Georgia, serif;
   font-size: 0.8125rem;

@@ -498,12 +498,47 @@
     };
   }
 
+  function isLocalPreviewOrigin(protocol, hostname) {
+    const proto = String(protocol || '').trim().toLowerCase();
+    if (proto === 'file:') return true;
+    const host = String(hostname || '').trim().toLowerCase();
+    return host === 'localhost' || host === '127.0.0.1' || host === '::1' || host === '[::1]' || host === '0.0.0.0';
+  }
+
+  function formatTurnstileError(errorCode) {
+    const code = String(errorCode || '').trim();
+    if (code === '110200') {
+      return 'Domeniul curent nu este autorizat în Cloudflare Turnstile (cod 110200). Adaugă domeniul în panoul Cloudflare.';
+    }
+    if (code === '110100' || code === '110110') {
+      return `Cheia Cloudflare Turnstile configurată este invalidă (cod ${code}).`;
+    }
+    if (code === '200100') {
+      return 'Ceasul dispozitivului pare desincronizat (cod 200100). Verifică ora sistemului și reîncearcă.';
+    }
+    if (code === '200500') {
+      return 'Browserul sau o extensie (ex. AdBlock, Brave Shields) blochează Cloudflare Turnstile (cod 200500). Dezactivează blocarea pentru acest site și reîncearcă.';
+    }
+    if (/^(300|600)/.test(code)) {
+      return `Verificarea Turnstile a eșuat (cod ${code}). Reîncearcă sau dezactivează temporar extensiile de blocare.`;
+    }
+    if (code) {
+      return `Verificarea Turnstile a eșuat (cod ${code}). Reîncearcă.`;
+    }
+    return 'Verificarea Turnstile a eșuat. Reîncearcă.';
+  }
+
   function resolveBookingGateState(opts) {
     const o = opts && typeof opts === 'object' ? opts : {};
     const rawUrl = String(o.bookingUrl || '').trim();
     const url = /^https:\/\/[^\s]+$/i.test(rawUrl) ? rawUrl : DEFAULT_BOOKING_URL;
     const hasSiteKey = Boolean(String(o.turnstileSiteKey || '').trim());
-    const requireTurnstile = Boolean(!o.isFileProtocol && hasSiteKey);
+    const isLocalPreview = Boolean(
+      o.isFileProtocol ||
+      (o.isLocalPreview && !o.enableTurnstileOnLocalhost) ||
+      (o.hostname && isLocalPreviewOrigin('http:', o.hostname) && !o.enableTurnstileOnLocalhost)
+    );
+    const requireTurnstile = Boolean(!isLocalPreview && hasSiteKey);
     const requireServerVerify = Boolean(requireTurnstile && String(o.supabaseUrl || '').trim());
     const hasToken = String(o.turnstileToken || '').trim().length > 0;
     const canProceed = !requireTurnstile
@@ -577,6 +612,8 @@
       resolveNextPreviewSlot,
       shouldShowServiceHoverMedia,
       resolveHeaderLogo,
+      isLocalPreviewOrigin,
+      formatTurnstileError,
       resolveBookingGateState,
       DEFAULT_BOOKING_URL,
       buildServiceDetail,
@@ -1058,20 +1095,12 @@
     if (!box) return;
     const o = opts || {};
     const siteKey = String(o.siteKey || '').trim();
-    if (o.isFileProtocol || !siteKey) {
+    const skipForLocal = Boolean(o.isFileProtocol || (o.isLocalPreview && !o.enableTurnstileOnLocalhost));
+    if (skipForLocal || !siteKey) {
       box.textContent =
         o.localMessage ||
-        'Verificarea Cloudflare Turnstile se activează automat pe HTTP/HTTPS. (Previzualizare locală)';
+        'Verificarea Cloudflare Turnstile se activează automat pe domeniul public. (Previzualizare locală)';
       if (typeof o.onLocalReady === 'function') o.onLocalReady();
-      return;
-    }
-
-    const existingId = o.getWidgetId ? o.getWidgetId() : null;
-    if (existingId !== null && existingId !== undefined) {
-      if (window.turnstile && typeof window.turnstile.reset === 'function') {
-        if (typeof o.onReset === 'function') o.onReset();
-        window.turnstile.reset(existingId);
-      }
       return;
     }
 
@@ -1081,14 +1110,19 @@
         const widgetId = window.turnstile.render(box, {
           sitekey: siteKey,
           theme: 'light',
+          retry: 'auto',
+          'refresh-expired': 'auto',
           callback: (tok) => {
             if (typeof o.onSuccess === 'function') o.onSuccess(String(tok || ''));
           },
           'expired-callback': () => {
             if (typeof o.onExpired === 'function') o.onExpired();
           },
-          'error-callback': () => {
-            if (typeof o.onError === 'function') o.onError();
+          'timeout-callback': () => {
+            if (typeof o.onExpired === 'function') o.onExpired();
+          },
+          'error-callback': (errorCode) => {
+            if (typeof o.onError === 'function') o.onError(errorCode);
           },
         });
         if (typeof o.setWidgetId === 'function') o.setWidgetId(widgetId);
@@ -1102,6 +1136,25 @@
         box.textContent = 'Nu am putut încărca Cloudflare Turnstile. Verifică conexiunea.';
       }
     };
+
+    const existingId = o.getWidgetId ? o.getWidgetId() : null;
+    if (existingId !== null && existingId !== undefined) {
+      if (window.turnstile && typeof window.turnstile.reset === 'function') {
+        try {
+          if (typeof o.onReset === 'function') o.onReset();
+          window.turnstile.reset(existingId);
+          return;
+        } catch {
+          try {
+            if (typeof window.turnstile.remove === 'function') window.turnstile.remove(existingId);
+          } catch {
+            /* ignore stale widget removal errors */
+          }
+          if (typeof o.setWidgetId === 'function') o.setWidgetId(null);
+        }
+      }
+    }
+
     tryRender(16);
   }
 
@@ -1407,6 +1460,9 @@
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isFileProtocol = window.location.protocol === 'file:';
+    const isLocalPreview = isLocalPreviewOrigin(window.location.protocol, window.location.hostname);
+    const enableTurnstileOnLocalhost = Boolean(config.enableTurnstileOnLocalhost);
+    const bypassLocalTurnstile = isFileProtocol || (isLocalPreview && !enableTurnstileOnLocalhost);
     const hasTurnstileSiteKey = Boolean(String(config.turnstileSiteKey || '').trim());
 
     const clearErrors = () => {
@@ -1462,6 +1518,10 @@
       mountTurnstileWidget(turnstileBox, {
         siteKey: config.turnstileSiteKey,
         isFileProtocol,
+        isLocalPreview,
+        enableTurnstileOnLocalhost,
+        localMessage:
+          'Verificarea Cloudflare Turnstile se activează automat pe domeniul public. În previzualizarea locală poți trimite formularul de test direct.',
         getWidgetId: () => turnstileWidgetId,
         setWidgetId: (id) => {
           turnstileWidgetId = id;
@@ -1476,9 +1536,10 @@
         onExpired: () => {
           turnstileToken = '';
         },
-        onError: () => {
+        onError: (errorCode) => {
           turnstileToken = '';
-          setError('turnstile', 'Verificarea Turnstile a eșuat. Reîncearcă.');
+          if (errorCode) console.warn('Cloudflare Turnstile error:', errorCode);
+          setError('turnstile', formatTurnstileError(errorCode));
         },
       });
     };
@@ -1700,7 +1761,7 @@
       const draft = gatherDraft();
       const res = validateLeadWizard(draft, {
         minFillMs: 0,
-        requireTurnstile: step === 5 && !isFileProtocol && hasTurnstileSiteKey,
+        requireTurnstile: step === 5 && !bypassLocalTurnstile && hasTurnstileSiteKey,
       });
 
       if (step === 1 && res.errors.category) {
@@ -2134,7 +2195,7 @@
       clearErrors();
       clearStatus();
 
-      const requireTurnstile = !isFileProtocol && hasTurnstileSiteKey;
+      const requireTurnstile = !bypassLocalTurnstile && hasTurnstileSiteKey;
       const draft = gatherDraft();
       const result = validateLeadWizard(draft, {
         minFillMs: 2500,
@@ -2569,6 +2630,8 @@
     let activeCtx = {};
 
     const isFileProtocol = window.location.protocol === 'file:';
+    const isLocalPreview = isLocalPreviewOrigin(window.location.protocol, window.location.hostname);
+    const enableTurnstileOnLocalhost = Boolean(config.enableTurnstileOnLocalhost);
 
     const cancelRedirect = () => {
       if (redirectTimer) {
@@ -2585,6 +2648,8 @@
         turnstileToken,
         serverVerified,
         isFileProtocol,
+        isLocalPreview,
+        enableTurnstileOnLocalhost,
       });
 
     const navigateToCalendar = () => {
@@ -2644,8 +2709,10 @@
       mountTurnstileWidget(turnstileBox, {
         siteKey: config.turnstileSiteKey,
         isFileProtocol,
+        isLocalPreview,
+        enableTurnstileOnLocalhost,
         localMessage:
-          'Verificarea Cloudflare Turnstile se activează automat pe HTTP/HTTPS. Poți deschide calendarul manual mai jos în previzualizarea locală.',
+          'Verificarea Cloudflare Turnstile se activează automat pe domeniul public (hrldev.ro). În previzualizarea locală poți deschide calendarul direct mai jos.',
         getWidgetId: () => turnstileWidgetId,
         setWidgetId: (id) => {
           turnstileWidgetId = id;
@@ -2707,14 +2774,15 @@
           syncProceedButton();
           setStatus('error', 'Verificarea a expirat. Te rugăm să bifezi din nou.');
         },
-        onError: () => {
+        onError: (errorCode) => {
           cancelRedirect();
           verifyAttemptId++;
           turnstileToken = '';
           serverVerified = false;
           verifiedRedirectUrl = '';
           syncProceedButton();
-          setStatus('error', 'Verificarea Turnstile a eșuat. Reîncearcă.');
+          if (errorCode) console.warn('Cloudflare Turnstile error:', errorCode);
+          setStatus('error', formatTurnstileError(errorCode));
         },
         onUnavailable: () => {
           setStatus('error', 'Nu am putut încărca Cloudflare Turnstile. Verifică conexiunea sau folosește formularul.');
